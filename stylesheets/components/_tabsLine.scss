@@ -1,0 +1,113 @@
+// ============================================================
+// 頁籤元件（design.md §7.2）：文字頁籤／膠囊頁籤／服務專區身分按鈕
+// ARIA／鍵盤規則見 ACCESSIBILITY.md §13（roving tabindex、方向鍵）
+// ============================================================
+
+.tabsLine {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $sp-24;
+  border-bottom: 1px solid $line-mint;
+}
+
+.tabsLine [role="tab"] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 $sp-4;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: $ink-muted;
+  font-size: $fz-body-m;
+  font-weight: 500;
+  cursor: pointer;
+  margin-bottom: -1px;
+}
+
+.tabsLine [role="tab"][aria-selected="true"] {
+  color: $brand-green;
+  font-weight: 700;
+  border-bottom-color: $brand-green;
+}
+
+.tabsLine [role="tab"]:hover {
+  color: $brand-green;
+}
+
+// 膠囊頁籤（最新公告分類）
+.tabsPill {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $sp-10;
+}
+
+@media (max-width: $bp-760) {
+  .tabsPill {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: $sp-4;
+  }
+}
+
+// 服務專區身分按鈕
+.tabsIdentity {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-8;
+}
+
+.tabsIdentity button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-height: 44px;
+  padding: $sp-16 $sp-20;
+  border-radius: $radius-md;
+  border: 1px solid #6FB3A8;
+  background: transparent;
+  color: #FFFFFF;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tabsIdentity button .name {
+  font-size: $fz-item;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.tabsIdentity button .hint {
+  font-size: $fz-body-s;
+}
+
+.tabsIdentity button[aria-selected="true"] {
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+  color: $brand-green-deep;
+}
+
+@media (max-width: $bp-900) {
+  .tabsIdentity {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $sp-8;
+  }
+}
+
+@media (min-width: $bp-900 + 1) {
+  .tabsIdentity button[aria-selected="true"]::after {
+    content: "";
+    position: absolute;
+    right: -10px;
+    top: 50%;
+    width: 0;
+    height: 0;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    border-left: 10px solid #FFFFFF;
+    transform: translateY(-50%);
+  }
+}

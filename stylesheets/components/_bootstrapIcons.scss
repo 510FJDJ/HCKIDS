@@ -1,0 +1,4 @@
+// Bootstrap Icons 地端字型（CLAUDE.md §3：圖示嚴禁外部 CDN，一律地端化）
+// 字型檔實體路徑：css/fonts/bootstrap-icons/（對齊 Noto Sans TC／Jost／BioRhyme Expanded 的擺放慣例）
+$bootstrap-icons-font-dir: "fonts/bootstrap-icons";
+@import "../../node_modules/bootstrap-icons/font/bootstrap-icons";

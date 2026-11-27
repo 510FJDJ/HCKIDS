@@ -1,0 +1,35 @@
+// ============================================================
+// 標籤（Tag）元件：分類／檔案格式／法規層級／身分色（design.md §2.8）
+// ============================================================
+
+.tagPill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 88px;
+  padding: $sp-4 $sp-14;
+  border-radius: $radius-pill;
+  font-size: $fz-body-s;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.tag-parent   { background: $tag-parent-bg;   color: $tag-parent-ink; }
+.tag-admin    { background: $tag-admin-bg;    color: $tag-admin-ink; }
+.tag-training { background: $tag-training-bg; color: $tag-training-ink; }
+.tag-special  { background: $tag-special-bg;  color: $tag-special-ink; }
+
+.tag-odt { background: $file-odt-bg; color: $file-odt-ink; }
+.tag-ods { background: $file-ods-bg; color: $file-ods-ink; }
+.tag-pdf { background: $file-pdf-bg; color: $file-pdf-ink; }
+.tag-doc { background: $file-doc-bg; color: $file-doc-ink; }
+
+.tag-law-act   { background: $law-act-bg;   color: $law-act-ink; }
+.tag-law-order { background: $law-order-bg; color: $law-order-ink; }
+.tag-law-local { background: $law-local-bg; color: $law-local-ink; }
+
+// 幼兒園行政身分膠囊（底黃、字深藍，對比 8.51）
+.tagPill.tag-admin-identity {
+  background: $accent-yellow;
+  color: $ink-navy;
+}

@@ -1,0 +1,137 @@
+// ============================================================
+// 卡片元件（design.md §7.4）：相關連結卡／網站導覽區塊／FAQ／附件
+// ============================================================
+
+// 相關連結卡
+.cardLink {
+  background: $surface-gray;
+  border-radius: $radius-lg;
+  padding: $sp-24;
+  display: flex;
+  flex-direction: column;
+  gap: $sp-16;
+}
+
+.cardLink .title {
+  font-size: $fz-card-title;
+  line-height: 1.4;
+  font-weight: 700;
+  color: $ink-navy;
+}
+
+// 網站導覽區塊
+.cardSitemap {
+  background: $surface-card;
+  border: 1px solid $line-default;
+  border-radius: $radius-lg;
+  padding: $sp-24;
+}
+
+.cardSitemap .num {
+  width: 32px;
+  height: 32px;
+  border-radius: $radius-circle;
+  border: 1px solid $brand-green;
+  color: $brand-green;
+  font-family: $font-number;
+  font-size: $fz-body-m;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background $dur-ui ease, color $dur-ui ease;
+}
+
+.cardSitemap:hover .num {
+  background: $brand-green;
+  color: #FFFFFF;
+}
+
+// FAQ 問答卡
+.cardFaq {
+  background: $surface-faq;
+  border-radius: $radius-card;
+  padding: $sp-20;
+}
+
+.cardFaq .q {
+  display: flex;
+  align-items: center;
+  gap: $sp-12;
+}
+
+.cardFaq .qMark {
+  font-family: $font-number;
+  font-size: 28px;
+  color: $brand-green;
+  flex: none;
+}
+
+.cardFaq .question {
+  flex: 1 1 auto;
+  font-size: $fz-body-l;
+  font-weight: 500;
+  color: $ink-navy;
+}
+
+.cardFaq .toggle {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: $radius-circle;
+  border: 1px solid $brand-green;
+  color: $brand-green;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.cardFaq .toggle::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+}
+
+.cardFaq .answer {
+  display: flex;
+  gap: $sp-12;
+  margin-top: $sp-16;
+  padding-top: $sp-16;
+  border-top: 1px dashed $line-footer-dashed;
+}
+
+.cardFaq .aMark {
+  font-family: $font-number;
+  font-size: 28px;
+  color: $accent-answer;
+  flex: none;
+}
+
+.cardFaq[data-open="true"] {
+  background: $surface-card;
+  border: 1px solid $line-mint;
+}
+
+// 附件卡
+.cardAttach {
+  display: flex;
+  align-items: center;
+  gap: $sp-12;
+  padding: $sp-12 $sp-16;
+  border: 1px solid $line-default;
+  border-radius: $radius-md;
+}
+
+.cardAttach .name {
+  flex: 1 1 auto;
+  font-size: $fz-body-m;
+  color: $ink-body;
+}
+
+.cardAttach .size {
+  flex: none;
+  font-family: $font-number;
+  font-size: $fz-body-s;
+  color: $ink-muted;
+}

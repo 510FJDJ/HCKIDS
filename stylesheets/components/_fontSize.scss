@@ -1,0 +1,40 @@
+// ============================================================
+// 字級切換按鈕（design.md §7.12）
+// ============================================================
+
+.fontSizeGroup {
+  display: flex;
+  align-items: center;
+  gap: $sp-8;
+}
+
+.fontSizeGroup button {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  border-radius: $radius-circle;
+  border: 1px solid $line-chip;
+  background: $surface-card;
+  color: $ink-body;
+  font-size: $fz-min;
+  cursor: pointer;
+}
+
+// 點擊區撐到 44px（偽元素擴大熱區，不改變視覺尺寸）
+.fontSizeGroup button::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+
+.fontSizeGroup button[aria-pressed="true"] {
+  background: $brand-green;
+  border-color: $brand-green;
+  color: #FFFFFF;
+}
+@media (max-width: $bp-1320) {
+.fontSizeGroup button {
+  width: 52px;
+  height: 52px;
+}
+}

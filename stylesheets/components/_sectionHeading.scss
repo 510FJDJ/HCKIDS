@@ -1,0 +1,88 @@
+// ============================================================
+// 置中區塊標題（design.md §6.1）：業務主題／常用系統共用
+// ============================================================
+
+.headingCenter {
+  position: relative;
+  max-width: $width-home;
+  margin: 0 auto $sp-48;
+  text-align: center;
+}
+
+.headingCenter .kicker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $sp-20;
+  margin-bottom: $sp-10;
+}
+
+.headingCenter .kicker .slash {
+  display: block;
+  width: 1.5px;
+  height: 26px;
+  background: $ink-section;
+}
+
+.headingCenter .kicker .slash.left {
+  transform: rotate(-28deg);
+}
+
+.headingCenter .kicker .slash.right {
+  transform: rotate(28deg);
+}
+
+.headingCenter .kicker .label {
+  font-size: $fz-body-m;
+  color: $ink-section;
+}
+
+.headingCenter h2 {
+  font-size: $fz-section;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: $brand-green;
+}
+
+// 業務主題：標題貼合內容寬度再旋轉（避免整塊滿版寬度旋轉時上下外擴蓋到下排）
+.headingTilt {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: $sp-20;
+  width: fit-content;
+  margin: 0 auto $sp-56;
+  transform: rotate(-3.2deg);
+}
+
+.headingTilt .headingCenter {
+  margin: 0;
+}
+
+.headingTilt-pika {
+  flex: none;
+  width: 108px;
+  height: auto;
+  margin-bottom: -6px;
+}
+
+@media (max-width: $bp-900) {
+  .headingTilt {
+    gap: $sp-12;
+    margin-bottom: $sp-28;
+  }
+
+  .headingTilt .headingCenter h2 {
+    font-size: 30px;
+  }
+
+  .headingTilt .headingCenter .kicker .label {
+    font-size: $fz-min;
+  }
+
+  .headingTilt-pika {
+    width: 72px;
+    margin-bottom: -4px;
+  }
+}

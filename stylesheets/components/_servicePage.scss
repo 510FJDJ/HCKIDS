@@ -1,0 +1,111 @@
+// ============================================================
+// 服務專區（service.html）：身分頁籤＋專區標題＋搜尋／次分類篩選＋點線列表
+// （design.md §5.2、§6.3、§7.2、§7.5／7.7）
+// ============================================================
+
+// ---- 身分頁籤：沿用 .jumpNav，桌機顯示全名、手機顯示短名 ----
+.zoneTabs .short { display: none; }
+
+@media (max-width: $bp-900) {
+  .zoneTabs .full { display: none; }
+  .zoneTabs .short { display: inline; }
+
+  // 只有服務專區的 4 個身分頁籤不需要橫向捲動，用該頁專屬的 [data-service-tabs] 鎖定範圍；
+  // 不可用共用的 .zoneTabs，否則會連帶覆蓋 forms.html／faq.html 也掛 .zoneTabs 的頁籤
+  .jumpNav.tabsScroll[data-service-tabs] .inner {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+
+  .jumpNav.tabsScroll[data-service-tabs] a {
+    flex: 1 1 0;
+  }
+}
+
+// 專區面板是 pageWrap 的直接子元素，補上與頁尾的間距
+.svcPanel {
+  padding-bottom: $sp-56;
+}
+
+// ---- 專區標題：皮卡＋黃底提示膠囊＋專區名稱與說明＋搜尋框，見共用元件 _introHead.scss ----
+
+// ---- 次分類篩選＋結果筆數 ----
+.svcFilterRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $sp-16;
+  padding: $sp-24 0 $sp-8;
+}
+
+.svcResult {
+  margin: 0;
+  font-size: $fz-body-s;
+  color: $ink-muted;
+}
+
+.svcResult strong {
+  font-family: $font-number;
+  font-weight: 600;
+  color: $brand-green;
+}
+
+// ---- 專區資料列：點線列表＋次分類膠囊（design.md §7.5，不顯示格式 icon） ----
+.svcList .dottedRow {
+  gap: $sp-18;
+}
+
+.svcList .subTag {
+  flex: none;
+  width: 64px;
+  text-align: center;
+  border-radius: $radius-pill;
+  padding: $sp-4 0;
+  background: $surface-mint;
+  color: $brand-green-deep;
+  font-size: $fz-body-s;
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svcFilterRow .chip {
+    transition: none;
+  }
+}
+
+@media (max-width: $bp-900) {
+  .svcFilterRow {
+    padding-top: $sp-20;
+  }
+
+  // .svcFilterRow 範圍內的篩選膠囊改為換行，不橫向捲動；
+  // 只鎖定 .svcFilterRow .tabsPill，不可動共用的 .tabsPill，
+  // 否則會連帶改掉首頁最新公告（.rowSplit-main .tabsPill）的捲動行為
+  .svcFilterRow .tabsPill {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    overflow-x: visible;
+    padding-bottom: 0;
+  }
+
+  .svcFilterRow .tabsPill .chip {
+    flex: none;
+  }
+
+  .svcResult {
+    flex-basis: 100%;
+  }
+}
+
+// 760px 以下點線列表改直式（與法規查詢常用法規列表同一斷點慣例）
+@media (max-width: $bp-760) {
+  .svcList .dottedRow {
+    flex-wrap: wrap;
+  }
+
+  .svcList .subTag {
+    width: auto;
+    padding: $sp-4 $sp-14;
+  }
+}

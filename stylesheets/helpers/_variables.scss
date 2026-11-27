@@ -1,0 +1,170 @@
+// ============================================================
+// 設計 Token（對應 design.md）＋ Bootstrap 5 變數覆寫
+// ============================================================
+
+// ---- 色彩：主色（綠） ----
+$brand-green: #00796B;
+$brand-green-deep: #00594F;
+
+// ---- 色彩：文字 ----
+$ink-navy: #1E2B5C;
+$ink-body: #33404A;
+$ink-muted: #5C6670;
+$ink-section: #2F4F4A;
+
+// ---- 色彩：淡色面 ----
+$surface-card: #FFFFFF;
+$surface-mint: #E6F4F1;
+$surface-mint-2: #EEF6F4;
+$surface-tint: #F3F8F7;
+$surface-gray: #F3F6F7;
+$surface-faq: #F4F7F6;
+$surface-cream: #FBF5DF;
+$surface-cream-2: #FBF5E2;
+
+// ---- 色彩：點綴色（黃，僅底色／裝飾，不可當文字色或焦點框） ----
+$accent-cream: #F2E2A2;
+$accent-yellow: #F2C94C;
+$accent-yellow-ink: #8A6A00;
+$accent-answer: #A27B10;
+
+// ---- 色彩：警示 ----
+$alert-red: #B3261E;
+$alert-red-deep: #8E1C16; // 通報專區紅色系 hover／強調色
+$alert-red-tint: #FBEDEB; // 通報專區紅色系淡底（裝飾圓、outline 按鈕 hover）
+
+// ---- 色彩：線條 ----
+$line-default: #E1E8EA;
+$line-soft: #DDE5E8;
+$line-mint: #CFE6E1;
+$line-chip: #B9D9D2;
+$line-dotted: #B8C4CC;
+$line-footer-dashed: #C5D6D2;
+$line-footer-soft: #DCE7E4;
+
+// ---- 色彩：最新公告分類標籤 ----
+$tag-parent-bg: #E6F4F1; $tag-parent-ink: #00594F;
+$tag-admin-bg: #FDF0E4;  $tag-admin-ink: #7A3A0A;
+$tag-training-bg: #E8EEF9; $tag-training-ink: #1E3F7A;
+$tag-special-bg: #F1EFF6; $tag-special-ink: #4A3F6B;
+
+// ---- 色彩：檔案格式標籤 ----
+$file-odt-bg: #E8EEF9; $file-odt-ink: #22489A;
+$file-ods-bg: #E6F4F1; $file-ods-ink: #00594F;
+$file-pdf-bg: #FCEBEA; $file-pdf-ink: #A1261B;
+$file-doc-bg: #EEF0F2; $file-doc-ink: #3E4A56;
+
+// ---- 色彩：法規層級標籤 ----
+$law-act-bg: #E8EEF9;  $law-act-ink: #22489A;
+$law-order-bg: #E6F4F1; $law-order-ink: #00594F;
+$law-local-bg: #FDF0E4; $law-local-ink: #8A4B12;
+
+// ---- 色彩：常用連結分類色條 ----
+$link-central: #22489A;
+$link-local: #00594F;
+$link-resource: #8A4B12;
+$link-special: #4A3F6B;
+
+// ---- 色彩：常用系統身分色 ----
+$sys-parent: #00594F;
+$sys-teacher: #00796B;
+$sys-admin: #8A6A00;
+$sys-admin-chip-bg: #F2C94C;
+
+// ---- 字體 ----
+$font-chinese: 'Noto Sans TC', sans-serif;
+$font-number: 'Jost', sans-serif;
+$font-deco: 'BioRhyme Expanded', serif;
+// Chinese webfont 不含拉丁字母／數字字型，Latin 字元會自動 fallback 到 Jost
+$font-base: $font-chinese, $font-number, sans-serif;
+
+// ---- 字級下限（硬性規定：內文 ≥16px，次要文字 ≥14px） ----
+// 字級按鈕（小／中／大＝0.9／1／1.15）改的是 html 的根字級，這裡用 rem
+// 讓文字跟著縮放；次要文字（body-s／min）用 max() 鎖住 14px 絕對下限
+$fz-section-xl: 3.25rem;
+$fz-hero: 2.625rem;
+$fz-section: 2.625rem;
+$fz-topic: 2rem;
+$fz-article: 1.875rem;
+$fz-news: 1.625rem;
+$fz-card-title: 1.375rem;
+$fz-h-article: 1.25rem;
+$fz-item: 1.125rem;
+$fz-body-l: 1.0625rem;
+$fz-body-m: 1rem; // 內文下限
+$fz-body-s: max(14px, 0.9375rem); // 次要文字（不得低於 14px）
+$fz-min: max(14px, 0.875rem);
+
+// ---- 間距階 ----
+$sp-4: 4px; $sp-6: 6px; $sp-8: 8px; $sp-10: 10px; $sp-12: 12px; $sp-14: 14px;
+$sp-16: 16px; $sp-18: 18px; $sp-20: 20px; $sp-22: 22px; $sp-24: 24px; $sp-26: 26px; $sp-28: 28px; $sp-30: 30px;
+$sp-32: 32px; $sp-34: 34px; $sp-36: 36px; $sp-40: 40px; $sp-48: 48px; $sp-56: 56px; $sp-64: 64px;
+$sp-72: 72px; $sp-78: 78px; $sp-96: 96px; $sp-112: 112px;
+
+// ---- 圓角 ----
+$radius-xs: 4px;
+$radius-sm: 8px;
+$radius-md: 12px;
+$radius-card: 14px;
+$radius-lg: 16px;
+$radius-xl: 20px;
+$radius-pill: 999px;
+$radius-circle: 50%;
+
+// ---- 陰影 ----
+$shadow-header: 0 1px 0 rgba(30, 43, 92, .06), 0 8px 24px rgba(30, 43, 92, .07);
+$shadow-dropdown: 0 12px 32px rgba(30, 43, 92, .12);
+$shadow-topic: 0 0 0 1.5px #{$brand-green}, 0 10px 20px rgba(0, 121, 107, .16);
+
+// ---- 寬度 ----
+$width-home: 1300px;
+$width-quick: 1160px;
+$width-page: 1120px;
+$width-article: 960px;
+
+// ---- 動態時長 ----
+$dur-ui: 200ms;
+$dur-move: 240ms;
+$dur-header: 300ms;
+$dur-bounce: 350ms;
+$dur-arrow: 500ms;
+$dur-peek: 900ms;
+$ease-bounce: cubic-bezier(.34, 1.56, .64, 1);
+
+// ---- 斷點 ----
+$bp-1500: 1500px; // 頁尾堆疊版型切換點，依實測 .ftSitemap/.ftTagline 擠壓點訂定
+$bp-1320: 1320px;
+$bp-1000: 1000px;
+$bp-900: 900px;
+$bp-760: 760px;
+
+// ============================================================
+// Bootstrap 5 變數覆寫（須在 @import "bootstrap" 之前）
+// ============================================================
+$primary: $brand-green;
+$secondary: $ink-navy;
+$danger: $alert-red;
+$light: $surface-tint;
+$dark: $ink-navy;
+
+$body-color: $ink-body;
+$body-bg: $surface-card;
+$link-color: $ink-navy;
+$link-hover-color: $brand-green;
+$link-decoration: none;
+
+$font-family-base: $font-base;
+$font-family-sans-serif: $font-base;
+$font-size-base: 1rem; // 16px
+$line-height-base: 1.7;
+
+$border-radius: $radius-sm;
+$border-radius-sm: $radius-xs;
+$border-radius-lg: $radius-card;
+$border-radius-xl: $radius-lg;
+$border-radius-2xl: $radius-xl;
+$border-radius-pill: $radius-pill;
+
+$focus-ring-color: rgba($brand-green, .18);
+
+$enable-negative-margins: true;

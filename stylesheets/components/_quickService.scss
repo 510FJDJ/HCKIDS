@@ -1,0 +1,184 @@
+// ============================================================
+// 快速服務卡（design.md §5.2、§7.4：白卡往上疊 margin-top:-120px）
+// ============================================================
+
+.quickService {
+  position: relative;
+  z-index: 2;
+  margin-top: -120px;
+}
+
+.quickService .card {
+  position: relative;
+  margin: 0 106px;
+  background: $surface-card;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-dropdown;
+  padding: $sp-30 $sp-36 $sp-34 178px;
+  border:none;
+}
+
+.quickService .pikaWrap {
+  position: absolute;
+  left: $sp-40;
+  top: -32px;
+  width: 120px;
+}
+
+.quickService .pikaWrap img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.quickService .body {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-16;
+}
+
+.quickService .kicker {
+  margin: 0 0 0 $sp-8;
+  font-size: $fz-min;
+  font-weight: 500;
+  color: $brand-green;
+  letter-spacing: 0.12em;
+}
+
+.quickService .items {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.quickService .item {
+  flex: 1 1 0;
+  padding: $sp-8 $sp-20;
+  border-left: 1px solid $line-default;
+  display: flex;
+  flex-direction: column;
+  gap: $sp-8;
+}
+
+.quickService .item:first-child {
+  border-left: 0;
+  padding-left: $sp-8;
+}
+
+.quickService .item .top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $sp-8;
+}
+
+.quickService .item .title {
+  font-size: $fz-item;
+  font-weight: 700;
+  color: $ink-navy;
+  white-space: nowrap;
+}
+
+.quickService .item .desc {
+  font-size: $fz-body-s;
+  color: $ink-muted;
+}
+
+.quickService .arrowBtn {
+  position: relative;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: $radius-circle;
+  border: 1px solid $brand-green;
+  color: $brand-green;
+  overflow: hidden;
+}
+
+.quickService .arrowIcon {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 16px;
+  height: 16px;
+  transition: transform $dur-arrow ease, opacity $dur-arrow ease;
+}
+
+.quickService .arrowIcon.out {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.quickService .arrowIcon.in {
+  transform: translateX(-24px);
+  opacity: 0;
+}
+
+.quickService .item:hover .arrowIcon.out,
+.quickService .item:focus-visible .arrowIcon.out {
+  transform: translateX(24px);
+  opacity: 0;
+}
+
+.quickService .item:hover .arrowIcon.in,
+.quickService .item:focus-visible .arrowIcon.in {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+@media (max-width: $bp-900) {
+  .quickService {
+    margin-top: -$sp-24;
+  }
+
+  .quickService .card {
+    padding: $sp-20;
+    margin: 0 16px;
+  }
+
+  .quickService .pikaWrap {
+    left: auto;
+    right: $sp-20;
+    top: -56px;
+    width: 88px;
+  }
+
+  .quickService .items {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .quickService .item {
+    border-left: 0;
+    border-top: 1px solid $line-default;
+    padding: $sp-16 $sp-10;
+  }
+
+  .quickService .item:nth-child(even) {
+    border-left: 1px solid $line-default;
+  }
+
+  .quickService .item.itemInline {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    gap: $sp-12;
+  }
+
+  .quickService .item.itemInline .top {
+    display: contents;
+  }
+
+  .quickService .item.itemInline .title {
+    order: 1;
+  }
+
+  .quickService .item.itemInline .desc {
+    order: 2;
+  }
+
+  .quickService .item.itemInline .arrowBtn {
+    order: 3;
+    margin-left: auto;
+  }
+}

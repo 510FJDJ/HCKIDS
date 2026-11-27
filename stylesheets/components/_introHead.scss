@@ -1,0 +1,160 @@
+// ============================================================
+// 共用「區塊標題列」：皮卡＋提示膠囊＋標題＋說明文字＋搜尋框
+// 服務專區（service.html）、常用連結（links.html）共用，未來同類排版可直接挪用
+// （design.md §5.3／§6.3／§7.7）
+// ============================================================
+
+.introHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: $sp-24;
+  padding-top: $sp-36;
+  padding-bottom: $sp-24;
+  border-bottom: 1px solid $line-footer-soft;
+}
+
+.introHead .introMain {
+  display: flex;
+  align-items: flex-end;
+  gap: $sp-18;
+  flex: 1 1 460px;
+  min-width: 0;
+}
+
+.introHead .pika {
+  flex: none;
+  width: 50px;
+  height: auto;
+}
+
+.introHead .introCol {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-8;
+  min-width: 0;
+}
+
+.introHead .badge {
+  position: relative;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding-inline: $sp-14;
+  border-radius: $radius-pill;
+  background: $accent-cream;
+  color: $ink-navy;
+  font-size: $fz-body-s;
+  font-weight: 700;
+}
+
+.introHead .badge .badgeTail {
+  position: absolute;
+  left: $sp-14;
+  bottom: -8px;
+  display: block;
+  fill: $accent-cream;
+}
+
+.introHead h2 {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: $ink-navy;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+}
+
+.introHead .introDesc {
+  margin: 0;
+  max-width: 48em;
+  font-size: $fz-body-m;
+  line-height: 1.7;
+  color: $ink-muted;
+}
+
+// ---- 搜尋框（design.md §7.7） ----
+.introHead .searchBox {
+  position: relative;
+  flex: 1 1 320px;
+  max-width: 400px;
+  margin: 0;
+}
+
+.introHead .searchBox label {
+  position: absolute;
+  inset-inline-start: $sp-16;
+  top: 50%;
+  translate: 0 -50%;
+  color: $ink-muted;
+  pointer-events: none;
+  display: flex;
+}
+
+.introHead .searchBox input {
+  width: 100%;
+  min-height: 48px;
+  box-sizing: border-box;
+  padding-inline: $sp-40 $sp-40;
+  border-radius: $radius-pill;
+  border: 1px solid $line-chip;
+  background: $surface-card;
+  font-size: $fz-body-m;
+  color: $ink-body;
+}
+
+.introHead .searchBox input::placeholder {
+  color: $ink-muted;
+}
+
+.introHead .searchBox:has(input:focus-visible) {
+  outline: 3px solid $ink-navy;
+  outline-offset: 3px;
+  border-radius: $radius-pill;
+}
+
+.introHead .searchBox input:focus-visible {
+  outline: none;
+}
+
+.introHead .clearBtn {
+  position: absolute;
+  inset-inline-end: $sp-8;
+  top: 50%;
+  translate: 0 -50%;
+  width: 32px;
+  height: 32px;
+  border-radius: $radius-circle;
+  border: 0;
+  background: transparent;
+  color: $ink-muted;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.introHead .clearBtn:hover,
+.introHead .clearBtn:focus-visible {
+  background: $surface-mint;
+  color: $brand-green;
+}
+
+@media (max-width: $bp-900) {
+  .introHead {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  // .introMain 的 flex-basis 460px 是桌機橫排時的寬度基準；
+  // 父層改直排後同一個值會變成高度基準，撐出大片空白，手機板需重置
+  .introHead .introMain {
+    flex: 1 1 auto;
+  }
+
+  .introHead .searchBox {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+}

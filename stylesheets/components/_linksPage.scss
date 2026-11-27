@@ -1,0 +1,91 @@
+// ============================================================
+// 常用連結（links.html）：相關網站／常用系統頁籤共用內容區（design.md §5.3／§10）
+// ============================================================
+
+// ---- 頁首標題列（皮卡＋提示膠囊＋標題＋說明＋搜尋框）見共用元件 _introHead.scss ----
+
+// ---- 分類／群組清單格線（桌機 4 欄 → 1000px 2 欄 → 760px 1 欄） ----
+.lkGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: $sp-40 $sp-32;
+  padding-top: $sp-36;
+  padding-bottom: $sp-48;
+}
+
+.lkCol.is-wide {
+  grid-column: span 2;
+}
+
+.lkCol .listLine {
+  border-top: 1px solid $line-soft;
+}
+
+// 結尾提示框是 pageWrap 最後一個子元素，補上與頁尾的間距
+.pageWrap > .boxTip:last-child {
+  margin-bottom: $sp-56;
+}
+
+.lkCol.is-wide .listLine {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: $sp-24;
+}
+
+@media (max-width: 1000px) {
+  .lkGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: $bp-760) {
+  .lkGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lkCol.is-wide {
+    grid-column: auto;
+  }
+
+  .lkCol.is-wide .listLine {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+// ---- 分類／群組標題：色短條＋名稱＋筆數（design.md §6.1） ----
+.lkColHead {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: $sp-12;
+  margin: 0 0 $sp-4;
+  font-size: $fz-item;
+  font-weight: 700;
+  color: $ink-navy;
+  padding:6px 0 6px 14px ;
+}
+
+.lkColHead::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 50%;
+  translate: 0 -50%;
+  width: 3px;
+  height: 22px;
+  background: $brand-green;
+}
+
+.lkColHead.link-central::before { background: $link-central; }
+.lkColHead.link-local::before   { background: $link-local; }
+.lkColHead.link-resource::before{ background: $link-resource; }
+.lkColHead.link-special::before { background: $link-special; }
+.lkColHead.sys-admin::before    { background: $sys-admin; }
+
+.lkColHead .count {
+  font-family: $font-number;
+  font-size: $fz-body-s;
+  font-weight: 500;
+  margin-top:3px;
+  color: $ink-muted;
+}

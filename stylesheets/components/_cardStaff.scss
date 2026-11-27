@@ -1,0 +1,148 @@
+// ============================================================
+// 關於我們 02 承辦業務：承辦人卡片（design.md §7.4）
+// ============================================================
+
+.staffGrid {
+  column-count: 2;
+  column-gap: $sp-20;
+}
+
+.cardStaff {
+  break-inside: avoid;
+  margin-bottom: $sp-20;
+  padding: $sp-20;
+  border: 1px solid $line-default;
+  border-radius: $radius-card;
+  background: $surface-card;
+  transition: border-color $dur-ui ease, box-shadow $dur-ui ease;
+}
+
+.cardStaff:hover,
+.cardStaff:focus-within {
+  border-color: $brand-green;
+  box-shadow: 0 8px 20px rgba(30, 43, 92, .08);
+}
+
+.cardStaff[hidden] {
+  display: none;
+}
+
+.cardStaff .head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $sp-12;
+  margin-bottom: $sp-10;
+}
+
+.cardStaff .identity .staffName {
+  margin: 0;
+  font-size: $fz-item;
+  font-weight: 700;
+  color: $ink-navy;
+}
+
+.cardStaff .identity .staffSummary {
+  display: block;
+  margin-top: 2px;
+  font-size: $fz-body-s;
+  color: $brand-green-deep;
+}
+
+.cardStaff .head .btnPill {
+  flex: none;
+  gap: $sp-6;
+  padding: 0 $sp-16;
+  font-family: $font-number;
+  font-size: $fz-body-s;
+  white-space: nowrap;
+}
+
+.cardStaff .dutyList {
+  list-style: none;
+  margin: $sp-12 0 0;
+  padding-top: $sp-12;
+  padding-inline: 0;
+  padding-bottom: 0;
+  border-top: 1px dashed $line-chip;
+  display: flex;
+  flex-direction: column;
+  gap: $sp-8;
+}
+
+.cardStaff .dutyList li {
+  display: flex;
+  gap: $sp-8;
+  font-size: $fz-body-m;
+  line-height: 1.6;
+  color: $ink-body;
+}
+
+.cardStaff .dutyList .n {
+  flex: none;
+  font-family: $font-number;
+  font-weight: 500;
+  color: $brand-green;
+}
+
+.cardStaff .dutyList mark {
+  background: $surface-cream;
+  color: $ink-navy;
+  border-radius: $radius-xs;
+  padding: 0 2px;
+}
+
+// 桌機：業務清單預設展開，收合按鈕（summary）隱藏
+.cardStaff .dutySummary {
+  display: none;
+}
+
+@media (max-width: $bp-900) {
+  .staffGrid { column-count: 1; }
+
+  .cardStaff .dutyDetails > .dutyList {
+    margin-top: $sp-10;
+  }
+
+  .cardStaff .dutySummary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $sp-8;
+    margin-top: $sp-12;
+    padding-top: $sp-12;
+    border-top: 1px solid $line-default;
+    min-height: 44px;
+    font-size: $fz-body-m;
+    font-weight: 500;
+    color: $brand-green;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .cardStaff .dutySummary::-webkit-details-marker {
+    display: none;
+  }
+
+  .cardStaff .dutySummary .chevron {
+    flex: none;
+    transition: transform $dur-ui ease;
+  }
+
+  .cardStaff .dutyDetails[open] .dutySummary .chevron {
+    transform: rotate(180deg);
+  }
+
+  // 純 CSS 依 [open] 屬性切換「查看 N 項業務」／「收合業務」文字
+  .cardStaff .dutySummary .whenOpen {
+    display: none;
+  }
+
+  .cardStaff .dutyDetails[open] .dutySummary .whenClosed {
+    display: none;
+  }
+
+  .cardStaff .dutyDetails[open] .dutySummary .whenOpen {
+    display: inline;
+  }
+}

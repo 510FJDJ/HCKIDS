@@ -1,0 +1,48 @@
+// ============================================================
+// 回到頂部（design.md §7.11）
+// ============================================================
+
+.backTop {
+  position: fixed;
+  right: 32px;
+  bottom: 32px;
+  z-index: 50;
+  width: 60px;
+  height: 60px;
+  border-radius: $radius-circle;
+  border: 1px solid $brand-green;
+  background: $surface-card;
+  color: $brand-green;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity $dur-ui ease, visibility $dur-ui ease;
+}
+
+.backTop.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.backTop .label {
+  font-family: $font-number;
+  font-size: $fz-min;
+  letter-spacing: 0.08em;
+}
+
+.backTop.is-menu-open {
+  display: none;
+}
+
+@media (max-width: $bp-900) {
+  .backTop {
+    right: 16px;
+    bottom: 20px;
+    width: 52px;
+    height: 52px;
+  }
+}

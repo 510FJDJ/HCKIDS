@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<script>
+if (/^#(goCenter|AU|AC|AZ)$/.test(window.location.hash)) {
+  history.replaceState(null, '', window.location.pathname + window.location.search);
+}
+</script>
+<link rel="preload" as="image" href="img/pika/pika-sit.webp" fetchpriority="high">
+<script>
+  try { if (!sessionStorage.getItem('hcKidsIntroSeen')) document.documentElement.classList.add('intro-on'); } catch (e) {}
+</script>
+<meta charset="UTF-8">
+<title>新竹市學前教育網｜新竹市政府教育處</title>
+<link rel="icon" type="image/webp" href="img/logo/logo.webp">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="新竹市學前教育網，提供新竹市幼兒園招生、補助、公告、服務專區與常用系統查詢。">
+<link rel="stylesheet" href="css/all.css">
+</head>
+<body data-nav="">
+
+<div class="intro" id="intro">
+  <span class="sr-only" role="status">新竹市學前教育網 載入中</span>
+
+  <span class="intro__strip intro__strip--green"  style="--i:0" aria-hidden="true"></span>
+  <span class="intro__strip intro__strip--yellow" style="--i:0" aria-hidden="true"></span>
+  <span class="intro__strip intro__strip--green"  style="--i:1" aria-hidden="true"></span>
+  <span class="intro__strip intro__strip--yellow" style="--i:1" aria-hidden="true"></span>
+  <span class="intro__strip intro__strip--green"  style="--i:2" aria-hidden="true"></span>
+  <span class="intro__strip intro__strip--yellow" style="--i:2" aria-hidden="true"></span>
+  <span class="intro__strip intro__strip--green"  style="--i:3" aria-hidden="true"></span>
+  <span class="intro__strip intro__strip--yellow" style="--i:3" aria-hidden="true"></span>
+  <span class="intro__strip intro__strip--green"  style="--i:4" aria-hidden="true"></span>
+  <span class="intro__strip intro__strip--yellow" style="--i:4" aria-hidden="true"></span>
+
+  <div class="intro__content" aria-hidden="true">
+    <div class="intro__stage">
+      <span class="intro__ground"></span>
+      <span class="intro__block intro__block--bottom intro__block--xue"  style="--i:0">學</span>
+      <span class="intro__block intro__block--bottom intro__block--qian" style="--i:1">前</span>
+      <span class="intro__block intro__block--bottom intro__block--jiao" style="--i:2">教</span>
+      <span class="intro__block intro__block--bottom intro__block--yu"   style="--i:3">育</span>
+      <span class="intro__block intro__block--bottom intro__block--wang" style="--i:4">網</span>
+      <span class="intro__block intro__block--top intro__block--xin" style="--j:0">新</span>
+      <span class="intro__block intro__block--top intro__block--zhu" style="--j:1">竹</span>
+      <span class="intro__block intro__block--top intro__block--shi" style="--j:2">市</span>
+      <svg class="intro__roof" viewBox="0 0 100 64"><path d="M50 8 L94 58 H6 Z" fill="#FF8A7A" stroke="#FF8A7A" stroke-width="10" stroke-linejoin="round"/></svg>
+      <svg class="intro__arch" viewBox="0 0 100 60"><path d="M4 60 V44 A46 40 0 0 1 96 44 V60 H70 V48 A20 18 0 0 0 30 48 V60 Z" fill="#FFD54F" stroke="#FFD54F" stroke-width="6" stroke-linejoin="round"/></svg>
+      <img class="intro__pika" src="img/pika/pika-sit.webp" alt="">
+    </div>
+    <p class="intro__tagline">
+      <span class="intro__line"></span>
+      <span class="intro__char" style="--n:0">一</span>
+      <span class="intro__char" style="--n:1">起</span>
+      <span class="intro__char" style="--n:2">堆</span>
+      <span class="intro__char" style="--n:3">疊</span>
+      <span class="intro__char" style="--n:4">孩</span>
+      <span class="intro__char" style="--n:5">子</span>
+      <span class="intro__char" style="--n:6">的</span>
+      <span class="intro__char" style="--n:7">每</span>
+      <span class="intro__char" style="--n:8">一</span>
+      <span class="intro__char" style="--n:9">步</span>
+      <span class="intro__line"></span>
+    </p>
+  </div>
+
+  <button type="button" class="intro__skip btnPill btn-white" id="introSkip">
+    略過動畫
+    <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 5 L12 12 L5 19"/>
+      <path d="M13 5 L20 12 L13 19"/>
+    </svg>
+  </button>
+</div>
+
+<div data-layout="layout/header.html"></div>
+
+<main id="goCenter" tabindex="-1">
+  <a href="#AC" id="AC" accesskey="C" title="中央內容區" class="guideBrick sr-only focusable">:::</a>
+  <h1 class="sr-only">新竹市學前教育網</h1>
+
+  <!-- 主視覺輪播 -->
+  <section class="hero" aria-roledescription="carousel" aria-label="主視覺輪播" id="heroCarousel">
+    <div class="slide is-active" role="group" aria-roledescription="slide" aria-label="第 1 張，共 4 張">
+      <img src="img/banner/hero-kindergarten.webp" alt="新竹市公立幼兒園戶外遊戲空間" fetchpriority="high">
+      <div class="textBlock">
+        <span class="category">招生公告</span>
+        <h2><span class="num">116</span> 學年度<br>公立及非營利幼兒園招生</h2>
+        <p class="subtitle">線上登記｜[日期待教育處提供]</p>
+      </div>
+    </div>
+    <div class="slide textLight" role="group" aria-roledescription="slide" aria-label="第 2 張，共 4 張">
+      <img src="img/banner/hero-public-kindergarten.webp" alt="準公共化幼兒園建築外觀" fetchpriority="low">
+      <div class="textBlock">
+        <span class="category">準公共幼兒園</span>
+        <h2><span class="num">116</span> 學年度<br>準公共化幼兒園收退費標準</h2>
+        <p class="subtitle">線上申請｜[日期待教育處提供]</p>
+      </div>
+    </div>
+    <div class="slide textLight" role="group" aria-roledescription="slide" aria-label="第 3 張，共 4 張">
+      <img src="img/banner/hero-teacher-training.webp" alt="教保服務人員研習教室一景" fetchpriority="low">
+      <div class="textBlock">
+        <span class="category">教保研習</span>
+        <h2><span class="num">116</span> 學年度<br>教保服務人員增能研習計畫</h2>
+        <p class="subtitle">報名開始｜[日期待教育處提供]</p>
+      </div>
+    </div>
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="第 4 張，共 4 張">
+      <img src="img/banner/hero-sensory-room.webp" alt="蒙特梭利教室教具收納展示" fetchpriority="low">
+      <div class="textBlock">
+        <span class="category">學前特教</span>
+        <h2>學前特殊教育<br>鑑定與安置說明會</h2>
+        <p class="subtitle">說明會資訊｜[日期待教育處提供]</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button type="button" class="btnCircle" aria-label="上一張" data-hero-prev>
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6l-6 6 6 6"></path></svg>
+      </button>
+      <button type="button" class="btnCircle" aria-label="下一張" data-hero-next>
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"></path></svg>
+      </button>
+      <span class="counter" data-hero-counter aria-hidden="true">1 / 4</span>
+      <button type="button" class="btnPill btn-white" data-hero-pause aria-label="暫停輪播">
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 5v14"></path><path d="M16 5v14"></path></svg>
+        暫停
+      </button>
+    </div>
+
+    <p class="sr-only" role="status" aria-live="polite" data-hero-status></p>
+  </section>
+
+  <!-- 快速服務 -->
+  <section class="quickService" aria-labelledby="quick-h">
+    <div class="card">
+      <div class="pikaWrap"><img src="img/pika/pika-jump.webp" alt="" aria-hidden="true"></div>
+      <div class="body">
+        <h2 id="quick-h" class="kicker">快速服務</h2>
+        <div class="items">
+          <a class="item" href="service.html">
+            <span class="top">
+              <span class="title">育兒補助</span>
+              <span class="arrowBtn" aria-hidden="true">
+                <svg class="arrowIcon out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"></path></svg>
+                <svg class="arrowIcon in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"></path></svg>
+              </span>
+            </span>
+            <span class="desc">津貼申請與入帳查詢</span>
+          </a>
+          <a class="item" href="topic.html">
+            <span class="top">
+              <span class="title">招生資訊</span>
+              <span class="arrowBtn" aria-hidden="true">
+                <svg class="arrowIcon out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"></path></svg>
+                <svg class="arrowIcon in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"></path></svg>
+              </span>
+            </span>
+            <span class="desc">簡章、缺額與登記時程</span>
+          </a>
+          <a class="item" href="service.html">
+            <span class="top">
+              <span class="title">幼兒園查詢</span>
+              <span class="arrowBtn" aria-hidden="true">
+                <svg class="arrowIcon out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"></path></svg>
+                <svg class="arrowIcon in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"></path></svg>
+              </span>
+            </span>
+            <span class="desc">查詢本市合法立案園所</span>
+          </a>
+          <a class="item" href="forms.html">
+            <span class="top">
+              <span class="title">表件下載</span>
+              <span class="arrowBtn" aria-hidden="true">
+                <svg class="arrowIcon out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"></path></svg>
+                <svg class="arrowIcon in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"></path></svg>
+              </span>
+            </span>
+            <span class="desc">申請與報備表件</span>
+          </a>
+          <a class="item itemInline" href="law.html">
+            <span class="top">
+              <span class="title">法規查詢</span>
+              <span class="arrowBtn" aria-hidden="true">
+                <svg class="arrowIcon out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"></path></svg>
+                <svg class="arrowIcon in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"></path></svg>
+              </span>
+            </span>
+            <span class="desc">常用法規與法規資料庫</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 最新公告＋相關連結 -->
+  <section class="rowSplit">
+    <div class="rowSplit-main">
+      <div class="head">
+        <div class="flex-row-start gap-10">
+          <div class="titleSlant">
+            <h2>最新公告</h2>
+            <svg aria-hidden="true" class="rays" width="30" height="34" viewBox="0 0 30 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8l12-5"></path><path d="M4 17h15"></path><path d="M4 26l12 5"></path></svg>
+          </div>
+        </div>
+        <a href="news.html" class="btnPill">
+          更多公告
+          <svg aria-hidden="true" class="arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"></path></svg>
+        </a>
+      </div>
+
+      <div class="tabsPill" role="tablist" aria-label="公告分類">
+        <button type="button" role="tab" class="chip" aria-selected="true" data-news-tab="全部">全部</button>
+        <button type="button" role="tab" class="chip" aria-selected="false" data-news-tab="家長">家長</button>
+        <button type="button" role="tab" class="chip" aria-selected="false" data-news-tab="園所行政">園所行政</button>
+        <button type="button" role="tab" class="chip" aria-selected="false" data-news-tab="教保研習">教保研習</button>
+        <button type="button" role="tab" class="chip" aria-selected="false" data-news-tab="學前特教">學前特教</button>
+      </div>
+
+      <div class="listDotted" id="newsList">
+        <a class="dottedRow" href="news-detail.html" data-news-cat="家長">
+          <span class="date">2026.10.14</span>
+          <span class="tagPill tag-parent">家長</span>
+          <span class="title">新竹校園通「幼兒園也幼通」抽獎活動獲獎名單</span>
+        </a>
+        <a class="dottedRow" href="news-detail.html" data-news-cat="園所行政">
+          <span class="date">2026.10.13</span>
+          <span class="tagPill tag-admin">園所行政</span>
+          <span class="title">115 學年度私立教保服務機構專業學習社群審查結果</span>
+        </a>
+        <a class="dottedRow" href="news-detail.html" data-news-cat="教保研習">
+          <span class="date">2026.10.12</span>
+          <span class="tagPill tag-training">教保研習</span>
+          <span class="title">115 學年度教保服務人員增能研習報名</span>
+        </a>
+        <a class="dottedRow" href="news-detail.html" data-news-cat="學前特教">
+          <span class="date">2026.10.11</span>
+          <span class="tagPill tag-special">學前特教</span>
+          <span class="title">115 學年度學前特教鑑定安置說明會</span>
+        </a>
+        <a class="dottedRow" href="news-detail.html" data-news-cat="家長">
+          <span class="date">2026.10.10</span>
+          <span class="tagPill tag-parent">家長</span>
+          <span class="title">116 學年度公立及非營利幼兒園招生簡章公告</span>
+        </a>
+        <a class="dottedRow" href="news-detail.html" data-news-cat="園所行政">
+          <span class="date">2026.10.08</span>
+          <span class="tagPill tag-admin">園所行政</span>
+          <span class="title">幼兒園公共安全檢查注意事項</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="rowSplit-side">
+      <div class="cardLink">
+        <h2 class="titleBar">相關連結</h2>
+        <div class="listLine">
+          <a class="lineRow" href="https://www.ece.moe.edu.tw/" target="_blank" rel="noopener">
+            <span class="bar" aria-hidden="true"></span>
+            <span>全國教保資訊網</span>
+            <svg aria-hidden="true" class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16L16 8"></path><path d="M9.5 8H16v6.5"></path></svg>
+            <span class="sr-only">（另開新視窗）</span>
+          </a>
+          <a class="lineRow" href="https://register.hceb.edu.tw/" target="_blank" rel="noopener">
+            <span class="bar" aria-hidden="true"></span>
+            <span>新竹市公立及非營利幼兒園招生資訊網</span>
+            <svg aria-hidden="true" class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16L16 8"></path><path d="M9.5 8H16v6.5"></path></svg>
+            <span class="sr-only">（另開新視窗）</span>
+          </a>
+          <a class="lineRow" href="https://www.ece.moe.edu.tw/" target="_blank" rel="noopener">
+            <span class="bar" aria-hidden="true"></span>
+            <span>教育部國民及學前教育署</span>
+            <svg aria-hidden="true" class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16L16 8"></path><path d="M9.5 8H16v6.5"></path></svg>
+            <span class="sr-only">（另開新視窗）</span>
+          </a>
+          <a class="lineRow" href="https://www.hccg.gov.tw/" target="_blank" rel="noopener">
+            <span class="bar" aria-hidden="true"></span>
+            <span>新竹市特教資訊網</span>
+            <svg aria-hidden="true" class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16L16 8"></path><path d="M9.5 8H16v6.5"></path></svg>
+            <span class="sr-only">（另開新視窗）</span>
+          </a>
+          <a class="lineRow" href="https://www.hccg.gov.tw/" target="_blank" rel="noopener">
+            <span class="bar" aria-hidden="true"></span>
+            <span>新竹市政府社會處</span>
+            <svg aria-hidden="true" class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16L16 8"></path><path d="M9.5 8H16v6.5"></path></svg>
+            <span class="sr-only">（另開新視窗）</span>
+          </a>
+          <a class="lineRow" href="https://www.hc.edu.tw/" target="_blank" rel="noopener">
+            <span class="bar" aria-hidden="true"></span>
+            <span>新竹市教育網</span>
+            <svg aria-hidden="true" class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16L16 8"></path><path d="M9.5 8H16v6.5"></path></svg>
+            <span class="sr-only">（另開新視窗）</span>
+          </a>
+        </div>
+        <div class="flex-row-end">
+          <a href="links.html" class="btnText">
+            更多連結
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"></path></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 服務專區 -->
+  <section class="panelIdentity onGreen" aria-label="服務專區">
+    <div class="inner">
+      <div class="heading">
+        <h2>
+          <span class="quote" aria-hidden="true">“</span>服務專區<span class="quote" aria-hidden="true">”</span>
+        </h2>
+        <p>依你的身分，找到需要的公告與資料</p>
+      </div>
+
+      <div class="flex-row-top flex-wrap items-stretch gap-24">
+        <div class="tabsIdentity" role="tablist" aria-label="服務專區">
+          <button type="button" role="tab" aria-selected="true" data-zone="parent">
+            <span class="name">家長專區</span>
+            <span class="hint">招生、補助、查園</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-zone="admin">
+            <span class="name">行政專區</span>
+            <span class="hint">園務、填報、設變</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-zone="teacher">
+            <span class="name">教保服務人員專區</span>
+            <span class="hint">研習、進修、教學</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-zone="special">
+            <span class="name">學前特殊教育專區</span>
+            <span class="hint">鑑定、安置、支持</span>
+          </button>
+        </div>
+
+        <div role="tabpanel" class="panel">
+          <img class="pikaPeek" src="img/pika/pika-reading.webp" alt="" aria-hidden="true">
+          <div class="bubble" aria-hidden="true">
+            <svg viewBox="0 0 176 108"><g><circle cx="48" cy="52" r="34"></circle><circle cx="88" cy="38" r="34"></circle><circle cx="128" cy="52" r="34"></circle><circle cx="70" cy="70" r="30"></circle><circle cx="112" cy="70" r="30"></circle><path d="M34 76l-18 28 36-18z"></path></g></svg>
+            <span>想找哪種資料？<br>先選你的身分喔</span>
+          </div>
+
+          <div class="tabsLine" role="tablist" aria-label="家長專區 分類" id="zoneSubTabs">
+            <button type="button" role="tab" aria-selected="true" data-sub="招生">招生</button>
+            <button type="button" role="tab" aria-selected="false" data-sub="補助">補助</button>
+            <button type="button" role="tab" aria-selected="false" data-sub="查園">查園</button>
+          </div>
+
+          <div class="listDotted" id="zoneItems">
+            <a class="dottedRow" href="service.html">
+              <span class="date">2026.11.12</span>
+              <span class="title">116 學年度公立及非營利幼兒園招生簡章</span>
+              <span class="format" title="附件" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"></path></svg>
+              </span>
+              <span class="sr-only">附件</span>
+            </a>
+            <a class="dottedRow" href="service.html">
+              <span class="date">2026.11.05</span>
+              <span class="title">招生登記系統操作影片</span>
+              <span class="format" title="外連" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg>
+              </span>
+              <span class="sr-only">外連（另開新視窗）</span>
+            </a>
+            <a class="dottedRow" href="service.html">
+              <span class="date">2026.10.28</span>
+              <span class="title">各階段缺額表</span>
+              <span class="format" title="附件" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"></path></svg>
+              </span>
+              <span class="sr-only">附件</span>
+            </a>
+            <a class="dottedRow" href="service.html">
+              <span class="date">2026.10.20</span>
+              <span class="title">招生常見問題 Q&amp;A</span>
+              <span class="format" title="網頁" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"></path></svg>
+              </span>
+              <span class="sr-only">網頁</span>
+            </a>
+          </div>
+
+          <div class="flex-row-end">
+            <a href="service.html" class="btnPill" id="zoneMoreBtn">
+              前往家長專區，看全部招生資料
+              <svg aria-hidden="true" class="arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"></path></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 業務主題 -->
+  <section class="bandSlant" aria-labelledby="topic-h">
+    <div class="headingTilt">
+      <div class="headingCenter">
+        <p class="kicker">
+          <span class="slash left" aria-hidden="true"></span>
+          <span class="label">依業務查找資料與表件</span>
+          <span class="slash right" aria-hidden="true"></span>
+        </p>
+        <h2 id="topic-h">業務主題</h2>
+      </div>
+      <img class="headingTilt-pika" src="img/pika/pika-dash.webp" alt="" aria-hidden="true">
+    </div>
+
+    <div class="gridCircle">
+      <a class="cardCircle" href="topic.html">
+        <span class="circleWrap">
+          <img class="pikaPeek" src="img/pika/pika-baby.webp" alt="" aria-hidden="true">
+          <span class="circle">
+            <img src="img/topic/topic-enroll-a.webp" alt="">
+          </span>
+        </span>
+        <span class="name">招生與就學</span>
+      </a>
+      <a class="cardCircle" href="topic.html">
+        <span class="circleWrap">
+          <img class="pikaPeek" src="img/pika/pika-baby.webp" alt="" aria-hidden="true">
+          <span class="circle">
+            <img src="img/topic/topic-public-a.webp" alt="">
+          </span>
+        </span>
+        <span class="name">公共化／準公共</span>
+      </a>
+      <a class="cardCircle" href="topic.html">
+        <span class="circleWrap">
+          <img class="pikaPeek" src="img/pika/pika-baby.webp" alt="" aria-hidden="true">
+          <span class="circle">
+            <img src="img/topic/topic-setup-a.webp" alt="">
+          </span>
+        </span>
+        <span class="name">園所設立與變更</span>
+      </a>
+      <a class="cardCircle" href="topic.html">
+        <span class="circleWrap">
+          <img class="pikaPeek" src="img/pika/pika-baby.webp" alt="" aria-hidden="true">
+          <span class="circle">
+            <img src="img/topic/topic-evaluation-a.webp" alt="">
+          </span>
+        </span>
+        <span class="name">評鑑與園務管理</span>
+      </a>
+      <a class="cardCircle" href="topic.html">
+        <span class="circleWrap">
+          <img class="pikaPeek" src="img/pika/pika-baby.webp" alt="" aria-hidden="true">
+          <span class="circle">
+            <img src="img/topic/topic-special-ed-a.webp" alt="">
+          </span>
+        </span>
+        <span class="name">學前特殊教育</span>
+      </a>
+      <a class="cardCircle" href="topic.html">
+        <span class="circleWrap">
+          <img class="pikaPeek" src="img/pika/pika-baby.webp" alt="" aria-hidden="true">
+          <span class="circle">
+            <img src="img/topic/topic-health-safety-a.webp" alt="">
+          </span>
+        </span>
+        <span class="name">衛生保健與安全</span>
+      </a>
+      <a class="cardCircle" href="topic.html">
+        <span class="circleWrap">
+          <img class="pikaPeek" src="img/pika/pika-baby.webp" alt="" aria-hidden="true">
+          <span class="circle">
+            <img src="img/topic/topic-training-b.webp" alt="">
+          </span>
+        </span>
+        <span class="name">教保研習教學</span>
+      </a>
+      <a class="cardCircle" href="topic.html">
+        <span class="circleWrap">
+          <img class="pikaPeek" src="img/pika/pika-baby.webp" alt="" aria-hidden="true">
+          <span class="circle">
+            <img src="img/topic/topic-law-forms-a.webp" alt="">
+          </span>
+        </span>
+        <span class="name">法規函釋與表件</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 常用系統 -->
+  <section class="bandOrganic" aria-labelledby="sys-h">
+    <svg class="blob top-left" aria-hidden="true" viewBox="0 0 600 420"><path d="M70 92C112 30 196 52 252 26s150-36 214 18 118 52 104 132-74 74-92 132-76 120-170 98-118-70-176-62S14 382 18 306s-26-88 4-142S40 136 70 92z"></path></svg>
+    <svg class="blob bottom-right" aria-hidden="true" viewBox="0 0 420 320"><path d="M96 40c46-36 92 4 140-6s104-44 142 0 30 98 14 142 22 84-18 118-96 4-138 20-104 30-148-8-62-76-48-120 10-60 18-92S60 68 96 40z"></path></svg>
+
+    <div class="headingCenter">
+      <p class="kicker">
+        <span class="slash left" aria-hidden="true"></span>
+        <span class="label">依身分，直接前往常用的系統</span>
+        <span class="slash right" aria-hidden="true"></span>
+      </p>
+      <h2 id="sys-h">常用系統</h2>
+    </div>
+
+    <div class="gridTriple">
+      <div class="cardGroup is-parent">
+        <h3 class="head">
+          <button type="button" class="headBtn" aria-expanded="false" aria-controls="sysListParent">
+            <span class="avatar"><img src="img/pika/pika-family.webp" alt=""></span>
+            <span class="name">家長</span>
+            <span class="toggleIcon" aria-hidden="true"><span class="bar"></span><span class="barV"></span></span>
+          </button>
+        </h3>
+        <div class="listLine" id="sysListParent" hidden>
+          <a class="lineRow link-local" href="#">
+            <span class="bar" aria-hidden="true"></span>
+            <span>幼兒園招生登記系統</span>
+            <svg aria-hidden="true" class="arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16L16 8"></path><path d="M9.5 8H16v6.5"></path></svg>
+          </a>
+          <a class="lineRow link-local" href="#">
+            <span class="bar" aria-hidden="true"></span>
+            <span>立案幼兒園查詢</span>
+            <svg aria-hidden="true" class="arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16L16 8"></path><path d="M9.5 8H16v6.5"></path></svg>
+          </a>
+          <a class="lineRow link-local" href="#">
+            <span class="bar" aria-hidden="true"></span>
+            <span>育兒津貼申請</span>
+            <svg aria-hidden="true" class="arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16L16 8"></path><path d="M9.5 8H16v6.5"></path></svg>
+          </a>
+          <a class="lineRow link-local" href="#">
+            <span class="bar" aria-hidden="true"></span>
+            <span>幼兒園基礎評鑑查詢</span>
+            <svg aria-hidden="true" class="arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16L16 8"></path><path d="M9.5 8H16v6.5"></path></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="cardGroup is-teacher">
+        <h3 class="head">
+          <button type="button" class="headBtn" aria-expanded="false" aria-controls="sysListTeacher">
+            <span class="avatar"><img src="img/pika/pika-blocks.webp" alt=""></span>
+            <span class="name">教保服務人員</span>
+            <span class="toggleIcon" aria-hidden="true"><span class="bar"></span><span class="barV"></span></span>
+          </button>
+        </h3>
+        <div class="listLine" id="sysListTeacher" hidden>
+          <a class="lineRow" href="#">
+            <span class="bar" aria-hidden="true"></span>
+            <span>教師研習護照</span>
+            <svg aria-hidden="true" class="arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16L16 8"></path><path d="M9.5 8H16v6.5"></path></svg>
+          </a>
+          <a class="lineRow" href="#">
+            <span class="bar" aria-hidden="true"></span>
+            <span>全國教保資訊網</span>
+            <svg aria-hidden="true" class="arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16L16 8"></path><path d="M9.5 8H16v6.5"></path></svg>
+          </a>
+          <a class="lineRow" href="#">
+            <span class="bar" aria-hidden="true"></span>
+            <span>CRC 不適任人員查詢</span>
+            <svg aria-hidden="true" class="arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16L16 8"></path><path d="M9.5 8H16v6.5"></path></svg>
+          </a>
+          <a class="lineRow" href="#">
+            <span class="bar" aria-hidden="true"></span>
+            <span>特教通報網</span>
+            <svg aria-hidden="true" class="arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16L16 8"></path><path d="M9.5 8H16v6.5"></path></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="cardGroup is-admin">
+        <h3 class="head">
+          <button type="button" class="headBtn" aria-expanded="false" aria-controls="sysListAdmin">
+            <span class="avatar"><img src="img/pika/pika-hat.webp" alt=""></span>
+            <span class="name">幼兒園行政</span>
+            <span class="toggleIcon" aria-hidden="true"><span class="bar"></span><span class="barV"></span></span>
+          </button>
+        </h3>
+        <div class="listLine" id="sysListAdmin" hidden>
+          <a class="lineRow" href="#">
+            <span class="bar" aria-hidden="true"></span>
+            <span>全國幼生管理系統</span>
+            <svg aria-hidden="true" class="arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16L16 8"></path><path d="M9.5 8H16v6.5"></path></svg>
+          </a>
+          <a class="lineRow" href="#">
+            <span class="bar" aria-hidden="true"></span>
+            <span>校園食材登錄平臺</span>
+            <svg aria-hidden="true" class="arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16L16 8"></path><path d="M9.5 8H16v6.5"></path></svg>
+          </a>
+          <a class="lineRow" href="#">
+            <span class="bar" aria-hidden="true"></span>
+            <span>公共安全填報</span>
+            <svg aria-hidden="true" class="arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16L16 8"></path><path d="M9.5 8H16v6.5"></path></svg>
+          </a>
+          <a class="lineRow" href="#">
+            <span class="bar" aria-hidden="true"></span>
+            <span>人事資訊上傳</span>
+            <svg aria-hidden="true" class="arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16L16 8"></path><path d="M9.5 8H16v6.5"></path></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div data-layout="layout/footer.html"></div>
+
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/all.js"></script>
+</body>
+</html>

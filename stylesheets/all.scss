@@ -1,0 +1,51 @@
+// ============================================================
+// 全站 SCSS 編譯入口（CLAUDE.md §2：由 Live Sass Compiler 輸出 css/all.css）
+// 匯入順序：Bootstrap functions → 設計 token／變數覆寫 → Bootstrap → 基礎 → 元件
+// ============================================================
+
+@import "../node_modules/bootstrap/scss/functions";
+@import "helpers/variables";
+@import "../node_modules/bootstrap/scss/bootstrap";
+
+@import "base/font";
+@import "base/base";
+@import "base/flex";
+
+@import "components/bootstrapIcons";
+@import "components/btnPill";
+@import "components/tagPill";
+@import "components/tabsLine";
+@import "components/listDotted";
+@import "components/listLine";
+@import "components/cardRound";
+@import "components/sectionTitle";
+@import "components/sectionHeading";
+@import "components/quickService";
+@import "components/news";
+@import "components/topic";
+@import "components/backTop";
+@import "components/fontSize";
+@import "components/header";
+@import "components/mobileMenu";
+@import "components/hero";
+@import "components/serviceZone";
+@import "components/systems";
+@import "components/footer";
+@import "components/pageHero";
+@import "components/sectionIntro";
+@import "components/searchFilter";
+@import "components/introHead";
+@import "components/cardStaff";
+@import "components/cardPhoneGroup";
+@import "components/report";
+@import "components/pagination";
+@import "components/newsList";
+@import "components/articlePage";
+@import "components/topicPage";
+@import "components/lawPage";
+@import "components/linksPage";
+@import "components/servicePage";
+@import "components/faqPage";
+@import "components/sitemapPage";
+@import "components/formsPage";
+@import "components/homeIntro";

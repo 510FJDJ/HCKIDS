@@ -1,0 +1,361 @@
+// ============================================================
+// 關於我們：區塊標題（numbered）、科室介紹、聯絡卡（design.md §5.3／§7.4）
+// ============================================================
+
+.sectionHead {
+  display: flex;
+  align-items: center;
+  gap: $sp-14;
+  margin-bottom: $sp-32;
+}
+
+.sectionHead .num {
+  flex: none;
+  font-family: $font-number;
+  font-size: $fz-body-m;
+  font-weight: 500;
+  letter-spacing: .16em;
+  color: $brand-green;
+}
+
+.sectionHead h2 {
+  margin: 0;
+  font-size: $fz-article;
+  font-weight: 700;
+  color: $ink-navy;
+  white-space: nowrap;
+  letter-spacing: .1em;
+}
+
+.sectionHead .line {
+  flex: 1 1 auto;
+  height: 1px;
+  background: $line-soft;
+}
+
+.pageSection {
+  padding-block: $sp-56;
+}
+
+.pageSection .intro {
+  margin: 0 0 $sp-16;
+  font-size: $fz-body-m;
+  color: $ink-body;
+}
+
+.pageSection .resultText {
+  margin: $sp-16 0;
+  font-size: $fz-body-s;
+  color: $ink-muted;
+}
+
+// ---- 01 科室介紹 ----
+.deptGrid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: $sp-32;
+  align-items: start;
+}
+
+.deptGrid .deptDesc {
+  font-size: $fz-body-m;
+  line-height: 1.7;
+  color: $ink-body;
+}
+
+.deptGrid .deptDesc h3 {
+  margin: 0 0 $sp-20;
+  font-size: $fz-item;
+  font-weight: 700;
+  color: $brand-green-deep;
+  letter-spacing: .1em;
+}
+
+.headCard {
+  display: flex;
+  align-items: center;
+  gap: $sp-16;
+  padding: $sp-20;
+  margin-top: $sp-20;
+  border: 1px solid $line-default;
+  border-radius: $radius-card;
+  background: $surface-card;
+}
+
+.headCard .name {
+  margin: 0;
+  font-size: $fz-item;
+  font-weight: 700;
+  color: $ink-navy;
+}
+
+.headCard .role {
+  margin: 2px 0 0;
+  font-size: $fz-body-s;
+  color: $ink-muted;
+}
+
+.boxContact {
+  position: relative;
+  padding: $sp-28 $sp-24 $sp-24;
+  border-radius: $radius-card;
+  background: $brand-green;
+  color: #FFFFFF;
+}
+
+// 小字（14–15px）在 $brand-green 底上，純 $accent-cream 對比只有約 4.1:1，加亮至 4.5:1 以上
+$accent-cream-onGreen: mix($accent-cream, #FFFFFF, 60%);
+
+.boxContact .pika {
+  position: absolute;
+  inset-inline-end: $sp-20;
+  top: -72px;
+  width: 96px;
+  height: auto;
+}
+
+.boxContact h3 {
+  margin: 0 0 $sp-18;
+  font-size: $fz-item;
+  font-weight: 700;
+  color: $accent-cream;
+  letter-spacing: .1em;
+}
+
+.boxContact .phoneList {
+  list-style: none;
+  margin: $sp-20 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $sp-12;
+}
+
+.boxContact .phoneList li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $sp-16;
+  padding: $sp-12 $sp-16;
+  border-radius: $radius-md;
+  background: rgba(255, 255, 255, .1);
+  border: 1px solid rgba(255, 255, 255, .16);
+}
+
+.boxContact .callIcon {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: $radius-circle;
+  background: #FFFFFF;
+  color: $brand-green-deep;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.boxContact .phoneLink {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: #FFFFFF;
+  text-decoration: none;
+}
+
+.boxContact .phoneLink .label {
+  font-size: $fz-body-s;
+  color: $accent-cream-onGreen;
+}
+
+.boxContact .phoneLink .num {
+  font-family: $font-number;
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: .02em;
+}
+
+.boxContact .phoneLink:hover .num,
+.boxContact .phoneLink:focus-visible .num {
+  text-decoration: underline;
+}
+
+.boxContact dl {
+  margin: 0;
+  padding-top: $sp-16;
+  border-top: 1px solid rgba(255, 255, 255, .28);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: $sp-6 $sp-12;
+  font-size: $fz-body-s;
+}
+
+.boxContact dt {
+  color: $accent-cream-onGreen;
+}
+
+.boxContact dd {
+  margin: 0;
+}
+
+@media (max-width: $bp-900) {
+  .deptGrid { grid-template-columns: 1fr; }
+  .boxContact { margin-top: $sp-8; }
+  .boxContact .pika { width: 72px; top: -48px; inset-inline-end: $sp-16; }
+}
+
+// ---- 結尾提示框（找不到承辦人 / 常見問題） ----
+.boxTip {
+  position: relative;
+  margin-top: $sp-32;
+  padding: $sp-24 $sp-28;
+  padding-inline-start: 132px;
+  border-radius: $radius-card;
+  background: $surface-cream;
+}
+
+.boxTip .pika {
+  position: absolute;
+  inset-inline-start: $sp-20;
+  transform: translateY(-25%);
+  bottom: 0;
+  width: 96px;
+  height: auto;
+}
+
+.boxTip p {
+  margin: 0 0 $sp-12;
+  font-size: $fz-body-m;
+  color: $ink-body;
+}
+
+.boxTip a:not(.btnPill) {
+  color: $brand-green-deep;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  font-weight: 500;
+}
+
+.boxTip a:not(.btnPill):hover {
+  color: $brand-green;
+}
+
+@media (max-width: $bp-900) {
+  .boxTip { padding-inline-start: $sp-24; padding-top: 104px; }
+  .boxTip .pika { inset-inline-start: $sp-20; top: $sp-16; bottom: auto; width: 72px; }
+}
+
+// 變體：找不到承辦人／先看常見問題（關於我們頁尾）—— 文字與按鈕並排
+.boxTipFaq {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: $sp-20 $sp-24;
+  padding-inline-start: $sp-28;
+}
+
+.boxTipFaq .pika {
+  position: static;
+  flex: none;
+  width: 64px;
+  transform: translateY(-2%);
+}
+
+.boxTipFaq .tipMain {
+  display: flex;
+  align-items: center;
+  gap: $sp-20;
+}
+
+.boxTipFaq p {
+  margin: 0;
+}
+
+.boxTipFaq .tel {
+  font-family: $font-number;
+  font-weight: 500;
+  color: $ink-navy;
+}
+
+.boxTipFaq .btnTip {
+  flex: none;
+  margin-left:auto;
+}
+
+.boxTipFaq .tipPrefix {
+  display: none;
+}
+
+@media (max-width: $bp-900) {
+  .boxTipFaq {
+    flex-direction: column;
+    align-items: stretch;
+    padding: $sp-20;
+  }
+  .boxTipFaq .btnTip {
+    width: 100%;
+    justify-content: center;
+  }
+  .boxTipFaq .tipExtra {
+    display: none;
+  }
+  .boxTipFaq .tipPrefix {
+    display: inline;
+  }
+}
+
+// 變體：找不到要的法規／連結失效（法規查詢、常用連結頁尾）—— 標題與皮卡並排，下方可選按鈕
+.boxTipTitle {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas:
+    "pika title btn"
+    "pika desc  desc";
+  column-gap: $sp-24;
+  row-gap: $sp-8;
+  align-items: center;
+  padding-inline-start: $sp-28;
+}
+
+.boxTipTitle .pika {
+  grid-area: pika;
+  position: static;
+  align-self: start;
+  width: 64px;
+}
+
+.boxTipTitle .tipTitle {
+  grid-area: title;
+  margin: 0;
+  font-weight: 700;
+  color: $ink-navy;
+}
+
+.boxTipTitle .tipDesc {
+  grid-area: desc;
+  margin: 0;
+}
+
+.boxTipTitle .btnTip {
+  grid-area: btn;
+  flex: none;
+}
+
+@media (max-width: $bp-900) {
+  .boxTipTitle {
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      "pika title"
+      "desc desc"
+      "btn  btn";
+    padding: $sp-20;
+  }
+  .boxTipTitle .pika {
+    width: 56px;
+    transform: translateY(-2%);
+  }
+  .boxTipTitle .btnTip {
+    width: 100%;
+    justify-content: center;
+  }
+}

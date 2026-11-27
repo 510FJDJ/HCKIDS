@@ -1,0 +1,105 @@
+// ============================================================
+// 關於我們 03 聯絡電話一覽：依電話分組卡片（design.md §7.4）
+// ============================================================
+
+.phoneGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: $sp-24;
+}
+
+.cardPhoneGroup {
+  border: 1px solid $line-default;
+  border-radius: $radius-card;
+  overflow: hidden;
+  background: $surface-card;
+}
+
+.cardPhoneGroup .head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $sp-16;
+  padding: $sp-10 $sp-24;
+  background: $surface-mint-2;
+}
+
+.cardPhoneGroup .head a {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: $ink-navy;
+  text-decoration: none;
+}
+
+.cardPhoneGroup .head .label {
+  font-size: $fz-body-s;
+  color: $ink-muted;
+}
+
+.cardPhoneGroup .head .num {
+  font-family: $font-number;
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: $brand-green-deep;
+}
+
+.cardPhoneGroup .head a:hover .num,
+.cardPhoneGroup .head a:focus-visible .num {
+  text-decoration: underline;
+}
+
+.cardPhoneGroup .head .callIcon {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: $radius-circle;
+  background: $brand-green;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cardPhoneGroup ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cardPhoneGroup li {
+  display: flex;
+  align-items: baseline;
+  gap: $sp-16;
+  padding: $sp-14 $sp-24;
+  border-bottom: 1px dotted $line-dotted;
+}
+
+.cardPhoneGroup li:last-child {
+  border-bottom: 0;
+}
+
+.cardPhoneGroup .staffName {
+  flex: 0 0 80px;
+  font-size: $fz-body-m;
+  font-weight: 500;
+  color: $ink-navy;
+}
+
+.cardPhoneGroup .staffSummary {
+  font-size: $fz-body-s;
+  color: $ink-muted;
+}
+
+@media (max-width: $bp-900) {
+  .phoneGrid { grid-template-columns: 1fr; }
+
+  .cardPhoneGroup li {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .cardPhoneGroup .staffName {
+    flex: none;
+  }
+}

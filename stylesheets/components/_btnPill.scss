@@ -1,0 +1,264 @@
+// ============================================================
+// 按鈕元件（design.md §7.1）
+// ============================================================
+
+.btnPill {
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-8;
+  min-height: 44px;
+  padding: 0 $sp-24;
+  border-radius: $radius-pill;
+  border: 1px solid $brand-green;
+  background: $surface-card;
+  color: $ink-navy;
+  font-size: $fz-body-m;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background $dur-ui ease, color $dur-ui ease;
+}
+
+.btnPill .arrow {
+  color: $brand-green;
+  flex: none;
+  transition: transform $dur-ui ease;
+}
+
+.btnPill:hover,
+.btnPill:focus-visible {
+  background: $surface-mint;
+  color: $brand-green;
+}
+
+.btnPill:hover .arrow {
+  transform: translateX(3px);
+}
+
+// 淺綠底無外框變體（次要強調，如承辦人電話）
+.btnPill.btn-mint {
+  border-color: transparent;
+  background: $surface-mint;
+  color: $brand-green-deep;
+}
+
+.btnPill.btn-mint:hover,
+.btnPill.btn-mint:focus-visible {
+  border-color: $brand-green;
+  background: $surface-mint;
+  color: $brand-green-deep;
+}
+
+// 白底無外框變體（疊在深色照片上的控制按鈕）
+.btnPill.btn-white {
+  border-color: transparent;
+}
+
+.btnPill.btn-white:hover,
+.btnPill.btn-white:focus-visible {
+  border-color: $brand-green;
+}
+
+// 文字連結（更多連結）
+.btnText {
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-6;
+  color: $brand-green;
+  font-size: $fz-body-m;
+  min-height: 44px;
+}
+
+.btnText:hover,
+.btnText:focus-visible {
+  color: $brand-green-deep;
+}
+
+// 膠囊篩選（Chip）
+.chip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: $sp-8 $sp-18;
+  border-radius: $radius-pill;
+  border: 1px solid $line-chip;
+  background: $surface-card;
+  color: $ink-body;
+  font-size: $fz-body-s;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background $dur-ui ease, color $dur-ui ease, border-color $dur-ui ease;
+}
+
+.chip[aria-selected="true"],
+.chip.is-selected {
+  background: $brand-green;
+  border-color: $brand-green;
+  color: #FFFFFF;
+}
+
+.chip:hover:not([aria-selected="true"]) {
+  border-color: $brand-green;
+  color: $brand-green;
+}
+
+// 篩選膠囊內的筆數徽章（表件下載、服務專區次分類）
+.chip .count {
+  display: inline-flex;
+  align-items: center;
+  margin-inline-start: $sp-8;
+  font-family: $font-number;
+  font-size: $fz-body-s;
+  font-weight: 500;
+  border-radius: $radius-pill;
+  padding: 0 $sp-8;
+  background: $surface-mint;
+  color: $ink-muted;
+}
+
+.chip[aria-selected="true"] .count {
+  background: #FFFFFF;
+  color: $brand-green-deep;
+}
+
+// 圓形 icon 按鈕（輪播上一張／下一張）
+.btnCircle {
+  width: 44px;
+  height: 44px;
+  border-radius: $radius-circle;
+  border: 0;
+  background: $surface-card;
+  color: $brand-green;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex: none;
+}
+
+.btnCircle:hover,
+.btnCircle:focus-visible {
+  background: $surface-mint;
+}
+
+// 功能列橫幅按鈕（填滿功能列高度的色塊按鈕）
+.btnBar {
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-8;
+  padding: $sp-14 $sp-40;
+  font-size: $fz-body-s;
+  font-weight: 500;
+}
+
+.btnBar i.bi {
+  font-size: 1.15em;
+  line-height: 1;
+}
+
+@keyframes reportShake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20%, 60% {
+    transform: translateX(-3px);
+  }
+  40%, 80% {
+    transform: translateX(3px);
+  }
+}
+
+@keyframes iconFlashYellow {
+  0%, 100% {
+    color: #FFFFFF;
+    filter: drop-shadow(0 0 0 transparent);
+  }
+  50% {
+    color: #FFE600; 
+    filter: drop-shadow(0 0 5px rgba(255, 230, 0, 0.85));
+  }
+}
+
+.btnBar.btn-red {
+  background: $alert-red;
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  i {
+    transition: color 0.2s ease;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background: darken($alert-red, 6%);
+    color: #FFFFFF;
+    animation: reportShake 0.45s ease-in-out;
+
+    i {
+
+      animation: iconFlashYellow 0.8s ease-in-out infinite;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btnBar.btn-red:hover,
+  .btnBar.btn-red:focus-visible {
+    animation: none;
+
+    i {
+      animation: none;
+      color: #FFE600;
+    }
+  }
+}
+
+
+@media (max-width: $bp-1320) {
+  .btnBar {
+  border-radius: $radius-md;
+}
+
+}
+// 膠囊按鈕（左側實心圓＋白色箭頭）
+.btnPillLead {
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-10;
+  min-height: 44px;
+  padding: $sp-4 $sp-18 $sp-4 $sp-4;
+  border-radius: $radius-pill;
+  border: 1px solid $brand-green;
+  background: $surface-card;
+  color: $ink-navy;
+  font-size: $fz-body-m;
+  font-weight: 500;
+}
+
+.btnPillLead .dot {
+  width: 32px;
+  height: 32px;
+  border-radius: $radius-circle;
+  background: $brand-green;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  transition: transform $dur-move ease;
+}
+
+.btnPillLead:hover .dot,
+.btnPillLead:focus-visible .dot {
+  transform: translate(-2px, -2px);
+}
+
+// aria-disabled：用文字說明原因，不只靠樣式
+[aria-disabled="true"] {
+  opacity: .5;
+  cursor: not-allowed;
+}

@@ -1,0 +1,56 @@
+// ============================================================
+// 分頁（design.md §7.10）：公告列表每頁 10 筆、表件超過 20 份使用
+// ============================================================
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $sp-8;
+  margin-top: $sp-32;
+}
+
+.pagination .pageNumbers {
+  display: flex;
+  align-items: center;
+  gap: $sp-8;
+}
+
+.pagination .pageBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+  padding-inline: $sp-8;
+  border-radius: $radius-circle;
+  border: 1px solid $line-chip;
+  background: $surface-card;
+  color: $ink-body;
+  font-family: $font-number;
+  font-size: $fz-body-m;
+  font-weight: 500;
+  flex: none;
+}
+
+.pagination .pageBtn:hover,
+.pagination .pageBtn:focus-visible {
+  border-color: $brand-green;
+  color: $brand-green;
+}
+
+.pagination .pageBtn[aria-current="page"] {
+  border-color: $brand-green;
+  background: $brand-green;
+  color: #FFFFFF;
+}
+
+.pagination .pageBtn[aria-disabled="true"] {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.pagination .pageBtn[aria-disabled="true"]:hover {
+  border-color: $line-chip;
+  color: $ink-body;
+}

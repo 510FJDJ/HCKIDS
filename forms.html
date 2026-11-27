@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<script>
+if (/^#(goCenter|AU|AC|AZ)$/.test(window.location.hash)) {
+  history.replaceState(null, '', window.location.pathname + window.location.search);
+}
+</script>
+<meta charset="UTF-8">
+<title>表件下載｜新竹市學前教育網｜新竹市政府教育處</title>
+<link rel="icon" type="image/webp" href="img/logo/logo.webp">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="新竹市學前教育網表件下載，依家長、教保服務人員、幼兒園三種身分，提供常用申請表件 ODF 開放格式下載。">
+<link rel="stylesheet" href="css/all.css">
+</head>
+<body data-nav="表件下載">
+
+<div data-layout="layout/header.html"></div>
+
+<main id="goCenter" tabindex="-1">
+  <a href="#AC" id="AC" accesskey="C" title="中央內容區" class="guideBrick sr-only focusable">:::</a>
+
+  <section class="innerHero" aria-labelledby="page-h">
+    <div class="photoCard">
+      <img class="photo" src="img/banner/page-header.webp" alt="">
+      <div class="warm" aria-hidden="true"></div>
+      <div class="hero-pat" aria-hidden="true"></div>
+
+      <div class="textLayer">
+        <nav class="breadcrumbNav" aria-label="麵包屑">
+          <ol>
+            <li>
+              <a href="index.html" aria-label="首頁">
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-6h4v6"></path></svg>
+              </a>
+            </li>
+            <li aria-hidden="true">›</li>
+            <li><a href="forms.html">表件下載</a></li>
+            <li aria-hidden="true">›</li>
+            <li aria-current="page" data-forms-crumb>家長</li>
+          </ol>
+        </nav>
+
+        <h1 id="page-h">表件下載</h1>
+        <span class="titleLine" aria-hidden="true"></span>
+        <p class="subtitle">依身分找到需要的申請表件，一律提供 ODF 開放格式。</p>
+      </div>
+    </div>
+  </section>
+
+  <nav class="jumpNav tabsScroll zoneTabs" aria-label="表件身分" data-forms-tabs>
+    <div class="inner" role="tablist" aria-label="表件身分">
+      <a href="#parent" id="parent" role="tab" aria-selected="true" aria-controls="panel-parent" tabindex="0" data-zone="parent"><span class="full">家長</span><span class="short">家長</span><span class="count">8</span></a>
+      <a href="#teacher" id="teacher" role="tab" aria-selected="false" aria-controls="panel-teacher" tabindex="-1" data-zone="teacher"><span class="full">教保服務人員</span><span class="short">教保人員</span><span class="count">7</span></a>
+      <a href="#kinder" id="kinder" role="tab" aria-selected="false" aria-controls="panel-kinder" tabindex="-1" data-zone="kinder"><span class="full">幼兒園</span><span class="short">幼兒園</span><span class="count">10</span></a>
+    </div>
+  </nav>
+
+  <div class="pageWrap">
+
+    <!-- 家長 -->
+    <div class="svcPanel" role="tabpanel" id="panel-parent" aria-labelledby="parent" data-forms-panel>
+
+      <div class="introHead">
+        <div class="introMain">
+          <img class="pika" src="img/pika/pika-agent-sign.webp" alt="" aria-hidden="true">
+          <div class="introCol">
+            <span class="badge">找表件？先選身分就對了
+              <svg class="badgeTail" width="16" height="10" viewBox="0 0 16 10" aria-hidden="true"><polygon points="0,0 16,0 5,10"></polygon></svg>
+            </span>
+            <h2>家長表件</h2>
+            <p class="introDesc">招生登記、就學補助與特教鑑定等家長需填寫的申請表件。</p>
+          </div>
+        </div>
+
+        <div class="searchBox">
+          <label for="formsSearch-parent">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg>
+            <span class="sr-only">搜尋家長表件名稱</span>
+          </label>
+          <input type="search" id="formsSearch-parent" placeholder="搜尋表件名稱，例如：招生、補助" autocomplete="off" data-forms-search>
+          <button type="button" class="clearBtn" aria-label="清除搜尋文字" hidden data-forms-clear>
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="svcFilterRow">
+        <div class="tabsPill" role="tablist" aria-label="家長表件分類" data-forms-subs>
+          <button type="button" id="tab-fparent-0" role="tab" class="chip" aria-selected="true" tabindex="0" aria-controls="list-fparent" data-sub="全部">全部<span class="count">8</span></button>
+          <button type="button" id="tab-fparent-1" role="tab" class="chip" aria-selected="false" tabindex="-1" aria-controls="list-fparent" data-sub="招生">招生<span class="count">2</span></button>
+          <button type="button" id="tab-fparent-2" role="tab" class="chip" aria-selected="false" tabindex="-1" aria-controls="list-fparent" data-sub="補助">補助<span class="count">3</span></button>
+          <button type="button" id="tab-fparent-3" role="tab" class="chip" aria-selected="false" tabindex="-1" aria-controls="list-fparent" data-sub="特教">特教<span class="count">2</span></button>
+          <button type="button" id="tab-fparent-4" role="tab" class="chip" aria-selected="false" tabindex="-1" aria-controls="list-fparent" data-sub="其他">其他<span class="count">1</span></button>
+        </div>
+        <p class="svcResult" aria-live="polite" data-forms-result>全部｜共 <strong>8</strong> 份表件</p>
+      </div>
+
+      <div class="tableCardWrap" id="list-fparent" role="tabpanel" aria-labelledby="tab-fparent-0">
+        <table class="tableCard" data-forms-list data-row-prefix="P">
+          <caption class="sr-only">家長表件列表</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="colNo">編號</th>
+              <th scope="col">表件名稱</th>
+              <th scope="col" class="colCat">業務分類</th>
+              <th scope="col" class="colDate">更新日期</th>
+              <th scope="col" class="colDl">檔案下載</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-sub="招生">
+              <td class="colNo" data-label="編號"><span>01</span></td>
+              <td data-label="表件名稱"><span class="rowTitleGroup"><span class="rowTitle">116 學年度公立及非營利幼兒園招生登記表</span><span class="rowNote">附於招生簡章，現場登記時繳交</span></span></td>
+              <td class="colCat" data-label="業務分類"><span><span class="tagPill tag-parent">招生</span></span></td>
+              <td class="colDate" data-label="更新日期"><span>2026.11.10</span></td>
+              <td class="colDl" data-label="檔案下載">
+                <div class="dlFiles">
+                  <a class="chipFile tag-odt" href="#" download aria-label="下載 116 學年度公立及非營利幼兒園招生登記表（ODT 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>ODT</a>
+                  <a class="chipFile tag-pdf" href="#" download aria-label="下載 116 學年度公立及非營利幼兒園招生登記表（PDF 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>PDF</a>
+                </div>
+              </td>
+            </tr>
+            <tr data-sub="招生">
+              <td class="colNo" data-label="編號"><span>02</span></td>
+              <td data-label="表件名稱"><span class="rowTitle">幼兒轉園（轉出／轉入）申請書</span></td>
+              <td class="colCat" data-label="業務分類"><span><span class="tagPill tag-parent">招生</span></span></td>
+              <td class="colDate" data-label="更新日期"><span>2026.10.30</span></td>
+              <td class="colDl" data-label="檔案下載">
+                <div class="dlFiles">
+                  <a class="chipFile tag-odt" href="#" download aria-label="下載 幼兒轉園（轉出／轉入）申請書（ODT 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>ODT</a>
+                  <a class="chipFile tag-pdf" href="#" download aria-label="下載 幼兒轉園（轉出／轉入）申請書（PDF 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>PDF</a>
+                </div>
+              </td>
+            </tr>
+            <tr data-sub="補助">
+              <td class="colNo" data-label="編號"><span>03</span></td>
+              <td data-label="表件名稱"><span class="rowTitle">2 至 6 歲幼兒就學補助申請表</span></td>
+              <td class="colCat" data-label="業務分類"><span><span class="tagPill tag-parent">補助</span></span></td>
+              <td class="colDate" data-label="更新日期"><span>2026.10.25</span></td>
+              <td class="colDl" data-label="檔案下載">
+                <div class="dlFiles">
+                  <a class="chipFile tag-odt" href="#" download aria-label="下載 2 至 6 歲幼兒就學補助申請表（ODT 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>ODT</a>
+                  <a class="chipFile tag-pdf" href="#" download aria-label="下載 2 至 6 歲幼兒就學補助申請表（PDF 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>PDF</a>
+                  <a class="chipFile tag-doc" href="#" download aria-label="下載 2 至 6 歲幼兒就學補助申請表（DOC 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>DOC</a>
+                </div>
+              </td>
+            </tr>
+            <tr data-sub="補助">
+              <td class="colNo" data-label="編號"><span>04</span></td>
+              <td data-label="表件名稱"><span class="rowTitleGroup"><span class="rowTitle">低收入戶及中低收入戶幼兒就學補助切結書</span><span class="rowNote">需檢附低收或中低收證明</span></span></td>
+              <td class="colCat" data-label="業務分類"><span><span class="tagPill tag-parent">補助</span></span></td>
+              <td class="colDate" data-label="更新日期"><span>2026.10.12</span></td>
+              <td class="colDl" data-label="檔案下載">
+                <div class="dlFiles">
+                  <a class="chipFile tag-odt" href="#" download aria-label="下載 低收入戶及中低收入戶幼兒就學補助切結書（ODT 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>ODT</a>
+                  <a class="chipFile tag-pdf" href="#" download aria-label="下載 低收入戶及中低收入戶幼兒就學補助切結書（PDF 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>PDF</a>
+                </div>
+              </td>
+            </tr>
+            <tr data-sub="補助">
+              <td class="colNo" data-label="編號"><span>05</span></td>
+              <td data-label="表件名稱"><span class="rowTitle">育兒津貼申請書</span></td>
+              <td class="colCat" data-label="業務分類"><span><span class="tagPill tag-parent">補助</span></span></td>
+              <td class="colDate" data-label="更新日期"><span>2026.09.18</span></td>
+              <td class="colDl" data-label="檔案下載">
+                <div class="dlFiles">
+                  <a class="chipFile tag-odt" href="#" download aria-label="下載 育兒津貼申請書（ODT 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>ODT</a>
+                  <a class="chipFile tag-pdf" href="#" download aria-label="下載 育兒津貼申請書（PDF 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>PDF</a>
+                </div>
+              </td>
+            </tr>
+            <tr data-sub="特教">
+              <td class="colNo" data-label="編號"><span>06</span></td>
+              <td data-label="表件名稱"><span class="rowTitle">學前特殊教育學生鑑定申請表（家長填寫）</span></td>
+              <td class="colCat" data-label="業務分類"><span><span class="tagPill tag-parent">特教</span></span></td>
+              <td class="colDate" data-label="更新日期"><span>2026.11.11</span></td>
+              <td class="colDl" data-label="檔案下載">
+                <div class="dlFiles">
+                  <a class="chipFile tag-odt" href="#" download aria-label="下載 學前特殊教育學生鑑定申請表（家長填寫）（ODT 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>ODT</a>
+                  <a class="chipFile tag-pdf" href="#" download aria-label="下載 學前特殊教育學生鑑定申請表（家長填寫）（PDF 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>PDF</a>
+                </div>
+              </td>
+            </tr>
+            <tr data-sub="特教">
+              <td class="colNo" data-label="編號"><span>07</span></td>
+              <td data-label="表件名稱"><span class="rowTitle">專業團隊服務家長同意書</span></td>
+              <td class="colCat" data-label="業務分類"><span><span class="tagPill tag-parent">特教</span></span></td>
+              <td class="colDate" data-label="更新日期"><span>2026.10.24</span></td>
+              <td class="colDl" data-label="檔案下載">
+                <div class="dlFiles">
+                  <a class="chipFile tag-odt" href="#" download aria-label="下載 專業團隊服務家長同意書（ODT 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>ODT</a>
+                  <a class="chipFile tag-pdf" href="#" download aria-label="下載 專業團隊服務家長同意書（PDF 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>PDF</a>
+                </div>
+              </td>
+            </tr>
+            <tr data-sub="其他">
+              <td class="colNo" data-label="編號"><span>08</span></td>
+              <td data-label="表件名稱"><span class="rowTitle">幼兒園退費申請書</span></td>
+              <td class="colCat" data-label="業務分類"><span><span class="tagPill tag-parent">其他</span></span></td>
+              <td class="colDate" data-label="更新日期"><span>2026.09.05</span></td>
+              <td class="colDl" data-label="檔案下載">
+                <div class="dlFiles">
+                  <a class="chipFile tag-odt" href="#" download aria-label="下載 幼兒園退費申請書（ODT 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>ODT</a>
+                  <a class="chipFile tag-pdf" href="#" download aria-label="下載 幼兒園退費申請書（PDF 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>PDF</a>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="boxEmpty" data-forms-empty hidden>
+        <img src="img/pika/pika-reading.webp" alt="" aria-hidden="true">
+        <p>沒有符合的表件，換個關鍵字，或回到「全部」查看。</p>
+      </div>
+
+    </div>
+
+    <!-- 教保服務人員 -->
+    <div class="svcPanel" role="tabpanel" id="panel-teacher" aria-labelledby="teacher" data-forms-panel hidden>
+
+      <div class="introHead">
+        <div class="introMain">
+          <img class="pika" src="img/pika/pika-agent-sign.webp" alt="" aria-hidden="true">
+          <div class="introCol">
+            <span class="badge">找表件？先選身分就對了
+              <svg class="badgeTail" width="16" height="10" viewBox="0 0 16 10" aria-hidden="true"><polygon points="0,0 16,0 5,10"></polygon></svg>
+            </span>
+            <h2>教保服務人員表件</h2>
+            <p class="introDesc">研習報名、在職進修、教學輔導與人員異動等表件。</p>
+          </div>
+        </div>
+
+        <div class="searchBox">
+          <label for="formsSearch-teacher">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg>
+            <span class="sr-only">搜尋教保服務人員表件名稱</span>
+          </label>
+          <input type="search" id="formsSearch-teacher" placeholder="搜尋表件名稱，例如：研習、進修" autocomplete="off" data-forms-search>
+          <button type="button" class="clearBtn" aria-label="清除搜尋文字" hidden data-forms-clear>
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="svcFilterRow">
+        <div class="tabsPill" role="tablist" aria-label="教保服務人員表件分類" data-forms-subs>
+          <button type="button" id="tab-fteacher-0" role="tab" class="chip" aria-selected="true" tabindex="0" aria-controls="list-fteacher" data-sub="全部">全部<span class="count">7</span></button>
+          <button type="button" id="tab-fteacher-1" role="tab" class="chip" aria-selected="false" tabindex="-1" aria-controls="list-fteacher" data-sub="研習">研習<span class="count">2</span></button>
+          <button type="button" id="tab-fteacher-2" role="tab" class="chip" aria-selected="false" tabindex="-1" aria-controls="list-fteacher" data-sub="進修">進修<span class="count">1</span></button>
+          <button type="button" id="tab-fteacher-3" role="tab" class="chip" aria-selected="false" tabindex="-1" aria-controls="list-fteacher" data-sub="教學">教學<span class="count">2</span></button>
+          <button type="button" id="tab-fteacher-4" role="tab" class="chip" aria-selected="false" tabindex="-1" aria-controls="list-fteacher" data-sub="人事">人事<span class="count">1</span></button>
+          <button type="button" id="tab-fteacher-5" role="tab" class="chip" aria-selected="false" tabindex="-1" aria-controls="list-fteacher" data-sub="特教">特教<span class="count">1</span></button>
+        </div>
+        <p class="svcResult" aria-live="polite" data-forms-result>全部｜共 <strong>7</strong> 份表件</p>
+      </div>
+
+      <div class="tableCardWrap" id="list-fteacher" role="tabpanel" aria-labelledby="tab-fteacher-0">
+        <table class="tableCard" data-forms-list data-row-prefix="T">
+          <caption class="sr-only">教保服務人員表件列表</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="colNo">編號</th>
+              <th scope="col">表件名稱</th>
+              <th scope="col" class="colCat">業務分類</th>
+              <th scope="col" class="colDate">更新日期</th>
+              <th scope="col" class="colDl">檔案下載</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-sub="研習">
+              <td class="colNo" data-label="編號"><span>01</span></td>
+              <td data-label="表件名稱"><span class="rowTitle">教保專業知能研習報名表</span></td>
+              <td class="colCat" data-label="業務分類"><span><span class="tagPill tag-parent">研習</span></span></td>
+              <td class="colDate" data-label="更新日期"><span>2026.11.12</span></td>
+              <td class="colDl" data-label="檔案下載">
+                <div class="dlFiles">
+                  <a class="chipFile tag-odt" href="#" download aria-label="下載 教保專業知能研習報名表（ODT 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>ODT</a>
+                  <a class="chipFile tag-pdf" href="#" download aria-label="下載 教保專業知能研習報名表（PDF 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>PDF</a>
+                </div>
+              </td>
+            </tr>
+            <tr data-sub="研習">
+              <td class="colNo" data-label="編號"><span>02</span></td>
+              <td data-label="表件名稱"><span class="rowTitleGroup"><span class="rowTitle">教保服務人員專業學習社群申請計畫書</span><span class="rowNote">含經費概算表（ods）</span></span></td>
+              <td class="colCat" data-label="業務分類"><span><span class="tagPill tag-parent">研習</span></span></td>
+              <td class="colDate" data-label="更新日期"><span>2026.10.08</span></td>
+              <td class="colDl" data-label="檔案下載">
+                <div class="dlFiles">
+                  <a class="chipFile tag-odt" href="#" download aria-label="下載 教保服務人員專業學習社群申請計畫書（ODT 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>ODT</a>
+                  <a class="chipFile tag-ods" href="#" download aria-label="下載 教保服務人員專業學習社群申請計畫書（ODS 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>ODS</a>
+                  <a class="chipFile tag-pdf" href="#" download aria-label="下載 教保服務人員專業學習社群申請計畫書（PDF 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>PDF</a>
+                </div>
+              </td>
+            </tr>
+            <tr data-sub="進修">
+              <td class="colNo" data-label="編號"><span>03</span></td>
+              <td data-label="表件名稱"><span class="rowTitle">幼兒園教師在職進修申請表</span></td>
+              <td class="colCat" data-label="業務分類"><span><span class="tagPill tag-parent">進修</span></span></td>
+              <td class="colDate" data-label="更新日期"><span>2026.10.27</span></td>
+              <td class="colDl" data-label="檔案下載">
+                <div class="dlFiles">
+                  <a class="chipFile tag-odt" href="#" download aria-label="下載 幼兒園教師在職進修申請表（ODT 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>ODT</a>
+                  <a class="chipFile tag-pdf" href="#" download aria-label="下載 幼兒園教師在職進修申請表（PDF 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>PDF</a>
+                </div>
+              </td>
+            </tr>
+            <tr data-sub="教學">
+              <td class="colNo" data-label="編號"><span>04</span></td>
+              <td data-label="表件名稱"><span class="rowTitle">幼兒園輔導團到園輔導申請表</span></td>
+              <td class="colCat" data-label="業務分類"><span><span class="tagPill tag-parent">教學</span></span></td>
+              <td class="colDate" data-label="更新日期"><span>2026.10.28</span></td>
+              <td class="colDl" data-label="檔案下載">
+                <div class="dlFiles">
+                  <a class="chipFile tag-odt" href="#" download aria-label="下載 幼兒園輔導團到園輔導申請表（ODT 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>ODT</a>
+                  <a class="chipFile tag-pdf" href="#" download aria-label="下載 幼兒園輔導團到園輔導申請表（PDF 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>PDF</a>
+                </div>
+              </td>
+            </tr>
+            <tr data-sub="教學">
+              <td class="colNo" data-label="編號"><span>05</span></td>
+              <td data-label="表件名稱"><span class="rowTitle">課程發展與教學觀察紀錄表</span></td>
+              <td class="colCat" data-label="業務分類"><span><span class="tagPill tag-parent">教學</span></span></td>
+              <td class="colDate" data-label="更新日期"><span>2026.09.29</span></td>
+              <td class="colDl" data-label="檔案下載">
+                <div class="dlFiles">
+                  <a class="chipFile tag-odt" href="#" download aria-label="下載 課程發展與教學觀察紀錄表（ODT 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>ODT</a>
+                  <a class="chipFile tag-pdf" href="#" download aria-label="下載 課程發展與教學觀察紀錄表（PDF 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>PDF</a>
+                  <a class="chipFile tag-doc" href="#" download aria-label="下載 課程發展與教學觀察紀錄表（DOC 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>DOC</a>
+                </div>
+              </td>
+            </tr>
+            <tr data-sub="人事">
+              <td class="colNo" data-label="編號"><span>06</span></td>
+              <td data-label="表件名稱"><span class="rowTitle">教保服務人員資料異動申請表</span></td>
+              <td class="colCat" data-label="業務分類"><span><span class="tagPill tag-parent">人事</span></span></td>
+              <td class="colDate" data-label="更新日期"><span>2026.09.26</span></td>
+              <td class="colDl" data-label="檔案下載">
+                <div class="dlFiles">
+                  <a class="chipFile tag-odt" href="#" download aria-label="下載 教保服務人員資料異動申請表（ODT 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>ODT</a>
+                  <a class="chipFile tag-pdf" href="#" download aria-label="下載 教保服務人員資料異動申請表（PDF 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>PDF</a>
+                </div>
+              </td>
+            </tr>
+            <tr data-sub="特教">
+              <td class="colNo" data-label="編號"><span>07</span></td>
+              <td data-label="表件名稱"><span class="rowTitle">學前巡迴輔導需求調查表</span></td>
+              <td class="colCat" data-label="業務分類"><span><span class="tagPill tag-parent">特教</span></span></td>
+              <td class="colDate" data-label="更新日期"><span>2026.10.03</span></td>
+              <td class="colDl" data-label="檔案下載">
+                <div class="dlFiles">
+                  <a class="chipFile tag-odt" href="#" download aria-label="下載 學前巡迴輔導需求調查表（ODT 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>ODT</a>
+                  <a class="chipFile tag-ods" href="#" download aria-label="下載 學前巡迴輔導需求調查表（ODS 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>ODS</a>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="boxEmpty" data-forms-empty hidden>
+        <img src="img/pika/pika-reading.webp" alt="" aria-hidden="true">
+        <p>沒有符合的表件，換個關鍵字，或回到「全部」查看。</p>
+      </div>
+
+    </div>
+
+    <!-- 幼兒園 -->
+    <div class="svcPanel" role="tabpanel" id="panel-kinder" aria-labelledby="kinder" data-forms-panel hidden>
+
+      <div class="introHead">
+        <div class="introMain">
+          <img class="pika" src="img/pika/pika-agent-sign.webp" alt="" aria-hidden="true">
+          <div class="introCol">
+            <span class="badge">找表件？先選身分就對了
+              <svg class="badgeTail" width="16" height="10" viewBox="0 0 16 10" aria-hidden="true"><polygon points="0,0 16,0 5,10"></polygon></svg>
+            </span>
+            <h2>幼兒園表件</h2>
+            <p class="introDesc">設立變更、園務管理、公共化與評鑑等園所行政表件。</p>
+          </div>
+        </div>
+
+        <div class="searchBox">
+          <label for="formsSearch-kinder">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg>
+            <span class="sr-only">搜尋幼兒園表件名稱</span>
+          </label>
+          <input type="search" id="formsSearch-kinder" placeholder="搜尋表件名稱，例如：設立、評鑑" autocomplete="off" data-forms-search>
+          <button type="button" class="clearBtn" aria-label="清除搜尋文字" hidden data-forms-clear>
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="svcFilterRow">
+        <div class="tabsPill" role="tablist" aria-label="幼兒園表件分類" data-forms-subs>
+          <button type="button" id="tab-fkinder-0" role="tab" class="chip" aria-selected="true" tabindex="0" aria-controls="list-fkinder" data-sub="全部">全部<span class="count">10</span></button>
+          <button type="button" id="tab-fkinder-1" role="tab" class="chip" aria-selected="false" tabindex="-1" aria-controls="list-fkinder" data-sub="設立變更">設立變更<span class="count">3</span></button>
+          <button type="button" id="tab-fkinder-2" role="tab" class="chip" aria-selected="false" tabindex="-1" aria-controls="list-fkinder" data-sub="園務">園務<span class="count">2</span></button>
+          <button type="button" id="tab-fkinder-3" role="tab" class="chip" aria-selected="false" tabindex="-1" aria-controls="list-fkinder" data-sub="公共化">公共化<span class="count">1</span></button>
+          <button type="button" id="tab-fkinder-4" role="tab" class="chip" aria-selected="false" tabindex="-1" aria-controls="list-fkinder" data-sub="評鑑">評鑑<span class="count">1</span></button>
+          <button type="button" id="tab-fkinder-5" role="tab" class="chip" aria-selected="false" tabindex="-1" aria-controls="list-fkinder" data-sub="衛生安全">衛生安全<span class="count">1</span></button>
+          <button type="button" id="tab-fkinder-6" role="tab" class="chip" aria-selected="false" tabindex="-1" aria-controls="list-fkinder" data-sub="特教">特教<span class="count">1</span></button>
+          <button type="button" id="tab-fkinder-7" role="tab" class="chip" aria-selected="false" tabindex="-1" aria-controls="list-fkinder" data-sub="招生">招生<span class="count">1</span></button>
+        </div>
+        <p class="svcResult" aria-live="polite" data-forms-result>全部｜共 <strong>10</strong> 份表件</p>
+      </div>
+
+      <div class="tableCardWrap" id="list-fkinder" role="tabpanel" aria-labelledby="tab-fkinder-0">
+        <table class="tableCard" data-forms-list data-row-prefix="K">
+          <caption class="sr-only">幼兒園表件列表</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="colNo">編號</th>
+              <th scope="col">表件名稱</th>
+              <th scope="col" class="colCat">業務分類</th>
+              <th scope="col" class="colDate">更新日期</th>
+              <th scope="col" class="colDl">檔案下載</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-sub="設立變更">
+              <td class="colNo" data-label="編號"><span>01</span></td>
+              <td data-label="表件名稱"><span class="rowTitleGroup"><span class="rowTitle">幼兒園設立許可申請書</span><span class="rowNote">需檢附建物、消防等文件</span></span></td>
+              <td class="colCat" data-label="業務分類"><span><span class="tagPill tag-parent">設立變更</span></span></td>
+              <td class="colDate" data-label="更新日期"><span>2026.10.20</span></td>
+              <td class="colDl" data-label="檔案下載">
+                <div class="dlFiles">
+                  <a class="chipFile tag-odt" href="#" download aria-label="下載 幼兒園設立許可申請書（ODT 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>ODT</a>
+                  <a class="chipFile tag-pdf" href="#" download aria-label="下載 幼兒園設立許可申請書（PDF 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>PDF</a>
+                </div>
+              </td>
+            </tr>
+            <tr data-sub="設立變更">
+              <td class="colNo" data-label="編號"><span>02</span></td>
+              <td data-label="表件名稱"><span class="rowTitle">幼兒園變更負責人申請書</span></td>
+              <td class="colCat" data-label="業務分類"><span><span class="tagPill tag-parent">設立變更</span></span></td>
+              <td class="colDate" data-label="更新日期"><span>2026.10.02</span></td>
+              <td class="colDl" data-label="檔案下載">
+                <div class="dlFiles">
+                  <a class="chipFile tag-odt" href="#" download aria-label="下載 幼兒園變更負責人申請書（ODT 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>ODT</a>
+                  <a class="chipFile tag-pdf" href="#" download aria-label="下載 幼兒園變更負責人申請書（PDF 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>PDF</a>
+                </div>
+              </td>
+            </tr>
+            <tr data-sub="設立變更">
+              <td class="colNo" data-label="編號"><span>03</span></td>
+              <td data-label="表件名稱"><span class="rowTitle">幼兒園變更園址申請書</span></td>
+              <td class="colCat" data-label="業務分類"><span><span class="tagPill tag-parent">設立變更</span></span></td>
+              <td class="colDate" data-label="更新日期"><span>2026.10.02</span></td>
+              <td class="colDl" data-label="檔案下載">
+                <div class="dlFiles">
+                  <a class="chipFile tag-odt" href="#" download aria-label="下載 幼兒園變更園址申請書（ODT 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>ODT</a>
+                  <a class="chipFile tag-pdf" href="#" download aria-label="下載 幼兒園變更園址申請書（PDF 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>PDF</a>
+                </div>
+              </td>
+            </tr>
+            <tr data-sub="園務">
+              <td class="colNo" data-label="編號"><span>04</span></td>
+              <td data-label="表件名稱"><span class="rowTitleGroup"><span class="rowTitle">幼兒園公共安全自主檢查表</span><span class="rowNote">每學期填報</span></span></td>
+              <td class="colCat" data-label="業務分類"><span><span class="tagPill tag-parent">園務</span></span></td>
+              <td class="colDate" data-label="更新日期"><span>2026.11.07</span></td>
+              <td class="colDl" data-label="檔案下載">
+                <div class="dlFiles">
+                  <a class="chipFile tag-odt" href="#" download aria-label="下載 幼兒園公共安全自主檢查表（ODT 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>ODT</a>
+                  <a class="chipFile tag-ods" href="#" download aria-label="下載 幼兒園公共安全自主檢查表（ODS 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>ODS</a>
+                  <a class="chipFile tag-pdf" href="#" download aria-label="下載 幼兒園公共安全自主檢查表（PDF 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>PDF</a>
+                </div>
+              </td>
+            </tr>
+            <tr data-sub="園務">
+              <td class="colNo" data-label="編號"><span>05</span></td>
+              <td data-label="表件名稱"><span class="rowTitle">幼童專用車每日檢查紀錄表</span></td>
+              <td class="colCat" data-label="業務分類"><span><span class="tagPill tag-parent">園務</span></span></td>
+              <td class="colDate" data-label="更新日期"><span>2026.10.22</span></td>
+              <td class="colDl" data-label="檔案下載">
+                <div class="dlFiles">
+                  <a class="chipFile tag-odt" href="#" download aria-label="下載 幼童專用車每日檢查紀錄表（ODT 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>ODT</a>
+                  <a class="chipFile tag-pdf" href="#" download aria-label="下載 幼童專用車每日檢查紀錄表（PDF 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>PDF</a>
+                </div>
+              </td>
+            </tr>
+            <tr data-sub="公共化">
+              <td class="colNo" data-label="編號"><span>06</span></td>
+              <td data-label="表件名稱"><span class="rowTitle">準公共幼兒園收費調整申請表</span></td>
+              <td class="colCat" data-label="業務分類"><span><span class="tagPill tag-parent">公共化</span></span></td>
+              <td class="colDate" data-label="更新日期"><span>2026.10.31</span></td>
+              <td class="colDl" data-label="檔案下載">
+                <div class="dlFiles">
+                  <a class="chipFile tag-odt" href="#" download aria-label="下載 準公共幼兒園收費調整申請表（ODT 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>ODT</a>
+                  <a class="chipFile tag-ods" href="#" download aria-label="下載 準公共幼兒園收費調整申請表（ODS 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>ODS</a>
+                </div>
+              </td>
+            </tr>
+            <tr data-sub="評鑑">
+              <td class="colNo" data-label="編號"><span>07</span></td>
+              <td data-label="表件名稱"><span class="rowTitle">115 學年度幼兒園基礎評鑑自評表</span></td>
+              <td class="colCat" data-label="業務分類"><span><span class="tagPill tag-parent">評鑑</span></span></td>
+              <td class="colDate" data-label="更新日期"><span>2026.11.05</span></td>
+              <td class="colDl" data-label="檔案下載">
+                <div class="dlFiles">
+                  <a class="chipFile tag-odt" href="#" download aria-label="下載 115 學年度幼兒園基礎評鑑自評表（ODT 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>ODT</a>
+                  <a class="chipFile tag-pdf" href="#" download aria-label="下載 115 學年度幼兒園基礎評鑑自評表（PDF 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>PDF</a>
+                  <a class="chipFile tag-doc" href="#" download aria-label="下載 115 學年度幼兒園基礎評鑑自評表（DOC 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>DOC</a>
+                </div>
+              </td>
+            </tr>
+            <tr data-sub="衛生安全">
+              <td class="colNo" data-label="編號"><span>08</span></td>
+              <td data-label="表件名稱"><span class="rowTitle">幼兒園傳染病通報單</span></td>
+              <td class="colCat" data-label="業務分類"><span><span class="tagPill tag-parent">衛生安全</span></span></td>
+              <td class="colDate" data-label="更新日期"><span>2026.10.15</span></td>
+              <td class="colDl" data-label="檔案下載">
+                <div class="dlFiles">
+                  <a class="chipFile tag-odt" href="#" download aria-label="下載 幼兒園傳染病通報單（ODT 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>ODT</a>
+                  <a class="chipFile tag-pdf" href="#" download aria-label="下載 幼兒園傳染病通報單（PDF 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>PDF</a>
+                </div>
+              </td>
+            </tr>
+            <tr data-sub="特教">
+              <td class="colNo" data-label="編號"><span>09</span></td>
+              <td data-label="表件名稱"><span class="rowTitle">特教助理員及教師助理員申請表</span></td>
+              <td class="colCat" data-label="業務分類"><span><span class="tagPill tag-parent">特教</span></span></td>
+              <td class="colDate" data-label="更新日期"><span>2026.10.03</span></td>
+              <td class="colDl" data-label="檔案下載">
+                <div class="dlFiles">
+                  <a class="chipFile tag-odt" href="#" download aria-label="下載 特教助理員及教師助理員申請表（ODT 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>ODT</a>
+                  <a class="chipFile tag-pdf" href="#" download aria-label="下載 特教助理員及教師助理員申請表（PDF 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>PDF</a>
+                </div>
+              </td>
+            </tr>
+            <tr data-sub="招生">
+              <td class="colNo" data-label="編號"><span>10</span></td>
+              <td data-label="表件名稱"><span class="rowTitle">116 學年度招生名額核定申請表</span></td>
+              <td class="colCat" data-label="業務分類"><span><span class="tagPill tag-parent">招生</span></span></td>
+              <td class="colDate" data-label="更新日期"><span>2026.09.20</span></td>
+              <td class="colDl" data-label="檔案下載">
+                <div class="dlFiles">
+                  <a class="chipFile tag-odt" href="#" download aria-label="下載 116 學年度招生名額核定申請表（ODT 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>ODT</a>
+                  <a class="chipFile tag-ods" href="#" download aria-label="下載 116 學年度招生名額核定申請表（ODS 檔）"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>ODS</a>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="boxEmpty" data-forms-empty hidden>
+        <img src="img/pika/pika-reading.webp" alt="" aria-hidden="true">
+        <p>沒有符合的表件，換個關鍵字，或回到「全部」查看。</p>
+      </div>
+
+    </div>
+
+    <div class="boxTip boxTipTitle hasLegend">
+      <img class="pika" src="img/pika/pika-reading.webp" alt="" aria-hidden="true">
+      <p class="tipTitle">打不開 ODT／ODS 檔案嗎？</p>
+      <p class="tipDesc">依政府文件標準格式規定，本站表件皆提供 ODF 開放文件格式（.odt 文字、.ods 試算表），可使用免費的 LibreOffice 或 Google 文件開啟；需列印時建議下載 PDF。</p>
+      <ul class="tipLegend">
+        <li><span class="tagPill tag-odt">ODT</span>ODF 文字檔</li>
+        <li><span class="tagPill tag-ods">ODS</span>ODF 試算表</li>
+        <li><span class="tagPill tag-pdf">PDF</span>列印用</li>
+        <li><span class="tagPill tag-doc">DOC</span>Word 檔</li>
+      </ul>
+    </div>
+
+  </div>
+</main>
+
+<div data-layout="layout/footer.html"></div>
+
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/all.js"></script>
+</body>
+</html>

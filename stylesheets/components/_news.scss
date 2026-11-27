@@ -1,0 +1,44 @@
+// ============================================================
+// 首頁最新公告＋相關連結（design.md §5.2）
+// ============================================================
+
+.rowSplit {
+  max-width: $width-home;
+  margin: $sp-78 auto $sp-78;
+  padding: 0 $sp-40;
+  display: flex;
+  flex-wrap: wrap;
+  gap: $sp-48 $sp-64;
+}
+
+.rowSplit-main {
+  flex: 999 1 600px;
+  min-width: 0;
+}
+
+.rowSplit-main .head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: $sp-12;
+  margin-bottom: $sp-20;
+}
+
+.rowSplit-main .tabsPill {
+  margin-bottom: $sp-6;
+}
+
+.rowSplit-side {
+  flex: 1 1 340px;
+  min-width: 0;
+  align-self: flex-start;
+  margin-top: $sp-8;
+}
+
+@media (max-width: $bp-900) {
+  .rowSplit {
+   margin: $sp-48 auto $sp-40;
+    padding: 0 $sp-16;
+  }
+}

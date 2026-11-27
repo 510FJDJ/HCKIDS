@@ -1,0 +1,201 @@
+// ============================================================
+// 常用系統（design.md §5.2、§6.1、§6.2：有機色塊背景）
+// ============================================================
+
+.bandOrganic {
+  position: relative;
+  overflow: hidden;
+  padding: $sp-96 $sp-40;
+}
+
+// 標記 aria-hidden="true" 由 HTML 負責，這裡只處理定位
+.bandOrganic .blob {
+  position: absolute;
+  z-index: -1;
+}
+
+.bandOrganic .blob.top-left {
+  left: -40px;
+  height: 380px;
+  fill: $surface-cream;
+}
+
+.bandOrganic .blob.bottom-right {
+  bottom: 0px;
+  right: 0px;
+  width: 420px;
+  height: 380px;
+  fill: $surface-mint-2;
+}
+
+.gridTriple {
+  position: relative;
+  max-width: $width-home;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $sp-40;
+}
+
+.cardGroup .headBtn {
+  position: relative;
+  width: 100%;
+  height: 88px;
+  display: flex;
+  align-items: center;
+  gap: $sp-10;
+  padding: $sp-8 $sp-20 $sp-8 88px;
+  border: 0;
+  border-radius: $radius-pill;
+  cursor: pointer;
+  text-align: left;
+  font-family: $font-base;
+}
+
+.cardGroup .headBtn .avatar {
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 72px;
+  height: 72px;
+  padding: 10px;
+  background-color: white;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: $radius-circle;
+  border: 4px solid;
+}
+
+.cardGroup .headBtn .avatar img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.cardGroup:first-child .headBtn .avatar img {
+  transform: scale(1.2); 
+}
+.cardGroup:nth-child(3) .headBtn .avatar img {
+    transform: scale(0.8);
+  }
+.cardGroup .headBtn .name {
+  font-size: $fz-item;
+  font-weight: 700;
+}
+
+.cardGroup .headBtn .toggleIcon {
+  display: none;
+  margin-left: auto;
+  position: relative;
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+
+.cardGroup .headBtn .toggleIcon .bar,
+.cardGroup .headBtn .toggleIcon .barV {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  background: currentColor;
+  border-radius: 1px;
+  transform: translate(-50%, -50%);
+}
+
+.cardGroup .headBtn .toggleIcon .bar {
+  width: 14px;
+  height: 2px;
+}
+
+.cardGroup .headBtn .toggleIcon .barV {
+  width: 2px;
+  height: 14px;
+  transition: transform $dur-ui ease, opacity $dur-ui ease;
+}
+
+.cardGroup .headBtn[aria-expanded="true"] .toggleIcon .barV {
+  transform: translate(-50%, -50%) rotate(90deg);
+  opacity: 0;
+}
+
+.cardGroup.is-parent .headBtn {
+  background: $sys-parent;
+  color: #fff;
+}
+
+.cardGroup.is-parent .headBtn .avatar {
+  border-color: $sys-parent;
+}
+
+.cardGroup.is-teacher .headBtn {
+  background: $sys-teacher;
+  color: #fff;
+}
+
+.cardGroup.is-teacher .headBtn .avatar {
+  border-color: $sys-teacher;
+}
+
+.cardGroup.is-admin .headBtn {
+  background: $sys-admin-chip-bg;
+  color: $ink-navy;
+}
+
+.cardGroup.is-admin .headBtn .avatar {
+  border-color: $sys-admin-chip-bg;
+}
+
+.cardGroup .headBtn:focus-visible {
+  outline: 3px solid $ink-navy;
+  outline-offset: 3px;
+}
+
+.cardGroup.is-parent .headBtn:focus-visible,
+.cardGroup.is-teacher .headBtn:focus-visible {
+  outline-color: #fff;
+}
+
+.cardGroup .listLine {
+  margin-top: $sp-8;
+}
+
+// 手機：預設收合（由 HTML 的 hidden 屬性控制），只在這個斷點內可展開／收合
+@media (max-width: $bp-900) {
+  .gridTriple {
+    grid-template-columns: 1fr;
+    gap: $sp-20;
+  }
+
+  .cardGroup .headBtn {
+    height: 72px;
+    padding-left: 80px;
+  }
+
+  .cardGroup .headBtn .avatar {
+    left: 5px;
+    width: 60px;
+    height: 60px;
+  }
+
+  .cardGroup .headBtn .toggleIcon {
+    display: block;
+  }
+  .bandOrganic .blob.bottom-right {
+  display: none;
+  }
+  .bandOrganic .blob.top-left {
+  left: -90px;
+  top:40px;
+  height: 300px;
+}
+}
+
+// 桌機：永遠展開，不做手風琴，忽略 hidden 屬性
+@media (min-width: $bp-900 + 1px) {
+  .cardGroup .listLine[hidden] {
+    display: flex;
+  }
+}

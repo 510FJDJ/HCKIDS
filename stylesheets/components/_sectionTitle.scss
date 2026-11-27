@@ -1,0 +1,50 @@
+// ============================================================
+// 區塊標題（design.md §6.1）
+// ============================================================
+
+// 斜切色塊標題（首頁最新公告）
+.titleSlant {
+  display: flex;
+  align-items: center;
+  gap: $sp-10;
+}
+
+.titleSlant h2 {
+  margin: 0;
+  font-size: $fz-news;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  background: $brand-green-deep;
+  padding: $sp-10 $sp-32 $sp-10 $sp-20;
+  clip-path: polygon(0 16%, 100% 0, 100% 100%, 0 84%);
+  transform: rotate(-3deg);
+}
+
+.titleSlant .rays {
+  flex: none;
+  color: $brand-green;
+  transform: rotate(-3deg);
+}
+
+// 相關連結、內頁欄標題：3px 色短條＋標題
+.titleBar {
+  display: flex;
+  align-items: center;
+  gap: $sp-14;
+  margin: 0 0 $sp-14;
+  font-size: $fz-card-title;
+  font-weight: 700;
+  color: $ink-navy;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+}
+
+.titleBar::before {
+  content: "";
+  flex: none;
+  width: 3px;
+  height: 22px;
+  background: $brand-green;
+}

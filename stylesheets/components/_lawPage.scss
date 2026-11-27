@@ -1,0 +1,190 @@
+// ============================================================
+// 法規查詢（law.html）：法規資料庫卡片、常用法規列表（design.md §5.3／§7.4／§7.5）
+// ============================================================
+
+// ---- 法規資料庫：3 張外連卡片 ----
+.lawDbGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $sp-20;
+  margin-bottom: $sp-8;
+}
+
+.lawDbGrid .dbCard {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-14;
+  padding: $sp-24 $sp-24 $sp-20;
+  border: 1px solid $line-default;
+  border-radius: $radius-lg;
+  background: $surface-card;
+  color: $ink-navy;
+  text-decoration: none;
+  transition: transform $dur-ui ease, box-shadow $dur-ui ease, border-color $dur-ui ease;
+}
+
+.lawDbGrid .dbCard:hover,
+.lawDbGrid .dbCard:focus-visible {
+  transform: translateY(-2px);
+  border-color: $brand-green;
+  box-shadow: 0 10px 24px rgba(30, 43, 92, .1);
+}
+
+.lawDbGrid .dbCard .iconRing {
+  flex: none;
+  width: 88px;
+  height: 88px;
+  border-radius: $radius-circle;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $law-act-bg;
+}
+
+.lawDbGrid .dbCard:nth-child(2) .iconRing { background: $law-order-bg; }
+.lawDbGrid .dbCard:nth-child(3) .iconRing { background: $law-local-bg; }
+
+.lawDbGrid .dbCard .info {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-4;
+  flex: 1 1 auto;
+}
+
+.lawDbGrid .dbCard .name {
+  font-size: $fz-item;
+  font-weight: 700;
+  letter-spacing: .06em;
+  color: $ink-navy;
+}
+
+.lawDbGrid .dbCard .desc {
+  font-size: $fz-body-s;
+  line-height: 1.6;
+  color: $ink-muted;
+}
+
+.lawDbGrid .dbCard .meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $sp-12;
+  padding-top: $sp-12;
+  border-top: 1px dashed $line-mint;
+}
+
+.lawDbGrid .dbCard .org {
+  font-size: $fz-body-s;
+  color: $ink-muted;
+}
+
+.lawDbGrid .dbCard .arrow {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: $radius-circle;
+  background: $surface-mint;
+  color: $brand-green;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background $dur-ui ease, color $dur-ui ease;
+}
+
+.lawDbGrid .dbCard:hover .arrow,
+.lawDbGrid .dbCard:focus-visible .arrow {
+  background: $brand-green;
+  color: #FFFFFF;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lawDbGrid .dbCard,
+  .lawDbGrid .dbCard .arrow { transition: none; }
+}
+
+@media (max-width: $bp-900) {
+  .lawDbGrid {
+    grid-template-columns: 1fr;
+    gap: $sp-14;
+  }
+}
+
+// ---- 常用法規：欄位標題列 ----
+.lawListHead {
+  display: flex;
+  align-items: center;
+  gap: $sp-16;
+  padding: 0 $sp-4 $sp-10;
+  font-size: $fz-body-s;
+  font-weight: 700;
+  color: $ink-muted;
+}
+
+.lawListHead .level { flex: none; width: 150px; }
+.lawListHead .title { flex: 1 1 auto; }
+.lawListHead .org { flex: none; width: 140px; text-align: end; }
+
+@media (max-width: $bp-760) {
+  .lawListHead { display: none; }
+}
+
+// ---- 常用法規：點線列（沿用 .listDotted，補層級／主管機關欄位） ----
+.lawList .dottedRow .level {
+  flex: none;
+  width: 150px;
+}
+
+.lawList .dottedRow .level .tagPill {
+  width: 100%;
+}
+
+.lawList .dottedRow .org {
+  flex: none;
+  width: 140px;
+  text-align: end;
+  font-size: $fz-body-s;
+  color: $ink-muted;
+}
+
+// 新竹市自治法規佔位資料：非連結，不套用 hover 綠色樣式
+.lawList .dottedRow.is-placeholder {
+  cursor: default;
+}
+
+.lawList .dottedRow.is-placeholder .title {
+  color: $ink-muted;
+}
+
+.lawList .dottedRow.is-placeholder:hover,
+.lawList .dottedRow.is-placeholder:focus-visible {
+  border-bottom-style: dashed;
+  border-bottom-color: $line-dotted;
+}
+
+.lawList .dottedRow.is-placeholder:hover .title,
+.lawList .dottedRow.is-placeholder:focus-visible .title {
+  color: $ink-muted;
+}
+
+@media (max-width: $bp-760) {
+  .lawList .dottedRow {
+    flex-wrap: wrap;
+  }
+
+  .lawList .dottedRow .level {
+    order: 1;
+    width: auto;
+  }
+
+  .lawList .dottedRow .org {
+    order: 2;
+    flex: 1 1 auto;
+    width: auto;
+    text-align: end;
+  }
+
+  .lawList .dottedRow .title {
+    order: 3;
+    flex: 1 1 100%;
+  }
+}

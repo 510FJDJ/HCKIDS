@@ -1,0 +1,254 @@
+// ============================================================
+// 網站導覽（sitemap.html）：鍵盤快速鍵說明＋全站頁面架構（design.md §5.3／§10）
+// ============================================================
+
+// ---- 鍵盤快速鍵：裝飾用三區塊示意圖＋快速鍵說明 ----
+.kbdGuide {
+  display: flex;
+  align-items: center;
+  gap: $sp-40;
+  margin-bottom: $sp-24;
+}
+
+.kbdDiagram {
+  flex: none;
+  width: 200px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $sp-6;
+  padding: $sp-10;
+  border-radius: $radius-card;
+  background: $surface-gray;
+}
+
+.kbdDiagram .zone {
+  display: flex;
+  align-items: center;
+  gap: $sp-10;
+  padding: $sp-10 $sp-12;
+  border-radius: $radius-sm;
+  background: $surface-card;
+  font-size: $fz-body-s;
+  color: $ink-muted;
+}
+
+.kbdDiagram .zone-c {
+  padding-block: $sp-24;
+}
+
+.kbdDiagram .key {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: $radius-xs;
+  background: $surface-mint;
+  color: $brand-green-deep;
+  font-family: $font-number;
+  font-weight: 500;
+}
+
+.kbdList {
+  flex: 1 1 auto;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $sp-16;
+}
+
+.kbdRow {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: $sp-16;
+}
+
+.kbdRow dt {
+  font-weight: 500;
+  color: $ink-navy;
+}
+
+.kbdRow dd {
+  margin: 0;
+  color: $ink-body;
+}
+
+.kbdNote {
+  margin: 0 0 $sp-16;
+  font-size: $fz-body-m;
+  color: $ink-body;
+}
+
+.boxNote {
+  margin: 0 0 $sp-16;
+  padding: $sp-14 $sp-20;
+  border-radius: $radius-card;
+  background: $surface-mint;
+}
+
+.boxNote p {
+  margin: 0;
+  font-size: $fz-body-m;
+  color: $ink-body;
+}
+
+kbd {
+  display: inline-block;
+  padding: 2px $sp-8;
+  border-radius: $radius-xs;
+  border: 1px solid $line-chip;
+  background: $surface-card;
+  box-shadow: 0 1px 0 $line-chip;
+  font-family: $font-number;
+  font-size: $fz-body-s;
+  color: $ink-navy;
+}
+
+@media (max-width: $bp-760) {
+  .kbdGuide {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .kbdDiagram {
+    width: auto;
+  }
+
+  .kbdRow {
+    grid-template-columns: 1fr;
+    gap: $sp-6;
+  }
+}
+
+// ---- 網站架構：9 張卡片，依內容高度自然分欄（桌機 3 欄 → 900px 1 欄） ----
+.siteMapGrid {
+  list-style: none;
+  margin: 0 0 $sp-32;
+  padding: 0;
+  column-count: 3;
+  column-gap: $sp-32;
+}
+
+.siteMapCard {
+  break-inside: avoid;
+  margin-bottom: $sp-28;
+  padding-bottom: $sp-20;
+  border-bottom: 1px solid $line-mint;
+}
+
+.siteMapCard h3 {
+  display: flex;
+  align-items: center;
+  gap: $sp-10;
+  margin: 0 0 $sp-10;
+  font-size: $fz-item;
+  font-weight: 700;
+}
+
+.siteMapCard h3 .num,
+.siteMapCard h3 .noLink {
+  flex: none;
+}
+
+.siteMapCard h3 .num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: $radius-circle;
+  border: 1px solid $brand-green;
+  color: $brand-green-deep;
+  font-family: $font-number;
+  font-size: $fz-body-s;
+}
+
+.siteMapCard h3 a {
+  color: $ink-navy;
+}
+
+.siteMapCard h3 a:hover,
+.siteMapCard h3 a:focus-visible {
+  color: $brand-green;
+}
+
+.siteMapCard h3 .noLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: $radius-circle;
+  border: 1px solid $line-chip;
+  color: $ink-muted;
+  font-family: $font-number;
+  font-size: $fz-body-s;
+}
+
+.siteMapCard ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $sp-8;
+}
+
+.siteMapCard li {
+  font-size: $fz-body-m;
+}
+
+.siteMapCard a {
+  color: $ink-body;
+}
+
+.siteMapCard a:hover,
+.siteMapCard a:focus-visible {
+  color: $brand-green;
+}
+
+.siteMapCard .dash {
+  margin-right: $sp-6;
+  color: $line-dotted;
+}
+
+.siteMapCard .subNote {
+  display: block;
+  margin-left: $sp-20;
+  font-size: $fz-body-s;
+  color: $ink-muted;
+}
+
+.siteMapCard .tagPill.tag-current {
+  margin-left: $sp-10;
+  background: $brand-green;
+  color: #FFFFFF;
+}
+
+@media (max-width: $bp-900) {
+  .siteMapGrid {
+    column-count: 1;
+  }
+}
+
+// ---- 結尾提示框：雙按鈕變體（看常見問題／查看業務職掌及聯絡方式） ----
+.boxTipTitle--dual .tipBtns {
+  grid-area: btn;
+  display: flex;
+  flex-wrap: wrap;
+  gap: $sp-12;
+}
+
+@media (max-width: $bp-900) {
+  .boxTipTitle--dual .tipBtns {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .boxTipTitle--dual .btnTip {
+    width: 100%;
+    justify-content: center;
+  }
+}

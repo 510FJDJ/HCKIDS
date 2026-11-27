@@ -1,0 +1,876 @@
+// ============================================================
+// 通報專區（design.md 未另立章節，依 Report.dc.html／ReportMobile.dc.html 新增頁面專屬元件）
+// 紅色系為本頁識別色：$alert-red 操作／$alert-red-deep hover、強調文字
+// ============================================================
+
+// ---- 本頁專用色（僅通報流程卡／紅底區塊使用，不升為全域 token） ----
+$report-hairline: #F1DEDB;
+$report-flow-bg: #FBF6F5;
+$report-flow-line: #E3C9C4;
+$report-flow-time-border: #EBD0CB;
+$report-card-border: #EBD9D6;
+$report-staff-sub: #FBE3E0;
+
+// ---- 按鈕：紅色系圓角按鈕（hero CTA／各卡片外連按鈕共用） ----
+.btnCta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $sp-12;
+  min-height: 48px;
+  box-sizing: border-box;
+  padding: 0 $sp-24;
+  border-radius: $radius-pill;
+  border: 1.5px solid transparent;
+  font-size: $fz-body-m;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-align: center;
+  text-decoration: none;
+  transition: background $dur-ui ease, color $dur-ui ease, border-color $dur-ui ease;
+}
+
+.btnCta.lg { min-height: 56px; padding: 0 $sp-28; font-size: $fz-body-l; }
+
+.btnCta.solid { background: $alert-red; color: #FFFFFF; }
+.btnCta.solid:hover, .btnCta.solid:focus-visible { background: $alert-red-deep; }
+
+.btnCta.outline { background: #FFFFFF; border-color: $alert-red; color: $alert-red; }
+.btnCta.outline:hover, .btnCta.outline:focus-visible { background: $alert-red-tint; color: $alert-red-deep; }
+
+.btnCta.inv { background: #FFFFFF; color: $alert-red; }
+.btnCta.inv:hover, .btnCta.inv:focus-visible { background: $alert-red-tint; color: $alert-red-deep; }
+
+.btnCta.navy { background: transparent; border-color: $ink-navy; color: $ink-navy; }
+.btnCta.navy:hover, .btnCta.navy:focus-visible { background: $surface-mint; }
+
+.btnCta .sub { font-size: $fz-body-s; font-weight: 500; }
+
+// ---- Hero：標題＋說明＋CTA＋撥打電話圖 ----
+.heroReport { border-top: 1px solid $report-hairline; }
+
+.heroReport .inner {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: $sp-40 $sp-40 $sp-72;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 620px);
+  gap: $sp-40;
+  align-items: center;
+}
+
+.heroReport .copy {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-28;
+}
+
+.heroReport .crumb ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $sp-10;
+  font-size: $fz-body-s;
+  color: $ink-muted;
+}
+.heroReport .crumb a { display: flex; color: inherit; }
+.heroReport .crumb li[aria-current] { font-weight: 500; color: $alert-red-deep; }
+
+.heroReport h1 {
+  margin: 0;
+  font-size: clamp(1.875rem, 1.3rem + 1.9vw, 2.75rem);
+  font-weight: 700;
+  color: $ink-navy;
+  letter-spacing: .1em;
+  line-height: 1.45;
+  white-space: pre-line;
+}
+
+.heroReport .lead {
+  margin: 0;
+  max-width: 27em;
+  font-size: $fz-body-m;
+  line-height: 1.95;
+  color: $ink-body;
+}
+
+.heroReport .ctaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $sp-14;
+  padding-top: $sp-4;
+}
+
+.heroReport .dialWrap {
+  position: relative;
+  width: 100%;
+  max-width: 620px;
+  margin-inline: auto;
+}
+
+.heroReport .dial {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 620 / 540;
+}
+
+.heroReport .dial .deco {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: $radius-circle;
+  box-sizing: border-box;
+}
+.heroReport .dial .deco.d1 { left: 4%; top: 8%; width: 10%; background: $alert-red-tint; }
+.heroReport .dial .deco.d2 { left: 20%; top: 30%; width: 6%; border: 1.5px solid $alert-red; }
+.heroReport .dial .deco.d3 { left: 90%; top: 40%; width: 5%; background: $surface-mint; }
+.heroReport .dial .deco.d4 { left: 64%; top: 86%; width: 4%; background: $accent-cream; }
+
+.heroReport .dial .numBubble {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: $radius-circle;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2%;
+  text-decoration: none;
+  transition: transform $dur-move ease;
+}
+.heroReport .dial .numBubble:hover,
+.heroReport .dial .numBubble:focus-visible { transform: scale(1.05); }
+
+.heroReport .dial .numBubble .num {
+  font-family: $font-number;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: .02em;
+}
+.heroReport .dial .numBubble .label {
+  font-weight: 500;
+  letter-spacing: .06em;
+  line-height: 1.4;
+  text-align: center;
+  padding: 0 10%;
+  white-space: pre-line;
+}
+
+.heroReport .dial .numBubble.is-113 { left: 30%; top: 4%; width: 46%; background: $alert-red; color: #FFFFFF; }
+.heroReport .dial .numBubble.is-113 .num { font-size: 13cqw; }
+.heroReport .dial .numBubble.is-113 .label { font-size: 3.2cqw; }
+
+.heroReport .dial .numBubble.is-110 { left: 4%; top: 46%; width: 30%; background: $ink-navy; color: #FFFFFF; }
+.heroReport .dial .numBubble.is-110 .num { font-size: 9cqw; }
+.heroReport .dial .numBubble.is-110 .label { font-size: 2.5cqw; }
+
+.heroReport .dial .numBubble.is-119 { left: 70%; top: 52%; width: 26%; background: $brand-green-deep; color: #FFFFFF; }
+.heroReport .dial .numBubble.is-119 .num { font-size: 9cqw; }
+.heroReport .dial .numBubble.is-119 .label { font-size: 2.5cqw; }
+
+.heroReport .dial .numBubble.is-1999 { left: 40%; top: 70%; width: 24%; background: $accent-cream; color: $ink-navy; }
+.heroReport .dial .numBubble.is-1999 .num { font-size: 7.4cqw; }
+.heroReport .dial .numBubble.is-1999 .label { font-size: 2.5cqw; }
+
+.heroReport .dial .signBox {
+  position: absolute;
+  left: 76%;
+  top: 2%;
+  width: 25%;
+}
+.heroReport .dial .signBox img { display: block; width: 100%; height: auto; }
+.heroReport .dial .signBox .msg {
+  position: absolute;
+  left: 36%;
+  top: 25.5%;
+  transform: translate(-50%, -50%) rotate(-13.7deg);
+  font-size: 2.6cqw;
+  font-weight: 700;
+  color: $alert-red;
+  letter-spacing: .12em;
+  line-height: 1.35;
+  text-align: center;
+  white-space: pre-line;
+}
+
+@media (max-width: $bp-900) {
+  .heroReport .inner { grid-template-columns: minmax(0, 1fr); padding: $sp-24 $sp-16 $sp-40; }
+  .heroReport .dialWrap { max-width: 380px; margin-top: $sp-12; }
+  .heroReport .ctaRow { flex-direction: column; align-items: stretch; }
+  .heroReport .ctaRow .btnCta { width: 100%; }
+}
+
+// ---- 區塊標題（檢舉方式／處理流程／服務項目共用） ----
+.secHeadReport {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $sp-16;
+  max-width: 640px;
+}
+.secHeadReport .badge {
+  font-size: $fz-body-s;
+  font-weight: 700;
+  letter-spacing: .08em;
+  border: 1.5px solid $alert-red;
+  border-radius: $radius-pill;
+  padding: 2px $sp-16;
+  color: $alert-red;
+}
+.secHeadReport h2 {
+  margin: 0;
+  font-size: clamp(1.4375rem, 1.1rem + 1.2vw, 2.25rem);
+  font-weight: 700;
+  color: $ink-navy;
+  letter-spacing: .1em;
+  line-height: 1.45;
+  white-space: pre-line;
+}
+.secHeadReport p {
+  margin: 0;
+  font-size: $fz-body-m;
+  line-height: 1.9;
+}
+
+.secHeadRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: $sp-24 $sp-48;
+}
+
+// ---- #complaint：家長・民眾檢舉方式 ----
+.secComplaint {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: $sp-96 $sp-40 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: $sp-64;
+  border-top: 1px solid $report-hairline;
+  scroll-margin-top: $sp-24;
+}
+@media (max-width: $bp-900) {
+  .secComplaint { padding: $sp-48 $sp-16 0; gap: $sp-28; }
+}
+
+.wayGrid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: $sp-56 $sp-48;
+}
+@media (max-width: $bp-1000) {
+  .wayGrid { grid-template-columns: minmax(0, 1fr); max-width: 420px; margin-inline: auto; gap: $sp-40; }
+}
+
+.cardWay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: $sp-14;
+}
+.cardWay .pic {
+  position: relative;
+  width: 100%;
+  max-width: 260px;
+  aspect-ratio: 1;
+}
+.cardWay .pic .circle {
+  position: absolute;
+  inset: 0;
+  border-radius: $radius-circle;
+  background: $alert-red-tint;
+  overflow: hidden;
+}
+.cardWay .pic .circle img {
+  position: absolute;
+  left: 50%;
+  bottom: -14%;
+  width: 52%;
+  height: auto;
+  transform: translateX(-50%);
+}
+.cardWay .pic .badge {
+  position: absolute;
+  right: -6%;
+  bottom: -2%;
+  width: 46%;
+  aspect-ratio: 1;
+  border-radius: $radius-circle;
+  background: $alert-red;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: $fz-body-s;
+  font-weight: 700;
+  letter-spacing: .04em;
+  line-height: 1.5;
+  white-space: pre-line;
+  box-shadow: 0 0 0 6px #FFFFFF;
+}
+.cardWay h3 {
+  margin: $sp-14 0 0;
+  font-size: $fz-h-article;
+  font-weight: 700;
+  color: $ink-navy;
+  letter-spacing: .08em;
+}
+.cardWay p {
+  margin: 0;
+  max-width: 20em;
+  font-size: $fz-body-m;
+  line-height: 1.85;
+}
+.cardWay p a {
+  color: $brand-green;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  word-break: break-all;
+}
+.cardWay .ctaRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: $sp-8;
+  margin-top: $sp-4;
+}
+
+// 檔案格式下載按鈕（沿用 .tag-doc／.tag-odt／.tag-pdf 配色）
+.fileChip {
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-8;
+  box-sizing: border-box;
+  padding: $sp-6 $sp-20;
+  border-radius: $radius-pill;
+  font-size: $fz-body-s;
+  font-weight: 700;
+  text-decoration: none;
+  transition: filter $dur-ui ease;
+}
+.fileChip:hover, .fileChip:focus-visible { filter: brightness(.95); }
+.fileChip .ext { font-family: $font-number; letter-spacing: .06em; }
+.fileChip .name { font-weight: 500; }
+
+// 處理流程卡的下載按鈕（本區唯一下載動作，加強為獨立 CTA；
+// 高度不設固定值，完全由上下 padding 撐出，避免被 topicPage 共用的 .fileChip 高度覆蓋）
+.flowBox .fileChip {
+  align-self: flex-start;
+  min-height: auto;
+  gap: $sp-10;
+  padding: $sp-14 $sp-24;
+  border: 1.5px solid currentColor;
+  font-size: $fz-body-m;
+}
+.flowBox .fileChip .ext { font-size: $fz-body-m; }
+.flowBox .fileChip svg { width: 18px; height: 18px; }
+
+// 113／關懷e起來提示
+.noteInline {
+  text-align: center;
+}
+.noteInline .tel {
+  font-family: $font-number;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: $alert-red;
+  text-decoration: none;
+}
+.noteInline .extLink {
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-6;
+  color: $brand-green;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+// 處理流程卡
+.flowBox {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-32;
+  padding: $sp-40 $sp-48 $sp-36;
+  border-radius: 28px;
+  background: $report-flow-bg;
+}
+.flowBox .head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $sp-16;
+}
+.flowBox .headText { display: flex; flex-direction: column; gap: $sp-6; }
+.flowBox .head h3 {
+  margin: 0;
+  font-size: $fz-card-title;
+  font-weight: 700;
+  color: $ink-navy;
+  letter-spacing: .08em;
+}
+.flowBox .head .hint {
+  margin: 0;
+  font-size: $fz-body-s;
+  color: $ink-muted;
+}
+.flowBox .closing {
+  margin: 0;
+  padding-top: $sp-20;
+  border-top: 1.5px dashed $report-flow-line;
+  font-size: $fz-body-m;
+  line-height: 1.85;
+}
+.flowBox .closing strong { color: $ink-navy; }
+
+.flowSummary {
+  display: none;
+  cursor: pointer;
+  list-style: none;
+}
+.flowSummary::-webkit-details-marker { display: none; }
+
+.flowMiniPreview { display: none; }
+
+.flowBody {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-18;
+}
+
+.flowSteps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0;
+}
+.flowStep {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: $sp-10;
+  padding: 0 $sp-6;
+}
+.flowStep .line {
+  position: absolute;
+  left: 50%;
+  top: 21px;
+  width: 100%;
+  height: 2px;
+  background: $report-flow-line;
+}
+.flowStep:last-child .line { display: none; }
+.flowStep .dot {
+  position: relative;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  border-radius: $radius-circle;
+  box-sizing: border-box;
+  font-family: $font-number;
+  font-size: 1.125rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFFFFF;
+  color: $alert-red;
+  border: 1.5px solid $alert-red;
+}
+.flowStep.is-end .dot { background: $alert-red; color: #FFFFFF; border: 0; }
+.flowStep .body { display: flex; flex-direction: column; align-items: center; gap: $sp-6; }
+.flowStep .title {
+  font-size: $fz-body-s;
+  font-weight: 700;
+  color: $ink-navy;
+  letter-spacing: .04em;
+  line-height: 1.5;
+}
+.flowStep .time {
+  font-size: $fz-min;
+  font-weight: 700;
+  color: $alert-red-deep;
+  background: #FFFFFF;
+  border: 1px solid $report-flow-time-border;
+  border-radius: $radius-pill;
+  padding: 0 $sp-10;
+  line-height: 1.8;
+}
+.flowStep .sub { font-size: $fz-min; color: $ink-muted; line-height: 1.6; }
+
+@media (max-width: $bp-900) {
+  .flowBox { padding: $sp-24 $sp-20 $sp-20; border-radius: $radius-xl; gap: $sp-18; }
+  .flowBox .head { flex-direction: column; align-items: flex-start; }
+  .flowBox .fileChip { flex: none; min-height: auto; width: auto; }
+
+  .flowSummary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $sp-12;
+    min-height: 44px;
+  }
+  .flowSummary .chevron {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    flex: none;
+    box-sizing: border-box;
+    border-radius: $radius-circle;
+    border: 1.5px solid $alert-red;
+    color: $alert-red;
+    background: #FFFFFF;
+  }
+  .flowSummary .chevron .h,
+  .flowSummary .chevron .v {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    background: currentColor;
+    border-radius: 1px;
+    transform: translate(-50%, -50%);
+  }
+  .flowSummary .chevron .h { width: 14px; height: 1.5px; }
+  .flowSummary .chevron .v {
+    width: 1.5px; height: 14px;
+    transition: transform $dur-move ease, opacity $dur-ui ease;
+  }
+  .flowDetails[open] .flowSummary .chevron .v { transform: translate(-50%, -50%) rotate(90deg); opacity: 0; }
+
+  .flowSummary .hintClosed { display: inline; }
+  .flowSummary .hintOpen { display: none; }
+  .flowDetails[open] .flowSummary .hintClosed { display: none; }
+  .flowDetails[open] .flowSummary .hintOpen { display: inline; }
+
+  .flowMiniPreview {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    margin-top: $sp-14;
+  }
+  .flowDetails[open] .flowMiniPreview { display: none; }
+  .flowMiniPreview::before {
+    content: "";
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    top: 50%;
+    height: 2px;
+    background: $report-flow-line;
+  }
+  .flowMiniPreview .dot {
+    position: relative;
+    z-index: 1;
+    width: 28px;
+    height: 28px;
+    box-sizing: border-box;
+    border-radius: $radius-circle;
+    font-family: $font-number;
+    font-size: $fz-min;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #FFFFFF;
+    color: $alert-red;
+    border: 1.5px solid $alert-red;
+  }
+  .flowMiniPreview .dot.is-end { background: $alert-red; color: #FFFFFF; border: 0; }
+
+  .flowDetails:not([open]) .flowBody { display: none; }
+  .flowDetails[open] .flowBody { padding-top: $sp-14; }
+
+  .flowSteps { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .flowStep {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 0 $sp-14;
+    text-align: left;
+    align-items: start;
+    padding: 0 0 $sp-18;
+  }
+  .flowStep:last-child { padding-bottom: 0; }
+  .flowStep .line { left: 17px; top: 40px; width: 2px; height: calc(100% - 22px); }
+  .flowStep .dot { width: 36px; height: 36px; font-size: 1rem; }
+  .flowStep .body { align-items: flex-start; padding-top: $sp-4; }
+}
+
+// ---- #staff：幼兒園人員通報（紅底區塊） ----
+.bandStaff {
+  margin-top: $sp-112;
+  position: relative;
+  overflow: hidden;
+  background: $alert-red;
+  color: #FFFFFF;
+}
+.bandStaff .ring {
+  position: absolute;
+  opacity: .14;
+  border-radius: $radius-circle;
+  border: 1px solid #FFFFFF;
+}
+.bandStaff .inner {
+  position: relative;
+  max-width: $width-page;
+  margin-inline: auto;
+  padding: $sp-96 $sp-40 100px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $sp-56;
+}
+@media (max-width: $bp-900) {
+  .bandStaff { margin-top: $sp-64; }
+  .bandStaff .inner { padding: $sp-56 $sp-16; gap: $sp-32; }
+}
+
+.bandStaff .secHeadReport {
+  align-items: center;
+  text-align: center;
+  max-width: 36em;
+  margin-inline: auto;
+}
+.bandStaff .secHeadReport .badge { background: #FFFFFF; border: 0; }
+.bandStaff .secHeadReport h2 { color: #FFFFFF; letter-spacing: .12em; line-height: 1.55; }
+.bandStaff .secHeadReport p { color: $report-staff-sub; }
+
+.staffSteps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: $sp-16;
+}
+.staffStep {
+  display: flex;
+  gap: $sp-18;
+  align-items: flex-start;
+  padding: $sp-24 $sp-26;
+  box-sizing: border-box;
+  border-radius: $radius-xl;
+  background: rgba(255, 255, 255, .1);
+  border: 1px solid rgba(255, 255, 255, .28);
+}
+.staffStep .dot {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: $radius-circle;
+  background: #FFFFFF;
+  color: $alert-red;
+  font-family: $font-number;
+  font-size: 1.25rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.staffStep .body { display: flex; flex-direction: column; gap: $sp-4; }
+.staffStep .title { font-size: $fz-item; font-weight: 700; letter-spacing: .06em; color: #FFFFFF; }
+.staffStep .desc { font-size: $fz-body-s; line-height: 1.8; color: $report-staff-sub; }
+
+@media (max-width: $bp-900) {
+  .staffSteps { grid-template-columns: minmax(0, 1fr); gap: $sp-10; }
+  .staffStep { padding: $sp-18; border-radius: $radius-lg; }
+  .staffStep .dot { width: 40px; height: 40px; font-size: 1.125rem; }
+}
+
+// ---- #items：通報項目與限制（卡片＋不確定該不該通報） ----
+.secItems {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 88px $sp-40 $sp-56;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: $sp-36;
+}
+@media (max-width: $bp-900) {
+  .secItems { padding: $sp-48 $sp-16; gap: $sp-22; }
+}
+
+.cardGrid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $sp-24;
+}
+@media (max-width: $bp-1000) {
+  .cardGrid { grid-template-columns: minmax(0, 1fr); }
+}
+
+.cardReportItem {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: $sp-24 $sp-28;
+  padding: $sp-30 $sp-32 26px;
+  box-sizing: border-box;
+  border-radius: $radius-xl;
+  background: #FFFFFF;
+  color: $ink-body;
+  border: 1px solid $report-card-border;
+  transition: border-color $dur-ui ease;
+}
+.cardReportItem:hover { border-color: $alert-red; }
+
+.cardReportItem .limit {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $sp-6;
+  padding-right: $sp-20;
+  border-right: 1px dashed $report-flow-line;
+}
+.cardReportItem .limit .label { font-size: $fz-min; letter-spacing: .08em; color: $ink-muted; }
+.cardReportItem .limit .num {
+  line-height: 1;
+  font-family: $font-number;
+  font-weight: 500;
+  font-size: 3.75rem;
+  letter-spacing: .02em;
+  color: $alert-red;
+}
+.cardReportItem .limit .num.is-text {
+  font-family: $font-chinese;
+  font-weight: 700;
+  font-size: 1.875rem;
+  letter-spacing: .08em;
+  padding: $sp-8 0;
+}
+.cardReportItem .limit .unit { font-size: $fz-body-s; font-weight: 700; letter-spacing: .06em; }
+
+.cardReportItem .body { display: flex; flex-direction: column; min-width: 0; }
+.cardReportItem .body h3 {
+  margin: 0;
+  font-size: $fz-h-article;
+  font-weight: 700;
+  letter-spacing: .06em;
+  line-height: 1.5;
+  color: $ink-navy;
+}
+.cardReportItem .body p {
+  margin: $sp-8 0 0;
+  font-size: $fz-body-m;
+  line-height: 1.85;
+  flex: 1 1 auto;
+}
+.cardReportItem .body .ctaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $sp-8 $sp-20;
+  margin-top: $sp-18;
+}
+.cardReportItem .body .moreLink {
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-8;
+  min-height: 44px;
+  font-size: $fz-body-m;
+  font-weight: 500;
+  color: $brand-green;
+  text-decoration: none;
+}
+
+.cardReportItem.is-featured { background: $alert-red; color: #FFFFFF; border-color: $alert-red; }
+.cardReportItem.is-featured .limit { border-right-color: rgba(255, 255, 255, .35); }
+.cardReportItem.is-featured .limit .label { color: $report-staff-sub; }
+.cardReportItem.is-featured .limit .num { color: #FFFFFF; }
+.cardReportItem.is-featured .body h3 { color: #FFFFFF; }
+.cardReportItem.is-featured .body .moreLink { color: #FFFFFF; }
+
+@media (max-width: $bp-760) {
+  .cardReportItem { grid-template-columns: minmax(0, 1fr); gap: $sp-8; padding: $sp-20 $sp-20 $sp-14; }
+  .cardReportItem .limit {
+    flex-direction: row;
+    align-items: baseline;
+    gap: $sp-8;
+    padding: 0 0 $sp-14;
+    border-right: 0;
+    border-bottom: 1px dashed $report-flow-line;
+  }
+  .cardReportItem .limit .num { font-size: 2.75rem; }
+  .cardReportItem .limit .num.is-text { font-size: 1.625rem; padding: 0; }
+}
+
+// 「不確定該不該通報？」提醒框內的電話列（沿用 .boxTipTitle，覆寫電話樣式）
+// desc 不再跨到第三欄，讓電話列獨佔第三欄、跨兩列置中，避免與說明文字疊在一起
+@media (min-width: $bp-900 + 1) {
+  .boxTipReport {
+    grid-template-areas:
+      "pika title btn"
+      "pika desc  btn";
+  }
+}
+
+.boxTipTitle .telRow {
+  grid-area: btn;
+  align-self: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: $sp-6 $sp-20;
+  margin-top: 0;
+}
+.boxTip .telRow a {
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-10;
+  font-family: $font-number;
+  font-size: 1.375rem;
+  font-weight: 500;
+  letter-spacing: .04em;
+  color: $ink-navy;
+  text-decoration: none;
+}
+.boxTip .telRow a:hover { color: $brand-green; }
+.boxTip .telRow .icon { display: none; }
+
+@media (max-width: $bp-900) {
+  .boxTipTitle .telRow {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: $sp-12;
+    width: 100%;
+  }
+  .boxTip .telRow a {
+    justify-content: center;
+    width: 100%;
+    min-height: 56px;
+    padding-inline: $sp-20;
+    box-sizing: border-box;
+    border: 1px solid $line-chip;
+    border-radius: $radius-pill;
+    background: #FFFFFF;
+  }
+  .boxTip .telRow .icon {
+    display: inline-flex;
+    color: $brand-green;
+  }
+}

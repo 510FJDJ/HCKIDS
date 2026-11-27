@@ -1,0 +1,292 @@
+// ============================================================
+// Header（design.md §5.1、切版注意事項.md §1：黏頂縮合）
+// ============================================================
+
+.hd-placeholder {
+  height: var(--hd-h, 140px);
+}
+
+.hd {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: 1fr auto;
+  column-gap: $sp-32;
+  background: $surface-card;
+  transition: grid-template-rows $dur-header ease, background-color $dur-header ease, box-shadow $dur-header ease;
+}
+
+.hd.is-compact {
+  grid-template-rows: 0fr auto;
+}
+
+.hd.is-stuck {
+  background: rgba(255, 255, 255, .74);
+  -webkit-backdrop-filter: blur(14px) saturate(1.6);
+  backdrop-filter: blur(14px) saturate(1.6);
+  box-shadow: $shadow-header;
+}
+
+.hd .hdFunc {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: $sp-20;
+  padding-left:$sp-32;
+  margin-left: auto;
+  width:fit-content;
+  overflow: hidden;
+  background: $surface-mint;
+  border-bottom-left-radius: $radius-lg;
+  font-size: $fz-body-s;
+  transition: opacity $dur-header ease, padding $dur-header ease;
+}
+.hd .hdFunc a {
+  padding-top:$sp-14;
+  padding-bottom:$sp-14;
+}
+
+.hd .hdFunc a:hover:not(.btn-red) {
+  color: $brand-green;
+}
+
+.hd .hdMain {
+  grid-column: 2;
+  grid-row: 2;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: $sp-24;
+  padding: $sp-16 $sp-40 0 0;
+  transition: padding $dur-header ease;
+}
+
+.hd .brand {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: $sp-12;
+  padding-left: $sp-40;
+}
+
+.hd .brand img {
+  width: 68px;
+  height: 68px;
+  transition: width $dur-header ease, height $dur-header ease;
+}
+
+.hd .brand .names {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.hd .brand .names .sub {
+  font-size: $fz-body-s;
+  color: $ink-muted;
+}
+
+.hd .brand .names .main {
+  font-size: 27px;
+  font-weight: 700;
+  color: $ink-navy;
+  letter-spacing: 0.06em;
+  transition: font-size $dur-header ease;
+}
+
+// 縮合狀態：縮小 logo／字級／功能列高度
+.hd.is-compact .brand img {
+  width: 48px;
+  height: 48px;
+}
+
+.hd.is-compact .brand .names .main {
+  font-size: 20px;
+}
+
+.hd.is-compact .hdFunc {
+  opacity: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  pointer-events: none;
+}
+
+.hd.is-compact .hdMain {
+  padding-top: $sp-8;
+  padding-bottom: $sp-8;
+}
+
+// 主選單
+.mainNav {
+  display: flex;
+  align-items: center;
+  gap: $sp-4;
+}
+
+.mainNav .navItem {
+  position: relative;
+}
+
+.mainNav .navBtn {
+  display: flex;
+  align-items: center;
+  gap: $sp-8;
+  min-height: 44px;
+  padding: $sp-12 $sp-14;
+  border: 0;
+  background: transparent;
+  color: $ink-navy;
+  font-size: $fz-body-m;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform $dur-ui ease;
+}
+
+.mainNav .navBtn .plus {
+  flex: none;
+  color: $brand-green;
+}
+
+.mainNav .navBtn .plus path:first-child {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform $dur-move ease, opacity $dur-ui ease;
+}
+
+.mainNav .navBtn[aria-expanded="true"] .plus path:first-child {
+  transform: rotate(90deg);
+  opacity: 0;
+}
+
+.mainNav .navBtn:active {
+  transform: translateY(3px);
+}
+
+.mainNav .navItem.is-current .navBtn {
+  color: $brand-green;
+  font-weight: 700;
+  box-shadow: inset 0 -3px 0 $brand-green;
+}
+
+.mainNav .navPanel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 30;
+  min-width: 220px;
+  padding: $sp-10;
+  background: $surface-card;
+  border: 1px solid $line-mint;
+  border-radius: $radius-card;
+  box-shadow: $shadow-dropdown;
+}
+
+.mainNav .navPanel.is-wide {
+  min-width: 400px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $sp-4;
+}
+
+.mainNav .navItem:nth-last-child(-n+2) .navPanel {
+  left: auto;
+  right: 0;
+}
+
+.mainNav .navPanel a {
+  display: flex;
+  align-items: center;
+  gap: $sp-8;
+  min-height: 44px;
+  padding: 0 $sp-12;
+  border-radius: $radius-sm;
+  color: $ink-navy;
+  font-size: $fz-body-m;
+  font-weight: 500;
+}
+
+.mainNav .navPanel a::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 2px;
+  background: $brand-green;
+  transition: width $dur-move ease;
+}
+
+.mainNav .navPanel a:hover,
+.mainNav .navPanel a:focus-visible {
+  color: $brand-green;
+  padding-left: $sp-14;
+}
+
+.mainNav .navPanel a:hover::before,
+.mainNav .navPanel a:focus-visible::before {
+  width: 18px;
+}
+
+// 行動版漢堡按鈕（≤900px 顯示）
+.hamburger {
+  display: none;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  border-radius: $radius-circle;
+  border: 0;
+  background: $brand-green;
+  color: #FFFFFF;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+// 主選單換成漢堡按鈕（提早於 header 轉一般流前收合，避免 900–1320px 之間選單文字被擠壞）
+@media (max-width: $bp-1320) {
+  .hd .hdFunc {
+    display: none;
+  }
+
+  .mainNav {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+  .hd .hdMain {
+    padding: $sp-12 $sp-24 $sp-12 0;
+    gap: $sp-12;
+  }
+}
+
+@media (max-width: $bp-900) {
+  .hd {
+    position: static;
+    column-gap: $sp-12;
+  }
+
+  .hd-placeholder {
+    display: none;
+  }
+
+  .hd .brand {
+    padding-left: $sp-16;
+  }
+
+  .hd .brand img {
+    width: 44px;
+    height: 44px;
+  }
+
+  .hd .brand .names .main {
+    font-size: 18px;
+  }
+}

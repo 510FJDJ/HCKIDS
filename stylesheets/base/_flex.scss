@@ -1,0 +1,23 @@
+// ============================================================
+// Flex 排版 utility（結構排版用，不含元件專屬樣式）
+// 命名：flex-{方向}-{對齊}；間距一律由父元素 gap 控制
+// ============================================================
+
+.flex-row-start   { display: flex; flex-direction: row; align-items: center; justify-content: flex-start; }
+.flex-row-between { display: flex; flex-direction: row; align-items: center; justify-content: space-between; }
+.flex-row-center  { display: flex; flex-direction: row; align-items: center; justify-content: center; }
+.flex-row-end     { display: flex; flex-direction: row; align-items: center; justify-content: flex-end; }
+.flex-row-top     { display: flex; flex-direction: row; align-items: flex-start; }
+
+.flex-col-start  { display: flex; flex-direction: column; align-items: flex-start; }
+.flex-col-center { display: flex; flex-direction: column; align-items: center; }
+.flex-col-stretch{ display: flex; flex-direction: column; align-items: stretch; }
+
+.flex-wrap { flex-wrap: wrap; }
+.items-stretch { align-items: stretch; }
+.flex-none { flex: none; }
+.flex-1    { flex: 1 1 auto; }
+
+@each $n in (4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 28, 32, 40, 48) {
+  .gap-#{$n} { gap: #{$n}px; }
+}

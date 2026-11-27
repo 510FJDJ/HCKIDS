@@ -1,0 +1,76 @@
+// ============================================================
+// 點線列表（design.md §7.5）：公告／資料列
+// ============================================================
+
+.listDotted {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.listDotted .dottedRow {
+  display: flex;
+  align-items: center;
+  gap: $sp-16;
+  min-height: 44px;
+  min-width: 0;
+  padding: $sp-16 $sp-4;
+  border-bottom: 1px dashed $line-dotted;
+  color: $ink-body;
+  transition: border-color $dur-ui ease;
+}
+
+.listDotted .dottedRow:hover,
+.listDotted .dottedRow:focus-visible {
+  border-bottom-style: solid;
+  border-bottom-color: $brand-green;
+}
+
+.listDotted .dottedRow .date {
+  flex: none;
+  font-family: $font-number;
+  font-size: $fz-body-s;
+  color: $ink-muted;
+  min-width: 90px;
+}
+
+.listDotted .dottedRow .pin {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap:4px;
+  color: $accent-yellow-ink;
+}
+
+.listDotted .dottedRow .title {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: $fz-body-m;
+  color: $ink-body;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color $dur-ui ease;
+}
+
+.listDotted .dottedRow:hover .title,
+.listDotted .dottedRow:focus-visible .title {
+  color: $brand-green;
+}
+
+.listDotted .dottedRow .format {
+  flex: none;
+  color: $ink-muted;
+}
+
+@media (max-width: $bp-760) {
+  .listDotted .dottedRow {
+    row-gap: $sp-6;
+  }
+
+  .listDotted .dottedRow .title {
+    flex: 1 1 100%;
+    text-align: left;
+  }
+}

@@ -1,0 +1,99 @@
+// ============================================================
+// 最新公告列表（news.html）：搜尋列＋結果筆數（design.md §7.7）
+// ============================================================
+
+.newsToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: $sp-16;
+  margin: $sp-32 0 $sp-16;
+}
+
+.newsToolbar .searchBox {
+  position: relative;
+  flex: 1 1 360px;
+  max-width: 480px;
+  margin: 0;
+}
+
+.newsToolbar .searchBox label {
+  position: absolute;
+  inset-inline-start: $sp-16;
+  top: 50%;
+  translate: 0 -50%;
+  color: $ink-muted;
+  pointer-events: none;
+  display: flex;
+}
+
+.newsToolbar .searchBox input {
+  width: 100%;
+  min-height: 48px;
+  box-sizing: border-box;
+  padding-inline: $sp-40 $sp-40;
+  border-radius: $radius-pill;
+  border: 1px solid $line-chip;
+  background: $surface-card;
+  font-size: $fz-body-m;
+  color: $ink-body;
+}
+
+.newsToolbar .searchBox input::placeholder {
+  color: $ink-muted;
+}
+
+.newsToolbar .searchBox:has(input:focus-visible) {
+  outline: 3px solid $ink-navy;
+  outline-offset: 3px;
+  border-radius: $radius-pill;
+}
+
+.newsToolbar .searchBox input:focus-visible {
+  outline: none;
+}
+
+.newsToolbar .clearBtn {
+  position: absolute;
+  inset-inline-end: $sp-8;
+  top: 50%;
+  translate: 0 -50%;
+  width: 32px;
+  height: 32px;
+  border-radius: $radius-circle;
+  border: 0;
+  background: transparent;
+  color: $ink-muted;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.newsToolbar .clearBtn:hover,
+.newsToolbar .clearBtn:focus-visible {
+  background: $surface-mint;
+  color: $brand-green;
+}
+
+.newsToolbar .resultText {
+  flex: none;
+  margin: 0;
+  font-size: $fz-body-s;
+  color: $ink-muted;
+}
+
+.newsToolbar .resultText strong {
+  font-family: $font-number;
+  font-weight: 500;
+  color: $ink-body;
+}
+
+@media (max-width: $bp-900) {
+  .newsToolbar .searchBox { flex: 1 1 100%; max-width: none; }
+}
+
+// 分頁是 pageWrap 最後一個子元素，補上與頁尾的間距
+.pageWrap > .pagination:last-child {
+  margin-bottom: $sp-56;
+}

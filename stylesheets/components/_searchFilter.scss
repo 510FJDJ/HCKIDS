@@ -1,0 +1,98 @@
+// ============================================================
+// 關於我們 02 承辦業務：關鍵字搜尋＋分類膠囊篩選（design.md §6/§7.3/§7.7）
+// ============================================================
+
+.searchFilter {
+  padding: $sp-24;
+  margin-bottom: $sp-24;
+  border-radius: $radius-card;
+  background: $surface-tint;
+}
+
+.searchFilter .searchBox {
+  position: relative;
+  max-width: 480px;
+  margin-bottom: $sp-16;
+}
+
+.searchFilter .searchBox label {
+  position: absolute;
+  inset-inline-start: $sp-16;
+  top: 50%;
+  translate: 0 -50%;
+  color: $ink-muted;
+  pointer-events: none;
+  display: flex;
+}
+
+.searchFilter .searchBox input {
+  width: 100%;
+  min-height: 48px;
+  box-sizing: border-box;
+  padding-inline: $sp-40 $sp-40;
+  border-radius: $radius-pill;
+  border: 1px solid $line-chip;
+  background: $surface-card;
+  font-size: $fz-body-m;
+  color: $ink-body;
+}
+
+.searchFilter .searchBox input::placeholder {
+  color: $ink-muted;
+}
+
+// 原生 :focus-visible 已能驅動外框樣式，用 :has() 讓外側容器同步呈現 focus 狀態
+.searchFilter .searchBox:has(input:focus-visible) {
+  outline: 3px solid $ink-navy;
+  outline-offset: 3px;
+  border-radius: $radius-pill;
+}
+
+.searchFilter .searchBox input:focus-visible {
+  outline: none;
+}
+
+.searchFilter .clearBtn {
+  position: absolute;
+  inset-inline-end: $sp-8;
+  top: 50%;
+  translate: 0 -50%;
+  width: 32px;
+  height: 32px;
+  border-radius: $radius-circle;
+  border: 0;
+  background: transparent;
+  color: $ink-muted;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.searchFilter .clearBtn:hover,
+.searchFilter .clearBtn:focus-visible {
+  background: $surface-mint;
+  color: $brand-green;
+}
+
+.boxEmpty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: $sp-12;
+  padding: $sp-40 $sp-24;
+  border: 1px dashed $line-chip;
+  border-radius: $radius-card;
+}
+
+.boxEmpty img {
+  width: 96px;
+  height: auto;
+}
+
+.boxEmpty p {
+  margin: 0;
+  font-size: $fz-body-m;
+  color: $ink-body;
+  max-width: 33em;
+}

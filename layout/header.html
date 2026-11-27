@@ -1,0 +1,268 @@
+<!-- 片段無 body 標籤時，Live Server 注入器會改比對行內 SVG 的 </path> 並重複注入，導致 Content-Length 與實際位元組不符而被截斷；下一行給它一個正常比對點即可避免（孤立的結束標籤會被瀏覽器忽略，不可包在註解內，否則會被注入的巢狀註解提早截斷） -->
+</body>
+<a href="#goCenter" class="sr-only focusable" title="跳過導覽列，進入主要內容區">跳到主要內容區</a>
+
+<div class="hd-placeholder"></div>
+<header class="hd" id="siteHeader">
+  <a href="index.html" class="brand">
+    <img src="img/logo/logo.webp" alt="新竹市學前教育網 logo" width="68" height="68">
+    <span class="names">
+      <span class="sub">新竹市政府教育處</span>
+      <span class="main">新竹市學前教育網</span>
+    </span>
+  </a>
+
+  <div class="hdFunc">
+    <a href="#AU" id="AU" accesskey="U" title="上方功能區" class="guideBrick">:::</a>
+    <a href="index.html">回首頁</a>
+    <a href="sitemap.html">網站導覽</a>
+    <a href="faq.html">常見問題</a>
+    <div class="fontSizeGroup" role="group" aria-label="字級">
+      <span aria-hidden="true">字級</span>
+      <button type="button" data-fs="s" aria-pressed="false" aria-label="小字級">小</button>
+      <button type="button" data-fs="m" aria-pressed="true" aria-label="中字級">中</button>
+      <button type="button" data-fs="l" aria-pressed="false" aria-label="大字級">大</button>
+    </div>
+    <a href="report.html" class="btnBar btn-red">
+      <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
+      通報專區
+    </a>
+  </div>
+
+  <div class="hdMain">
+    <nav aria-label="主選單" class="mainNav" id="mainNav">
+      <div class="navItem" data-unit="關於我們">
+        <button type="button" class="navBtn" aria-expanded="false" aria-controls="navPanel0">
+          關於我們
+          <svg class="plus" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+        </button>
+        <div class="navPanel" id="navPanel0" hidden>
+          <a href="about.html">業務職掌及聯絡方式</a>
+        </div>
+      </div>
+
+      <div class="navItem" data-unit="最新公告">
+        <button type="button" class="navBtn" aria-expanded="false" aria-controls="navPanel1">
+          最新公告
+          <svg class="plus" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+        </button>
+        <div class="navPanel" id="navPanel1" hidden>
+          <a href="news.html#tab-all">全部公告</a>
+          <a href="news.html#tab-parent">家長</a>
+          <a href="news.html#tab-admin">園所行政</a>
+          <a href="news.html#tab-training">教保研習</a>
+          <a href="news.html#tab-special">學前特教</a>
+        </div>
+      </div>
+
+      <div class="navItem" data-unit="服務專區">
+        <button type="button" class="navBtn" aria-expanded="false" aria-controls="navPanel2">
+          服務專區
+          <svg class="plus" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+        </button>
+        <div class="navPanel" id="navPanel2" hidden>
+          <a href="service.html#parent">家長專區</a>
+          <a href="service.html#admin">行政專區</a>
+          <a href="service.html#teacher">教保服務人員專區</a>
+          <a href="service.html#special">學前特殊教育專區</a>
+        </div>
+      </div>
+
+      <div class="navItem" data-unit="業務主題">
+        <button type="button" class="navBtn" aria-expanded="false" aria-controls="navPanel3">
+          業務主題
+          <svg class="plus" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+        </button>
+        <div class="navPanel is-wide" id="navPanel3" hidden>
+          <a href="topic.html#enroll">招生與就學</a>
+          <a href="topic.html#public">公共化／準公共</a>
+          <a href="topic.html#setup">園所設立與變更</a>
+          <a href="topic.html#evaluation">評鑑與園務管理</a>
+          <a href="topic.html#special-ed">學前特殊教育</a>
+          <a href="topic.html#health-safety">衛生保健與安全</a>
+          <a href="topic.html#training">教保研習教學</a>
+          <a href="topic.html#law-forms">法規函釋與表件</a>
+        </div>
+      </div>
+
+      <div class="navItem" data-unit="表件下載">
+        <button type="button" class="navBtn" aria-expanded="false" aria-controls="navPanel4">
+          表件下載
+          <svg class="plus" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+        </button>
+        <div class="navPanel" id="navPanel4" hidden>
+          <a href="forms.html#parent">家長</a>
+          <a href="forms.html#teacher">教保服務人員</a>
+          <a href="forms.html#kinder">幼兒園</a>
+        </div>
+      </div>
+
+      <div class="navItem" data-unit="法規查詢">
+        <button type="button" class="navBtn" aria-expanded="false" aria-controls="navPanel5">
+          法規查詢
+          <svg class="plus" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+        </button>
+        <div class="navPanel" id="navPanel5" hidden>
+          <a href="law.html">常用法規</a>
+          <a href="https://law.moj.gov.tw/index.aspx" target="_blank" rel="noopener">全國法規資料庫<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg><span class="sr-only">（另開新視窗）</span></a>
+          <a href="https://edu.law.moe.gov.tw/" target="_blank" rel="noopener">教育部主管法規<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg><span class="sr-only">（另開新視窗）</span></a>
+          <a href="https://law.hccg.gov.tw/" target="_blank" rel="noopener">新竹市主管法規<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg><span class="sr-only">（另開新視窗）</span></a>
+        </div>
+      </div>
+
+      <div class="navItem" data-unit="常用連結">
+        <button type="button" class="navBtn" aria-expanded="false" aria-controls="navPanel6">
+          常用連結
+          <svg class="plus" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+        </button>
+        <div class="navPanel" id="navPanel6" hidden>
+          <a href="links.html#tab-sites">相關網站</a>
+          <a href="links.html#tab-systems">常用系統</a>
+        </div>
+      </div>
+    </nav>
+
+    <button type="button" class="hamburger" id="menuOpenBtn" aria-label="開啟主選單" aria-expanded="false" aria-controls="mobileMenu">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h16"></path></svg>
+    </button>
+  </div>
+</header>
+
+<div class="mobileMenu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="主選單">
+  <div class="top">
+    <a href="index.html" class="brand">
+      <img src="img/logo/logo.webp" alt="新竹市學前教育網 logo" width="40" height="40">
+      <span class="names">
+        <span class="sub">新竹市政府教育處</span>
+        <span class="main">新竹市學前教育網</span>
+      </span>
+    </a>
+    <button type="button" class="closeBtn" id="menuCloseBtn" aria-label="關閉主選單">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg>
+    </button>
+  </div>
+
+  <div class="reportWrap">
+    <a href="report.html" class="btnBar btn-red" style="width:100%; justify-content:space-between;">
+      <span style="display:flex; align-items:center; gap:8px;">
+        <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
+        通報專區
+      </span>
+      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"></path></svg>
+    </a>
+
+    
+  </div>
+
+  <nav aria-label="主選單" class="accordion" id="mobileNav">
+    <div class="navRow">
+      <button type="button" class="navBtn" aria-expanded="false" aria-controls="mobPanel0">
+        關於我們
+        <span class="plusWrap" aria-hidden="true"><span class="bar"></span><span class="barV"></span></span>
+      </button>
+      <div class="subList" id="mobPanel0" hidden>
+        <a href="about.html"><span class="dash" aria-hidden="true">–</span>業務職掌及聯絡方式</a>
+      </div>
+    </div>
+
+    <div class="navRow">
+      <button type="button" class="navBtn" aria-expanded="false" aria-controls="mobPanel1">
+        最新公告
+        <span class="plusWrap" aria-hidden="true"><span class="bar"></span><span class="barV"></span></span>
+      </button>
+      <div class="subList" id="mobPanel1" hidden>
+        <a href="news.html#tab-all"><span class="dash" aria-hidden="true">–</span>全部公告</a>
+        <a href="news.html#tab-parent"><span class="dash" aria-hidden="true">–</span>家長</a>
+        <a href="news.html#tab-admin"><span class="dash" aria-hidden="true">–</span>園所行政</a>
+        <a href="news.html#tab-training"><span class="dash" aria-hidden="true">–</span>教保研習</a>
+        <a href="news.html#tab-special"><span class="dash" aria-hidden="true">–</span>學前特教</a>
+      </div>
+    </div>
+
+    <div class="navRow">
+      <button type="button" class="navBtn" aria-expanded="false" aria-controls="mobPanel2">
+        服務專區
+        <span class="plusWrap" aria-hidden="true"><span class="bar"></span><span class="barV"></span></span>
+      </button>
+      <div class="subList" id="mobPanel2" hidden>
+        <a href="service.html#parent"><span class="dash" aria-hidden="true">–</span>家長專區</a>
+        <a href="service.html#admin"><span class="dash" aria-hidden="true">–</span>行政專區</a>
+        <a href="service.html#teacher"><span class="dash" aria-hidden="true">–</span>教保服務人員專區</a>
+        <a href="service.html#special"><span class="dash" aria-hidden="true">–</span>學前特殊教育專區</a>
+      </div>
+    </div>
+
+    <div class="navRow">
+      <button type="button" class="navBtn" aria-expanded="false" aria-controls="mobPanel3">
+        業務主題
+        <span class="plusWrap" aria-hidden="true"><span class="bar"></span><span class="barV"></span></span>
+      </button>
+      <div class="subList" id="mobPanel3" hidden>
+        <a href="topic.html#enroll"><span class="dash" aria-hidden="true">–</span>招生與就學</a>
+        <a href="topic.html#public"><span class="dash" aria-hidden="true">–</span>公共化／準公共</a>
+        <a href="topic.html#setup"><span class="dash" aria-hidden="true">–</span>園所設立與變更</a>
+        <a href="topic.html#evaluation"><span class="dash" aria-hidden="true">–</span>評鑑與園務管理</a>
+        <a href="topic.html#special-ed"><span class="dash" aria-hidden="true">–</span>學前特殊教育</a>
+        <a href="topic.html#health-safety"><span class="dash" aria-hidden="true">–</span>衛生保健與安全</a>
+        <a href="topic.html#training"><span class="dash" aria-hidden="true">–</span>教保研習教學</a>
+        <a href="topic.html#law-forms"><span class="dash" aria-hidden="true">–</span>法規函釋與表件</a>
+      </div>
+    </div>
+
+    <div class="navRow">
+      <button type="button" class="navBtn" aria-expanded="false" aria-controls="mobPanel4">
+        表件下載
+        <span class="plusWrap" aria-hidden="true"><span class="bar"></span><span class="barV"></span></span>
+      </button>
+      <div class="subList" id="mobPanel4" hidden>
+        <a href="forms.html#parent"><span class="dash" aria-hidden="true">–</span>家長</a>
+        <a href="forms.html#teacher"><span class="dash" aria-hidden="true">–</span>教保服務人員</a>
+        <a href="forms.html#kinder"><span class="dash" aria-hidden="true">–</span>幼兒園</a>
+      </div>
+    </div>
+
+    <div class="navRow">
+      <button type="button" class="navBtn" aria-expanded="false" aria-controls="mobPanel5">
+        法規查詢
+        <span class="plusWrap" aria-hidden="true"><span class="bar"></span><span class="barV"></span></span>
+      </button>
+      <div class="subList" id="mobPanel5" hidden>
+        <a href="law.html"><span class="dash" aria-hidden="true">–</span>常用法規</a>
+        <a href="https://law.moj.gov.tw/index.aspx" target="_blank" rel="noopener"><span class="dash" aria-hidden="true">–</span>全國法規資料庫<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg><span class="sr-only">（另開新視窗）</span></a>
+        <a href="https://edu.law.moe.gov.tw/" target="_blank" rel="noopener"><span class="dash" aria-hidden="true">–</span>教育部主管法規<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg><span class="sr-only">（另開新視窗）</span></a>
+        <a href="https://law.hccg.gov.tw/" target="_blank" rel="noopener"><span class="dash" aria-hidden="true">–</span>新竹市主管法規<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg><span class="sr-only">（另開新視窗）</span></a>
+      </div>
+    </div>
+
+    <div class="navRow">
+      <button type="button" class="navBtn" aria-expanded="false" aria-controls="mobPanel6">
+        常用連結
+        <span class="plusWrap" aria-hidden="true"><span class="bar"></span><span class="barV"></span></span>
+      </button>
+      <div class="subList" id="mobPanel6" hidden>
+        <a href="links.html#tab-sites"><span class="dash" aria-hidden="true">–</span>相關網站</a>
+        <a href="links.html#tab-systems"><span class="dash" aria-hidden="true">–</span>常用系統</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="bottom">
+    <div class="quickGrid">
+      <a href="index.html"><span class="arrow" aria-hidden="true">›</span>回首頁</a>
+      <a href="sitemap.html"><span class="arrow" aria-hidden="true">›</span>網站導覽</a>
+      <a href="faq.html"><span class="arrow" aria-hidden="true">›</span>常見問題</a>
+      <a href="https://www.hccg.gov.tw/hccg/app/artwebsite?module=artwebsite&amp;id=30271&amp;serno=null" target="_blank" rel="noopener">
+        <span class="arrow" aria-hidden="true">›</span>隱私權政策
+        <svg aria-hidden="true" class="iconExt" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left:auto;"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg>
+        <span class="sr-only">（另開新視窗）</span>
+      </a>
+    </div>
+    <div class="fontSizeGroup" role="group" aria-label="字級">
+      <a href="#AU" title="上方功能區" class="guideBrick">:::</a>
+      字級
+      <button type="button" data-fs="s" aria-pressed="false" aria-label="小字級">小</button>
+      <button type="button" data-fs="m" aria-pressed="true" aria-label="中字級">中</button>
+      <button type="button" data-fs="l" aria-pressed="false" aria-label="大字級">大</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,49 @@
+// ============================================================
+// 連結細線列（design.md §7.5）：相關連結／常用系統／內頁常用連結
+// ============================================================
+
+.listLine {
+  display: flex;
+  flex-direction: column;
+}
+
+.listLine .lineRow {
+  display: flex;
+  align-items: center;
+  gap: $sp-10;
+  min-height: 44px;
+  padding: $sp-12 $sp-4;
+  border-bottom: 1px solid $line-soft;
+  color: $ink-navy;
+  font-size: $fz-body-m;
+}
+
+.listLine .lineRow .bar {
+  flex: none;
+  width: 8.41px;
+  height: 1.6px;
+  background: $brand-green;
+}
+
+.listLine .lineRow.link-central .bar { background: $link-central; }
+.listLine .lineRow.link-local .bar   { background: $link-local; }
+.listLine .lineRow.link-resource .bar{ background: $link-resource; }
+.listLine .lineRow.link-special .bar { background: $link-special; }
+.listLine .lineRow.sys-admin .bar    { background: $sys-admin; }
+
+.listLine .lineRow .arrow {
+  margin-left: auto;
+  flex: none;
+  color: $brand-green;
+  transition: transform $dur-move ease;
+}
+
+.listLine .lineRow:hover,
+.listLine .lineRow:focus-visible {
+  color: $brand-green;
+}
+
+.listLine .lineRow:hover .arrow,
+.listLine .lineRow:focus-visible .arrow {
+  transform: translate(3px, -3px);
+}

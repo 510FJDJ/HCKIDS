@@ -1,0 +1,231 @@
+// ============================================================
+// 表件下載（forms.html）：身分頁籤／搜尋／篩選沿用服務專區元件，
+// 本檔新增表件資料表格、下載膠囊，與結尾提示框的格式說明列（design.md §5.2、§7.2、§7.4、§7.5）
+// ============================================================
+
+// ---- 表件資料表格：桌機表格，760px 以下收合為直式卡片 ----
+.tableCardWrap {
+  overflow-x: auto;
+}
+
+.tableCard {
+  width: 100%;
+  margin-top: $sp-8;
+  border-collapse: collapse;
+}
+
+.tableCard th {
+  padding: $sp-12 $sp-8;
+  border-bottom: 1px solid $ink-navy;
+  font-size: $fz-body-s;
+  font-weight: 500;
+  color: $ink-muted;
+  letter-spacing: 0.08em;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.tableCard td {
+  padding: $sp-18 $sp-8;
+  border-bottom: 1px dotted $line-dotted;
+  vertical-align: middle;
+}
+
+.tableCard tbody tr {
+  transition: background $dur-ui ease;
+}
+
+.tableCard tbody tr:hover {
+  background: $surface-faq;
+}
+
+.tableCard .colNo {
+  width: 56px;
+  font-family: $font-number;
+  color: $ink-muted;
+}
+
+.tableCard .colCat,
+.tableCard .colDate {
+  width: 112px;
+}
+
+.tableCard .colDl {
+  width: 248px;
+}
+
+// rowTitle／rowNote 共用外層：手機版讓兩者合併成單一 grid item，
+// 避免 rowNote 被 grid 自動排列擠到欄位名那欄
+.tableCard .rowTitleGroup {
+  display: block;
+}
+
+.tableCard .rowTitle {
+  display: block;
+  font-size: $fz-body-m;
+  font-weight: 500;
+  color: $ink-navy;
+  line-height: 1.6;
+}
+
+.tableCard .rowNote {
+  display: block;
+  margin-top: 2px;
+  font-size: $fz-body-s;
+  color: $ink-muted;
+}
+
+.tableCard .colDate {
+  font-family: $font-number;
+  color: $ink-muted;
+  white-space: nowrap;
+}
+
+.tableCard .dlFiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $sp-8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tableCard tbody tr {
+    transition: none;
+  }
+}
+
+@media (max-width: $bp-760) {
+  .tableCard thead { display: none; }
+  .tableCard, .tableCard tbody { display: block; }
+  .tableCard tbody { display: flex; flex-direction: column; gap: $sp-16; }
+
+  .tableCard tr {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid $line-default;
+    border-radius: $radius-card;
+    background: $surface-card;
+    box-shadow: 0 2px 12px rgba(30, 43, 92, .07);
+  }
+
+  .tableCard td {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    padding: 0;
+    border-bottom: 1px solid $line-footer-soft;
+  }
+
+  .tableCard td:last-child { border-bottom: 0; }
+
+  .tableCard td::before {
+    content: attr(data-label);
+    background: $surface-mint-2;
+    color: $ink-section;
+    font-size: $fz-body-s;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: $sp-14 $sp-10 $sp-14 $sp-16;
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .tableCard tr:nth-child(even) td::before {
+    background: $surface-cream-2;
+    color: $accent-yellow-ink;
+  }
+
+  .tableCard td > * {
+    padding: $sp-12 $sp-14;
+    align-self: start;
+  }
+
+  // 只給真的需要在窄欄位內換行縮小的內容 min-width:0；
+  // .tagPill 不能被這條蓋掉，否則會壓縮到元件自帶的 min-width:88px
+  .tableCard .rowTitle,
+  .tableCard .rowTitleGroup,
+  .tableCard .dlFiles {
+    min-width: 0;
+  }
+
+  // 編號／更新日期各自獨立一行，中間不留分隔線
+  // 重設桌機的固定欄寬，否則 <td> 做為 flex item 會直接被壓成那個寬度，
+  // 連同欄位名＋內容兩欄一起被壓縮（業務分類標籤、下載膠囊因此太擠）
+  .tableCard .colNo,
+  .tableCard .colCat,
+  .tableCard .colDate,
+  .tableCard .colDl {
+    width: auto;
+  }
+
+  .tableCard .colNo {
+    border-bottom: 0;
+  }
+
+  .tableCard .dlFiles a {
+    flex: 0 1 auto;
+    justify-content: center;
+    min-height: 44px;
+  }
+}
+
+// ---- 檔案下載膠囊：沿用 .tagPill 檔案格式色（design.md §2.8），加大為可點擊連結 ----
+.chipFile {
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-6;
+  min-height: 36px;
+  padding-inline: $sp-14;
+  border-radius: $radius-pill;
+  font-family: $font-number;
+  font-size: $fz-body-s;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  transition: transform $dur-ui ease, box-shadow $dur-ui ease;
+}
+
+.chipFile:hover,
+.chipFile:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(30, 43, 92, .12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chipFile { transition: none; }
+}
+
+// ---- 結尾提示框加一列「檔案格式說明」（沿用 .boxTipTitle，見 law.html／_sectionIntro.scss） ----
+.boxTipTitle.hasLegend {
+  grid-template-areas:
+    "pika title btn"
+    "pika desc  desc"
+    "legend legend legend";
+}
+
+.boxTipTitle .tipLegend {
+  grid-area: legend;
+  margin: $sp-8 0 0;
+  padding-top: $sp-16;
+  border-top: 1px dashed $line-footer-dashed;
+  display: flex;
+  flex-wrap: wrap;
+  gap: $sp-8 $sp-20;
+  list-style: none;
+}
+
+.boxTipTitle .tipLegend li {
+  display: flex;
+  align-items: center;
+  gap: $sp-8;
+  font-size: $fz-body-s;
+  color: $ink-body;
+}
+
+@media (max-width: $bp-900) {
+  .boxTipTitle.hasLegend {
+    grid-template-areas:
+      "pika title"
+      "desc desc"
+      "btn  btn"
+      "legend legend";
+  }
+}

@@ -1,0 +1,189 @@
+// ============================================================
+// 業務主題（design.md §5.2、§6.1、§6.2：淡綠斜切色帶）
+// ============================================================
+
+.bandSlant {
+  position: relative;
+  z-index: 0;
+  padding: 0 $sp-40 $sp-72;
+  margin-top:$sp-96;
+}
+
+// 斜切色帶只是背景裝飾，放在偽元素墊底，不裁到標題與內容
+.bandSlant::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: $surface-mint-2;
+  clip-path: polygon(0 80px, 100% 0, 100% 100%, 0 100%);
+}
+
+.gridCircle {
+  max-width: $width-home;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $sp-40 $sp-24;
+}
+
+.cardCircle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $sp-14;
+  text-align: center;
+}
+
+.cardCircle .circleWrap {
+  position: relative;
+}
+
+.cardCircle .circle {
+  position: relative;
+  z-index: 1;
+  width: 84px;
+  height: 84px;
+  border-radius: $radius-circle;
+  background: $surface-card;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: box-shadow .3s ease, transform $dur-bounce $ease-bounce;
+}
+
+.cardCircle .circle img {
+  width: 60px;
+  height: 60px;
+}
+
+// 皮卡疊在 .circle 後面（z-index 較低、藏在圓後面），以腳底為軸心（50% 100%）
+// hover／focus 時隨機往左或右甩出探頭，中途衝過頭再回彈，停在終點
+.cardCircle .pikaPeek {
+  position: absolute;
+  z-index: 0;
+  left: 20px;
+  top: 4px;
+  width: 44px;
+  height: auto;
+  transform-origin: 50% 100%;
+  pointer-events: none;
+}
+
+.cardCircle .name {
+  font-size: $fz-item;
+  font-weight: 500;
+  color: $ink-navy;
+  transition: color .2s ease, transform .3s ease;
+}
+
+.cardCircle:hover .circle,
+.cardCircle:focus-visible .circle {
+  box-shadow: $shadow-topic;
+  transform: translateY(-6px);
+}
+
+@keyframes tpPeekRight {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  42% { transform: translate(16px, -7px) rotate(57deg); }
+  58% { transform: translate(13px, -8px) rotate(45deg); }
+  74%, 100% { transform: translate(15px, -7px) rotate(51deg); }
+}
+
+@keyframes tpPeekLeft {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  42% { transform: translate(-16px, -7px) rotate(-57deg); }
+  58% { transform: translate(-13px, -8px) rotate(-45deg); }
+  74%, 100% { transform: translate(-15px, -7px) rotate(-51deg); }
+}
+
+.cardCircle:hover .pikaPeek.right,
+.cardCircle:focus-visible .pikaPeek.right {
+  animation: tpPeekRight .9s ease-out forwards;
+}
+
+.cardCircle:hover .pikaPeek.left,
+.cardCircle:focus-visible .pikaPeek.left {
+  animation: tpPeekLeft .9s ease-out forwards;
+}
+
+.cardCircle:hover .name,
+.cardCircle:focus-visible .name {
+  color: $brand-green;
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cardCircle .circle,
+  .cardCircle .name {
+    transition: none;
+  }
+
+  .cardCircle:hover .pikaPeek.right,
+  .cardCircle:focus-visible .pikaPeek.right {
+    animation: none;
+    transform: translate(15px, -7px) rotate(51deg);
+  }
+
+  .cardCircle:hover .pikaPeek.left,
+  .cardCircle:focus-visible .pikaPeek.left {
+    animation: none;
+    transform: translate(-15px, -7px) rotate(-51deg);
+  }
+}
+
+@media (max-width: $bp-900) {
+  .bandSlant {
+    margin-top: $sp-56;
+    padding: 0 $sp-16 $sp-40;
+  }
+
+  .gridCircle {
+    gap: $sp-24 $sp-12;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .cardCircle {
+    gap: $sp-8;
+  }
+
+  .cardCircle .circle {
+    width: 56px;
+    height: 56px;
+  }
+
+  .cardCircle .pikaPeek {
+    left: 13px;
+    top: 3px;
+    width: 32px;
+  }
+
+  @keyframes tpPeekRight {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    42% { transform: translate(11px, -5px) rotate(57deg); }
+    58% { transform: translate(9px, -5px) rotate(45deg); }
+    74%, 100% { transform: translate(10px, -5px) rotate(51deg); }
+  }
+
+  @keyframes tpPeekLeft {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    42% { transform: translate(-11px, -5px) rotate(-57deg); }
+    58% { transform: translate(-9px, -5px) rotate(-45deg); }
+    74%, 100% { transform: translate(-10px, -5px) rotate(-51deg); }
+  }
+
+  .cardCircle .circle img {
+    width: 36px;
+    height: 36px;
+  }
+
+  .cardCircle .name {
+    font-size: $fz-body-s;
+  }
+}
+@media (max-width: $bp-760) {
+ .gridCircle {
+    gap: $sp-20 0;
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

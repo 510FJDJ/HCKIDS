@@ -1,0 +1,248 @@
+// ============================================================
+// 頁尾（design.md §5.1 第 4、5 項）
+// ============================================================
+
+.ftGuide {
+  background: $surface-tint;
+  padding: $sp-12 $sp-40 0;
+}
+
+.ftMain {
+  background: $surface-tint;
+}
+
+.ftMain .inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: $sp-20 0 $sp-40;
+  display: flex;
+  gap: $sp-48;
+  flex-wrap: wrap;
+}
+
+.ftMain .about {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-18;
+}
+
+.ftMain .about .brand {
+  display: flex;
+  align-items: center;
+  gap: $sp-12;
+}
+
+.ftMain .about .brand img {
+  width: 48px;
+  height: 48px;
+}
+
+.ftMain .about .brand .names {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.ftMain .about .brand .main {
+  font-size: $fz-item;
+  font-weight: 700;
+  color: $ink-navy;
+  letter-spacing: 0.08em;
+}
+.ftMain .about .brand .sub {
+  font-size: $fz-min;
+  color: $ink-muted;
+  letter-spacing: 0.08em;
+}
+
+.ftMain .about .meta {
+  font-size: $fz-body-s;
+  color: $ink-body;
+}
+
+.ftMain .about .phone {
+  font-family: $font-number;
+  font-size: 26px;
+  color: $ink-navy;
+}
+
+.ftMain .about .a11yPlaceholder {
+  width: 88px;
+  height: 32px;
+  border: 1px dashed #9AA6B0;
+  border-radius: $radius-xs;
+  font-size: $fz-min;
+  color: $ink-muted;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ftSitemap {
+  flex: 2 1 560px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.ftSitemap .col {
+  padding: 0 $sp-20;
+  border-left: 1px dashed $line-footer-dashed;
+  display: flex;
+  flex-direction: column;
+  gap: $sp-10;
+}
+
+.ftSitemap .col .head {
+  font-size: $fz-body-m;
+  color: $ink-navy;
+}
+.ftSitemap .col .head a{
+  color: $ink-navy;
+  font-weight: 700;
+}
+
+.ftSitemap .col a {
+  display:flex;
+  align-items: center;
+  gap: $sp-8;
+  font-size: $fz-body-s;
+  color:$ink-muted;
+}
+
+.ftSitemap .col a:hover,
+.ftSitemap .col a:focus-visible {
+  color: $brand-green;
+}
+
+.ftTagline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $sp-14;
+}
+
+.ftTagline .text {
+  writing-mode: vertical-rl;
+  white-space: pre-line;
+  font-size: $fz-article;
+  font-weight: 700;
+  color: $brand-green;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+}
+
+.ftTagline img {
+  width: 132px;
+  height: auto;
+}
+
+.ftSitemapMobile {
+  display: none;
+}
+
+.ftLinks {
+  border-top: 1px solid $line-footer-soft;
+  padding: $sp-18 0 $sp-18;
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: $sp-24;
+  justify-content: center;
+}
+
+.ftLinks a {
+  font-size: $fz-body-s;
+  color: $ink-body;
+}
+
+.ftLinks a:hover,
+.ftLinks a:focus-visible {
+  color: $brand-green;
+}
+
+.ftCopyright {
+  background: $brand-green;
+  padding: $sp-16 $sp-40;
+  text-align: center;
+}
+
+.ftCopyright p {
+  font-size: $fz-body-s;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+@media (max-width: $bp-1500) {
+
+  .ftMain .inner {
+    flex-direction: column;
+    gap: $sp-24;
+    padding-inline: $sp-16;
+  }
+
+  .ftMain .about {
+    order: 1;
+  }
+
+  .ftTagline {
+    order: 2;
+  }
+
+  .ftSitemap {
+    display: none;
+  }
+
+  .ftSitemapMobile {
+    order: 3;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: $sp-20;
+    width: 100%;
+  }
+
+  .ftSitemapMobile a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $sp-8;
+    padding: $sp-18 0;
+    border-bottom: 1px dashed $line-dotted;
+    font-size: $fz-item;
+    font-weight: 500;
+    color: $ink-navy;
+    transition: border-color $dur-ui ease, color $dur-ui ease;
+  }
+
+  .ftSitemapMobile a:hover,
+  .ftSitemapMobile a:focus-visible {
+    border-bottom-style: solid;
+    border-bottom-color: $brand-green;
+    color: $brand-green;
+  }
+
+  .ftSitemapMobile a .arrow {
+    color: $brand-green;
+    font-weight: 400;
+  }
+
+  .ftTagline {
+    flex-direction: row;
+    align-self: stretch;
+    justify-content: space-between;
+    align-items: center;
+    background: $surface-card;
+    border-radius: $radius-lg;
+    padding: $sp-20 $sp-24;
+    gap: $sp-14;
+  }
+
+  .ftTagline .text {
+    writing-mode: horizontal-tb;
+    font-size: $fz-card-title;
+  }
+
+  .ftTagline img {
+    width: 112px;
+  }
+}

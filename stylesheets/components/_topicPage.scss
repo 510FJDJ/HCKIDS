@@ -1,0 +1,511 @@
+// ============================================================
+// 業務主題（topic.html）：左側／手機橫向捲動主題導覽＋相關資料／表件下載（design.md §5.3／§10）
+// ============================================================
+
+$topicCardCreamInk: #5A4A1E;
+$topicCardCreamLine: #EFE5C4;
+$topicCardGreenLine: #DCEBE7;
+$topicCardValueLine: #EEF1F2;
+
+.topicLayout {
+  display: flex;
+  align-items: flex-start;
+  gap: $sp-48;
+  padding-top: $sp-56;
+  padding-bottom: $sp-96;
+}
+
+@media (max-width: $bp-900) {
+  .topicLayout {
+    flex-direction: column;
+    align-items:center;
+    gap: 0;
+    padding-top: 0;
+    padding-bottom: $sp-56;
+  }
+}
+
+// ---- 主題導覽：桌機左側欄／手機頂部橫向捲動（桌機／手機共用同一份選單標記） ----
+.topicNav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.topicNav .topicBtn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: $sp-14;
+  border: 0;
+  background: none;
+  font-family: $font-chinese;
+  text-align: start;
+  cursor: pointer;
+}
+
+.topicNav .iconRing {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: $radius-circle;
+  background: $surface-card;
+  box-sizing: border-box;
+  transition: box-shadow $dur-ui ease;
+}
+
+.topicNav .iconRing img {
+  display: block;
+}
+
+@media (min-width: $bp-900 + 1) {
+  .topicNav {
+    position: sticky;
+    top: calc(var(--hd-h, 0px) + #{$sp-24});
+    flex: 0 0 260px;
+    background: $surface-card;
+    border: 1px solid $line-footer-soft;
+    border-radius: $radius-lg;
+    overflow: hidden;
+  }
+
+  .topicNav .topicBtn {
+    min-height: 60px;
+    padding: $sp-8 $sp-18;
+    background: $surface-card;
+    color: $ink-body;
+    font-size: $fz-body-m;
+    font-weight: 500;
+  }
+
+  .topicNav li + li .topicBtn {
+    border-top: 1px dashed $line-footer-soft;
+  }
+
+  .topicNav .iconRing {
+    width: 42px;
+    height: 42px;
+    box-shadow: 0 0 0 1px $line-footer-soft;
+  }
+
+  .topicNav .iconRing img {
+    width: 30px;
+    height: 30px;
+  }
+
+  .topicNav .topicBtn[aria-current="true"] {
+    background: $surface-mint-2;
+    color: $brand-green;
+    font-weight: 700;
+  }
+
+  .topicNav .topicBtn[aria-current="true"] .iconRing {
+    box-shadow: 0 0 0 2px $brand-green;
+  }
+}
+
+@media (max-width: $bp-900) {
+  .topicNav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    width: 100%;
+    min-width: 0;
+    margin-inline: -#{$sp-16};
+    background: $surface-card;
+    box-shadow: 0 1px 0 $line-footer-soft;
+    transition: box-shadow $dur-ui ease;
+  }
+
+  .topicNav.is-stuck {
+    box-shadow: 0 1px 0 $line-footer-soft, 0 6px 16px rgba(30, 43, 92, .06);
+  }
+
+  .topicNav ul {
+    display: flex;
+    gap: $sp-8;
+    padding: $sp-12 $sp-16;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .topicNav ul::-webkit-scrollbar {
+    display: none;
+  }
+
+  .topicNav li {
+    flex: none;
+  }
+
+  .topicNav .topicBtn {
+    min-height: 48px;
+    padding: 0 $sp-16 0 $sp-6;
+    border-radius: $radius-pill;
+    background: $surface-card;
+    border: 1px solid $line-chip;
+    color: $ink-body;
+    font-size: $fz-body-s;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .topicNav .iconRing {
+    width: 36px;
+    height: 36px;
+    box-shadow: 0 0 0 1px $line-footer-soft;
+  }
+
+  .topicNav .iconRing img {
+    width: 24px;
+    height: 24px;
+  }
+
+  .topicNav .topicBtn[aria-current="true"] {
+    background: $brand-green;
+    border-color: $brand-green;
+    color: #FFFFFF;
+  }
+
+  .topicNav .topicBtn[aria-current="true"] .iconRing {
+    box-shadow: 0 0 0 2px #FFFFFF;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topicNav,
+  .topicNav .iconRing {
+    transition: none;
+  }
+}
+
+// ---- 主題內容 ----
+.topicContent {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+@media (max-width: $bp-900) {
+  .topicContent {
+    padding-top: $sp-20;
+  }
+}
+
+.topicHead {
+  padding-bottom: $sp-24;
+  margin-bottom: $sp-32;
+  border-bottom: 1px solid $line-footer-soft;
+}
+
+.topicHead h2 {
+  margin: 0 0 $sp-10;
+  font-size: $fz-topic;
+  font-weight: 700;
+  color: $ink-navy;
+}
+
+.topicHead p {
+  margin: 0;
+  font-size: $fz-body-m;
+  line-height: 1.7;
+  color: $ink-muted;
+  max-width: 40em;
+}
+
+@media (max-width: $bp-900) {
+  .topicHead { padding-bottom: $sp-18; margin-bottom: $sp-28; }
+  .topicHead h2 { font-size: 1.5rem; }
+  .topicHead p { font-size: $fz-body-s; }
+}
+
+.topicSection {
+  margin-bottom: $sp-48;
+}
+
+.topicSection .sectionHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: $sp-16;
+  margin-bottom: $sp-8;
+}
+
+.topicSection h3 {
+  display: flex;
+  align-items: center;
+  gap: $sp-10;
+  margin: 0;
+  font-size: $fz-h-article;
+  font-weight: 700;
+  color: $ink-navy;
+}
+
+.topicSection h3::before {
+  content: "";
+  display: block;
+  flex: none;
+  width: 6px;
+  height: 20px;
+  border-radius: $radius-xs;
+  background: $brand-green;
+}
+
+.topicSection .count {
+  flex: none;
+  font-size: $fz-body-s;
+  color: $ink-muted;
+}
+
+.topicSection .count strong {
+  font-family: $font-number;
+  font-weight: 600;
+  color: $brand-green;
+}
+
+@media (max-width: $bp-900) {
+  .topicSection h3 { font-size: 1.125rem; }
+  .topicSection h3::before { width: 5px; height: 18px; }
+  .topicSection .count { font-size: 13px; }
+}
+
+// ---- 相關資料：點線列（design.md §7.5，不顯示格式 icon） ----
+.topicDataList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.topicDataList .row {
+  display: flex;
+  align-items: center;
+  gap: $sp-18;
+  padding: $sp-16 2px;
+  border-bottom: 1px dotted $line-dotted;
+  color: $ink-navy;
+  text-decoration: none;
+  transition: border-color $dur-ui ease, color $dur-ui ease;
+}
+
+.topicDataList .row:hover,
+.topicDataList .row:focus-visible {
+  border-bottom-style: solid;
+  border-bottom-color: $brand-green;
+}
+
+.topicDataList .row:hover .title,
+.topicDataList .row:focus-visible .title {
+  color: $brand-green;
+}
+
+.topicDataList .date {
+  flex: none;
+  width: 92px;
+  font-family: $font-number;
+  font-size: $fz-body-s;
+  color: $ink-muted;
+}
+
+.topicDataList .title {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: $fz-body-m;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topicDataList .row { transition: none; }
+}
+
+@media (max-width: $bp-900) {
+  .topicDataList .row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $sp-6;
+    min-height: 44px;
+    padding: $sp-16 2px;
+  }
+  .topicDataList .title { font-size: $fz-body-m; line-height: 1.6; }
+}
+
+// ---- 表件下載：桌機表格列／手機直式卡片，共用同一份 dt/dd 標記（design.md §5.4） ----
+.formList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid $line-footer-soft;
+  border-radius: $radius-card;
+  overflow: hidden;
+}
+
+.formList .tableHead {
+  display: flex;
+  align-items: center;
+  gap: $sp-16;
+  padding: $sp-12 $sp-20;
+  background: $surface-tint;
+  font-size: $fz-body-s;
+  font-weight: 700;
+  color: $ink-muted;
+}
+
+.formList .tableHead .colName { flex: 1 1 auto; }
+.formList .tableHead .colDate { flex: none; width: 96px; }
+.formList .tableHead .colFiles { flex: none; width: 220px; text-align: end; }
+
+.formList li + li {
+  border-top: 1px solid $line-default;
+}
+
+.formCard dl {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: $sp-16;
+  padding: $sp-14 $sp-20;
+}
+
+.formCard dt {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.formCard dd {
+  margin: 0;
+}
+
+.formCard .valName {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: $sp-10;
+  font-size: $fz-body-m;
+  font-weight: 500;
+  color: $ink-navy;
+}
+
+.formCard .valName svg {
+  flex: none;
+  color: $brand-green;
+}
+
+.formCard .valDate {
+  flex: none;
+  width: 96px;
+  font-family: $font-number;
+  font-size: $fz-body-s;
+  color: $ink-muted;
+}
+
+.formCard .valFiles {
+  flex: none;
+  width: 220px;
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: $sp-8;
+}
+
+@media (max-width: $bp-900) {
+  .formList {
+    display: flex;
+    flex-direction: column;
+    gap: $sp-16;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .formList .tableHead { display: none; }
+  .formList li + li { border-top: 0; }
+
+  .formCard {
+    border: 1px solid $line-footer-soft;
+    border-radius: $radius-card;
+    overflow: hidden;
+  }
+
+  .formCard dl {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    padding: 0;
+    gap: 0;
+  }
+
+  .formCard dt {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+    display: flex;
+    align-items: center;
+    padding: $sp-10 $sp-14;
+    font-size: $fz-body-s;
+    font-weight: 700;
+    background: $surface-mint-2;
+    color: $ink-section;
+    border-bottom: 1px solid $topicCardGreenLine;
+  }
+
+  .formCard dd {
+    padding: $sp-10 $sp-14;
+    border-bottom: 1px solid $topicCardValueLine;
+  }
+
+  .formCard dl > dt:last-of-type,
+  .formCard dl > dd:last-of-type {
+    border-bottom: 0;
+  }
+
+  .formCard.is-cream dt {
+    background: $surface-cream-2;
+    color: $topicCardCreamInk;
+    border-bottom: 1px solid $topicCardCreamLine;
+  }
+
+  .formCard.is-cream dt:last-of-type {
+    border-bottom: 0;
+  }
+
+  .formCard .valName,
+  .formCard .valDate {
+    width: auto;
+    font-size: $fz-body-s;
+  }
+
+  .formCard .valFiles {
+    width: auto;
+  }
+}
+
+// ---- 檔案格式膠囊（沿用公告內文附件配色，design.md §2.8） ----
+.fileChip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $sp-6;
+  min-height: 36px;
+  padding-inline: $sp-14;
+  border-radius: $radius-pill;
+  font-family: $font-number;
+  font-size: $fz-body-s;
+  font-weight: 700;
+}
+
+.fileChip.tag-odt { background: $file-odt-bg; color: $file-odt-ink; }
+.fileChip.tag-ods { background: $file-ods-bg; color: $file-ods-ink; }
+.fileChip.tag-pdf { background: $file-pdf-bg; color: $file-pdf-ink; }
+.fileChip.tag-doc { background: $file-doc-bg; color: $file-doc-ink; }
+
+@media (max-width: $bp-900) {
+  .fileChip {
+    min-height: 44px;
+    flex: 1 1 calc(50% - #{$sp-8} / 2);
+  }
+}
+
+.topicContent .fileNote {
+  margin: $sp-16 0 0;
+}

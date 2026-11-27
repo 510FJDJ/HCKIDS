@@ -1,0 +1,288 @@
+// 首頁開場動畫（積木堆疊），只在 index.html 播一次，規格見 img/dc頁面/首頁載入動畫/開場動畫規格.md
+// 桌機／手機數值全部收在自訂屬性裡，單一斷點切換，避免整段規則重複一份
+$intro-bp: 767.98px;
+
+.intro {
+  display: none;
+
+  --b: 100px;
+  --g: 10px;
+  --r: 64px;
+  --block-radius: 16px;
+  --block-fz: #{$fz-section-xl};
+  --block-shadow-inset: -6px;
+  --drop-bounce: -12px;
+  --hop-x1: 40px; --hop-y1: 30px;
+  --hop-x2: 8px; --hop-y2: -56px;
+  --hop-y3: -5px;
+  --ground-gap: -10px;
+  --ground-h: 20px;
+  --pika-left: 446px; --pika-top: 30px;
+  --pika-w: 99px; --pika-h: 150px;
+  --strip-radius: 36px;
+  --tagline-fz: 1.5rem;
+  --tagline-gap-top: #{$sp-48};
+  --line-w: 22px; --line-gap: #{$sp-14};
+  --skip-top: #{$sp-24}; --skip-right: #{$sp-28};
+
+  @media (max-width: $intro-bp) {
+    --b: 54px;
+    --g: 6px;
+    --r: 36px;
+    --block-radius: 10px;
+    --block-fz: #{$fz-topic};
+    --block-shadow-inset: -4px;
+    --drop-bounce: -7px;
+    --hop-x1: 24px; --hop-y1: 18px;
+    --hop-x2: 5px; --hop-y2: -34px;
+    --hop-y3: -3px;
+    --ground-gap: -6px;
+    --ground-h: 12px;
+    --pika-left: 242px; --pika-top: 15px;
+    --pika-w: 55px; --pika-h: 84px;
+    --strip-radius: 20px;
+    --tagline-fz: #{$fz-body-l};
+    --tagline-gap-top: #{$sp-26};
+    --line-w: 14px; --line-gap: #{$sp-10};
+    --skip-top: #{$sp-12}; --skip-right: #{$sp-12};
+  }
+}
+
+.intro-on .intro {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  overflow: hidden;
+}
+
+.intro-on body {
+  overflow: hidden;
+}
+
+// ---- 直條（淡黃 z2 疊在淡綠 z1 上，收合時淡黃先收露出淡綠、淡綠晚 200ms 收露出頁面） ----
+.intro__strip {
+  position: absolute;
+  top: 0;
+  bottom: -60px;
+  left: calc(var(--i) * 20%);
+  width: 20.15%;
+  border-radius: 0 0 var(--strip-radius) var(--strip-radius);
+  transition: transform 650ms cubic-bezier(.76, 0, .24, 1);
+}
+
+.intro__strip--yellow {
+  z-index: 2;
+  background: #FBF5E2;
+  transition-delay: calc(var(--i) * 60ms);
+}
+
+.intro__strip--green {
+  z-index: 1;
+  background: #BDE0D7;
+  transition-delay: calc(200ms + var(--i) * 60ms);
+}
+
+.intro.is-out .intro__strip {
+  transform: translateY(calc(-100% - 4px));
+}
+
+// ---- 內容（積木舞台＋標語） ----
+.intro__content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: opacity .28s ease, transform .4s cubic-bezier(.5, 0, .75, 0);
+}
+
+.intro.is-out .intro__content {
+  opacity: 0;
+  transform: translateY(-40px);
+}
+
+.intro__stage {
+  position: relative;
+  margin: 0 auto;
+  width: calc(var(--b) * 5 + var(--g) * 4);
+  height: calc(var(--r) + var(--b) * 2 + var(--g));
+  --base: calc(var(--r) + var(--b) + var(--g));
+}
+
+.intro__ground {
+  position: absolute;
+  left: -30px;
+  right: -30px;
+  top: calc(var(--base) + var(--b) + var(--ground-gap));
+  height: var(--ground-h);
+  border-radius: 50%;
+  background: rgba(30, 43, 92, .07);
+  transform-origin: center;
+  animation: intro-fade-in 560ms ease-out both;
+  animation-delay: 350ms;
+}
+
+.intro__block {
+  position: absolute;
+  width: var(--b);
+  height: var(--b);
+  border-radius: var(--block-radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--block-fz);
+  font-weight: 700;
+  color: $ink-navy;
+  transform-origin: 50% 100%;
+  animation-name: intro-drop;
+  animation-duration: 550ms;
+  animation-fill-mode: both;
+  box-shadow:
+    inset 0 var(--block-shadow-inset) 0 rgba(30, 43, 92, .10),
+    inset 0 3px 0 rgba(255, 255, 255, .4),
+    0 8px 18px rgba(30, 43, 92, .08);
+}
+
+.intro__block--bottom {
+  left: calc(var(--i) * (var(--b) + var(--g)));
+  top: var(--base);
+  animation-delay: calc(110ms + var(--i) * 100ms);
+}
+
+.intro__block--top {
+  left: calc((var(--j) + 1) * (var(--b) + var(--g)));
+  top: var(--r);
+  animation-delay: calc(660ms + var(--j) * 100ms);
+}
+
+// 下排：學前教育網
+.intro__block--xue  { background-color: #FF9F5A; }
+.intro__block--qian { background-color: #6EC6F0; }
+.intro__block--jiao { background-color: #FFD54F; }
+.intro__block--yu   { background-color: #FF8A7A; }
+.intro__block--wang { background-color: #7FCB8B; }
+// 上排：新竹市
+.intro__block--xin { background-color: #7FCB8B; }
+.intro__block--zhu { background-color: #FFD54F; }
+.intro__block--shi { background-color: #6EC6F0; }
+
+.intro__roof {
+  position: absolute;
+  left: calc((var(--b) + var(--g)) * 2);
+  top: 0;
+  width: var(--b);
+  height: var(--r);
+  transform-origin: 50% 100%;
+  animation: intro-drop 550ms both;
+  animation-delay: 980ms;
+}
+
+.intro__arch {
+  position: absolute;
+  left: calc(var(--b) * .1);
+  top: calc(var(--base) - var(--b) * .48);
+  width: calc(var(--b) * .8);
+  height: calc(var(--b) * .48);
+  transform-origin: 50% 100%;
+  animation: intro-drop 550ms both;
+  animation-delay: 560ms;
+}
+
+.intro__pika {
+  position: absolute;
+  left: var(--pika-left);
+  top: var(--pika-top);
+  width: var(--pika-w);
+  height: var(--pika-h);
+  object-fit: contain;
+  transform-origin: 50% 100%;
+  animation: intro-hop 650ms both;
+  animation-delay: 1330ms;
+}
+
+.intro__tagline {
+  display: flex;
+  align-items: center;
+  gap: var(--line-gap);
+  margin-top: var(--tagline-gap-top);
+  font-size: var(--tagline-fz);
+  font-weight: 500;
+  letter-spacing: .14em;
+  color: $ink-navy;
+}
+
+.intro__line {
+  display: inline-block;
+  flex: none;
+  width: var(--line-w);
+  height: 3px;
+  background: $brand-green;
+  animation: intro-fade-in 560ms ease-out both;
+  animation-delay: 1610ms;
+}
+
+.intro__char {
+  display: inline-block;
+  animation: intro-rise 580ms cubic-bezier(.2, .8, .3, 1) both;
+  animation-delay: calc(1610ms + var(--n) * 60ms);
+}
+
+// ---- 略過按鈕：外觀沿用 .btnPill.btn-white，這裡只定位置 ----
+.intro__skip {
+  position: absolute;
+  z-index: 4;
+  top: var(--skip-top);
+  right: var(--skip-right);
+  animation: intro-fade-in 400ms ease-out both;
+}
+
+// ---- Keyframes（照抄開場動畫規格.md §7，桌機／手機差異值走自訂屬性） ----
+@keyframes intro-drop {
+  0%   { transform: translateY(-110vh); animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
+  62%  { transform: translateY(0) scale(1.07, .88); animation-timing-function: ease-out; }
+  80%  { transform: translateY(var(--drop-bounce)) scale(.98, 1.03); animation-timing-function: ease-in; }
+  100% { transform: none; }
+}
+
+@keyframes intro-hop {
+  0%   { opacity: 0; transform: translate(var(--hop-x1), var(--hop-y1)) scale(.85); animation-timing-function: cubic-bezier(.3, .6, .4, 1); }
+  18%  { opacity: 1; }
+  55%  { transform: translate(var(--hop-x2), var(--hop-y2)) rotate(-6deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  78%  { transform: translate(0, 0) scale(1.08, .9); }
+  90%  { transform: translate(0, var(--hop-y3)) scale(.98, 1.02); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes intro-rise {
+  0%   { opacity: 0; transform: translateY(14px); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes intro-fade-in {
+  from { opacity: 0; transform: scaleX(.6); }
+  to   { opacity: 1; transform: none; }
+}
+
+// ---- 減少動態：拿掉所有動畫／過渡，保留最終狀態，收合時整層淡出 ----
+// 這些元素沒有在動畫外另設 opacity/transform 基準值，關掉動畫後會自然落在堆疊完成的最終樣子
+.intro.is-reduced * {
+  animation: none !important;
+  transition: none !important;
+}
+
+.intro.is-reduced {
+  transition: opacity .3s ease;
+}
+
+.intro.is-reduced.is-out {
+  opacity: 0;
+}
+
+.intro.is-reduced.is-out .intro__strip,
+.intro.is-reduced.is-out .intro__content {
+  transform: none;
+  opacity: 1;
+}
