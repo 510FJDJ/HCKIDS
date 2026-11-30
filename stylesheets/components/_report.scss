@@ -344,7 +344,6 @@ $report-staff-sub: #FBE3E0;
 }
 .cardWay .ctaRow {
   display: flex;
-  flex-wrap: wrap;
   justify-content: center;
   gap: $sp-8;
   margin-top: $sp-4;
@@ -365,7 +364,7 @@ $report-staff-sub: #FBE3E0;
 }
 .fileChip:hover, .fileChip:focus-visible { filter: brightness(.95); }
 .fileChip .ext { font-family: $font-number; letter-spacing: .06em; }
-.fileChip .name { font-weight: 500; }
+.fileChip .name { font-weight: 500; white-space: nowrap; }
 
 // 處理流程卡的下載按鈕（本區唯一下載動作，加強為獨立 CTA；
 // 高度不設固定值，完全由上下 padding 撐出，避免被 topicPage 共用的 .fileChip 高度覆蓋）

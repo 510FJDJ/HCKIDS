@@ -264,6 +264,7 @@ kbd {
   align-items: center;
   font-size: $fz-body-s;
   color: $ink-muted;
+  flex-wrap: wrap;
 }
 
 .mapNote .iconExt {

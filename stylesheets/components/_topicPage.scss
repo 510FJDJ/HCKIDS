@@ -428,7 +428,8 @@ $topicCardValueLine: #EEF1F2;
 
   .formCard dl {
     display: grid;
-    grid-template-columns: 96px minmax(0, 1fr);
+    grid-template-columns: 112px minmax(0, 1fr);
+    align-items: stretch;
     padding: 0;
     gap: 0;
   }
@@ -440,7 +441,7 @@ $topicCardValueLine: #EEF1F2;
     overflow: visible;
     clip: auto;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     padding: $sp-10 $sp-14;
     font-size: $fz-body-s;
     font-weight: 700;

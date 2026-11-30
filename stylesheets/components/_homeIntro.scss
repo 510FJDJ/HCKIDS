@@ -138,7 +138,7 @@ $intro-bp: 767.98px;
   color: $ink-navy;
   transform-origin: 50% 100%;
   animation-name: intro-drop;
-  animation-duration: 550ms;
+  animation-duration: 390ms;
   animation-fill-mode: both;
   box-shadow:
     inset 0 var(--block-shadow-inset) 0 rgba(30, 43, 92, .10),
@@ -149,13 +149,13 @@ $intro-bp: 767.98px;
 .intro__block--bottom {
   left: calc(var(--i) * (var(--b) + var(--g)));
   top: var(--base);
-  animation-delay: calc(110ms + var(--i) * 100ms);
+  animation-delay: calc(80ms + var(--i) * 70ms);
 }
 
 .intro__block--top {
   left: calc((var(--j) + 1) * (var(--b) + var(--g)));
   top: var(--r);
-  animation-delay: calc(660ms + var(--j) * 100ms);
+  animation-delay: calc(460ms + var(--j) * 70ms);
 }
 
 // 下排：學前教育網
@@ -176,8 +176,8 @@ $intro-bp: 767.98px;
   width: var(--b);
   height: var(--r);
   transform-origin: 50% 100%;
-  animation: intro-drop 550ms both;
-  animation-delay: 980ms;
+  animation: intro-drop 390ms both;
+  animation-delay: 690ms;
 }
 
 .intro__arch {
@@ -187,8 +187,8 @@ $intro-bp: 767.98px;
   width: calc(var(--b) * .8);
   height: calc(var(--b) * .48);
   transform-origin: 50% 100%;
-  animation: intro-drop 550ms both;
-  animation-delay: 560ms;
+  animation: intro-drop 390ms both;
+  animation-delay: 390ms;
 }
 
 .intro__pika {
