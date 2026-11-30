@@ -269,12 +269,7 @@
 
 @media (max-width: $bp-900) {
   .hd {
-    position: static;
     column-gap: $sp-12;
-  }
-
-  .hd-placeholder {
-    display: none;
   }
 
   .hd .brand {
@@ -288,5 +283,15 @@
 
   .hd .brand .names .main {
     font-size: 18px;
+  }
+
+  // 縮合狀態在手機也要比一般狀態更小，不能沿用桌機的 48px／20px（會變大）
+  .hd.is-compact .brand img {
+    width: 36px;
+    height: 36px;
+  }
+
+  .hd.is-compact .brand .names .main {
+    font-size: 16px;
   }
 }

@@ -147,7 +147,6 @@
     min-width: 0;
   }
 
-  // 編號／更新日期各自獨立一行，中間不留分隔線
   // 重設桌機的固定欄寬，否則 <td> 做為 flex item 會直接被壓成那個寬度，
   // 連同欄位名＋內容兩欄一起被壓縮（業務分類標籤、下載膠囊因此太擠）
   .tableCard .colNo,
@@ -155,10 +154,6 @@
   .tableCard .colDate,
   .tableCard .colDl {
     width: auto;
-  }
-
-  .tableCard .colNo {
-    border-bottom: 0;
   }
 
   .tableCard .dlFiles a {

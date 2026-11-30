@@ -53,147 +53,202 @@ if (/^#(goCenter|AU|AC|AZ)$/.test(window.location.hash)) {
       <p class="intro">全站分成上、中、下三個區塊，不用滑鼠也能快速移動到想去的地方。</p>
 
       <div class="kbdGuide">
-        <figure class="kbdDiagram" aria-hidden="true">
-          <span class="zone zone-u"><span class="key">U</span>上方功能區</span>
-          <span class="zone zone-c"><span class="key">C</span>中央內容區</span>
-          <span class="zone zone-z"><span class="key">Z</span>下方功能區</span>
-        </figure>
+        <div class="kbdDiagramWrap">
+          <figure class="kbdDiagram" aria-hidden="true">
+            <div class="zone zone-u">
+              <span class="dot"></span>
+              <span class="bar"></span>
+              <span class="key">U</span>
+            </div>
+            <div class="zone zone-c">
+              <span class="bar dark"></span>
+              <span class="bar"></span>
+              <span class="bar"></span>
+              <span class="bar short"></span>
+              <span class="key">C</span>
+            </div>
+            <div class="zone zone-z">
+              <span class="bar short"></span>
+              <span class="bar short"></span>
+              <span class="bar short"></span>
+              <span class="key">Z</span>
+            </div>
+          </figure>
+          <p class="kbdCaption" aria-hidden="true">每一頁的</br>三個區塊</p>
+        </div>
 
-        <dl class="kbdList">
-          <div class="kbdRow">
-            <dt><kbd>Alt</kbd> + <kbd>U</kbd></dt>
-            <dd>跳到上方功能區：<span class="dash" aria-hidden="true">–</span>:::、回首頁、網站導覽、常見問題、字級、通報專區</dd>
+        <div class="kbdRight">
+          <dl class="kbdList">
+            <div class="kbdRow">
+              <dt><kbd>Alt</kbd> + <kbd>U</kbd></dt>
+              <dd>
+                <strong class="kbdZone">上方功能區</strong>
+                <span class="kbdDesc">網站名稱、回首頁、網站導覽、常見問題、字級、通報專區與主選單。</span>
+              </dd>
+            </div>
+            <div class="kbdRow">
+              <dt><kbd>Alt</kbd> + <kbd>C</kbd></dt>
+              <dd>
+                <strong class="kbdZone">中央內容區</strong>
+                <span class="kbdDesc">每一頁的主要內容。</span>
+              </dd>
+            </div>
+            <div class="kbdRow">
+              <dt><kbd>Alt</kbd> + <kbd>Z</kbd></dt>
+              <dd>
+                <strong class="kbdZone">下方功能區</strong>
+                <span class="kbdDesc">網站地圖、聯絡資訊、隱私權及資訊安全政策。</span>
+              </dd>
+            </div>
+          </dl>
+
+          <p class="kbdNote mt-4">在頁面中，按 <kbd>Tab</kbd> 移到下一個項目、<kbd>Shift</kbd> + <kbd>Tab</kbd> 回到上一個、<kbd>Enter</kbd> 開啟連結或展開選單。</p>
+
+          <div class="boxNote">
+            <svg aria-hidden="true" class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><line x1="12" y1="11" x2="12" y2="16"></line><circle cx="12" cy="8.3" r="0.6" fill="currentColor" stroke="none"></circle></svg>
+            <p>使用 <strong>Firefox</strong> 時，請按 <kbd>Shift</kbd> + <kbd>Alt</kbd> 再加字母鍵；<strong>Mac</strong> 請按 <kbd>Control</kbd> + <kbd>Option</kbd> 再加字母鍵。</p>
           </div>
-          <div class="kbdRow">
-            <dt><kbd>Alt</kbd> + <kbd>C</kbd></dt>
-            <dd>跳到中央內容區：本頁主要內容的開始處</dd>
-          </div>
-          <div class="kbdRow">
-            <dt><kbd>Alt</kbd> + <kbd>Z</kbd></dt>
-            <dd>跳到下方功能區：頁尾聯絡資訊與網站地圖</dd>
-          </div>
-        </dl>
+
+          <p class="kbdNote">要放大文字，可以按頁面右上角的字級「小／中／大」，或用瀏覽器的 <kbd>Ctrl</kbd> ＋／－ 縮放整頁。</p>
+        </div>
       </div>
-
-      <p class="kbdNote">頁面中可用 <kbd>Tab</kbd> 移至下一個項目、<kbd>Shift</kbd> + <kbd>Tab</kbd> 移至上一個項目，<kbd>Enter</kbd> 開啟連結或按鈕。</p>
-
-      <div class="boxNote">
-        <p><strong>Firefox 瀏覽器</strong>請改按 <kbd>Shift</kbd> + <kbd>Alt</kbd> + 按鍵；<strong>Mac</strong> 請改按 <kbd>Control</kbd> + <kbd>Option</kbd> + 按鍵。</p>
-      </div>
-
-      <p class="kbdNote">看不清楚文字？右上角功能列的「字級」可切換小／中／大三種大小。</p>
     </section>
 
-    <section class="pageSection" aria-labelledby="map-h">
-      <h2 class="titleBar" id="map-h">網站架構</h2>
-      <p class="intro">全站共 9 大類頁面，點選標題或項目可直接前往；標有圖示的項目會另開新視窗。</p>
+    <section class="pageSection pt-0" aria-labelledby="map-h">
+      <div class="sectionHeadRow">
+        <h2 class="titleBar" id="map-h">網站架構</h2>
+        <p class="mapNote">點選名稱即可前往；標示<svg aria-hidden="true" class="iconExt" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg>的項目會另開新視窗。</p>
+      </div>
 
       <ol class="siteMapGrid">
-        <li class="siteMapCard">
+        <li class="siteMapCard cardSitemap">
           <h3><span class="num" aria-hidden="true">1</span><a href="about.html">關於我們</a></h3>
           <ul>
-            <li><a href="about.html"><span class="dash" aria-hidden="true">–</span>業務職掌及聯絡方式</a></li>
+            <li><a class="itemHead" href="about.html"><span class="numSub" aria-hidden="true">1-1</span><span class="itemText">業務職掌及聯絡方式</span></a></li>
           </ul>
         </li>
 
-        <li class="siteMapCard">
+        <li class="siteMapCard cardSitemap">
           <h3><span class="num" aria-hidden="true">2</span><a href="news.html">最新公告</a></h3>
           <ul>
-            <li><a href="news.html#tab-all"><span class="dash" aria-hidden="true">–</span>全部公告</a></li>
-            <li><a href="news.html#tab-parent"><span class="dash" aria-hidden="true">–</span>家長</a></li>
-            <li><a href="news.html#tab-admin"><span class="dash" aria-hidden="true">–</span>園所行政</a></li>
-            <li><a href="news.html#tab-training"><span class="dash" aria-hidden="true">–</span>教保研習</a></li>
-            <li><a href="news.html#tab-special"><span class="dash" aria-hidden="true">–</span>學前特教</a></li>
+            <li><a class="itemHead" href="news.html#tab-all"><span class="numSub" aria-hidden="true">2-1</span><span class="itemText">全部公告</span></a></li>
+            <li><a class="itemHead" href="news.html#tab-parent"><span class="numSub" aria-hidden="true">2-2</span><span class="itemText">家長</span></a></li>
+            <li><a class="itemHead" href="news.html#tab-admin"><span class="numSub" aria-hidden="true">2-3</span><span class="itemText">園所行政</span></a></li>
+            <li><a class="itemHead" href="news.html#tab-training"><span class="numSub" aria-hidden="true">2-4</span><span class="itemText">教保研習</span></a></li>
+            <li><a class="itemHead" href="news.html#tab-special"><span class="numSub" aria-hidden="true">2-5</span><span class="itemText">學前特教</span></a></li>
           </ul>
         </li>
 
-        <li class="siteMapCard">
+        <li class="siteMapCard cardSitemap">
           <h3><span class="num" aria-hidden="true">3</span><a href="service.html">服務專區</a></h3>
           <ul>
             <li>
-              <a href="service.html#parent"><span class="dash" aria-hidden="true">–</span>家長專區</a>
-              <span class="subNote">招生／補助／查園</span>
+              <a class="itemHead" href="service.html#parent"><span class="numSub" aria-hidden="true">3-1</span><span class="itemText">家長專區</span></a>
+              <ul class="subList">
+                <li><span class="numSub" aria-hidden="true">3-1-1</span><span class="noLinkText">招生</span></li>
+                <li><span class="numSub" aria-hidden="true">3-1-2</span><span class="noLinkText">補助</span></li>
+                <li><span class="numSub" aria-hidden="true">3-1-3</span><span class="noLinkText">查園</span></li>
+              </ul>
             </li>
             <li>
-              <a href="service.html#admin"><span class="dash" aria-hidden="true">–</span>行政專區</a>
-              <span class="subNote">園務／填報／設變</span>
+              <a class="itemHead" href="service.html#admin"><span class="numSub" aria-hidden="true">3-2</span><span class="itemText">行政專區</span></a>
+              <ul class="subList">
+                <li><span class="numSub" aria-hidden="true">3-2-1</span><span class="noLinkText">園務</span></li>
+                <li><span class="numSub" aria-hidden="true">3-2-2</span><span class="noLinkText">填報</span></li>
+                <li><span class="numSub" aria-hidden="true">3-2-3</span><span class="noLinkText">設變</span></li>
+              </ul>
             </li>
             <li>
-              <a href="service.html#teacher"><span class="dash" aria-hidden="true">–</span>教保服務人員專區</a>
-              <span class="subNote">研習／進修／教學</span>
+              <a class="itemHead" href="service.html#teacher"><span class="numSub" aria-hidden="true">3-3</span><span class="itemText">教保服務人員專區</span></a>
+              <ul class="subList">
+                <li><span class="numSub" aria-hidden="true">3-3-1</span><span class="noLinkText">研習</span></li>
+                <li><span class="numSub" aria-hidden="true">3-3-2</span><span class="noLinkText">進修</span></li>
+                <li><span class="numSub" aria-hidden="true">3-3-3</span><span class="noLinkText">教學</span></li>
+              </ul>
             </li>
             <li>
-              <a href="service.html#special"><span class="dash" aria-hidden="true">–</span>學前特殊教育專區</a>
-              <span class="subNote">鑑定／安置／支持</span>
+              <a class="itemHead" href="service.html#special"><span class="numSub" aria-hidden="true">3-4</span><span class="itemText">學前特殊教育專區</span></a>
+              <ul class="subList">
+                <li><span class="numSub" aria-hidden="true">3-4-1</span><span class="noLinkText">鑑定</span></li>
+                <li><span class="numSub" aria-hidden="true">3-4-2</span><span class="noLinkText">安置</span></li>
+                <li><span class="numSub" aria-hidden="true">3-4-3</span><span class="noLinkText">支持</span></li>
+              </ul>
             </li>
           </ul>
         </li>
 
-        <li class="siteMapCard">
+        <li class="siteMapCard cardSitemap">
           <h3><span class="num" aria-hidden="true">4</span><a href="topic.html">業務主題</a></h3>
           <ul>
-            <li><a href="topic.html#enroll"><span class="dash" aria-hidden="true">–</span>招生與就學</a></li>
-            <li><a href="topic.html#public"><span class="dash" aria-hidden="true">–</span>公共化／準公共</a></li>
-            <li><a href="topic.html#setup"><span class="dash" aria-hidden="true">–</span>園所設立與變更</a></li>
-            <li><a href="topic.html#evaluation"><span class="dash" aria-hidden="true">–</span>評鑑與園務管理</a></li>
-            <li><a href="topic.html#special-ed"><span class="dash" aria-hidden="true">–</span>學前特殊教育</a></li>
-            <li><a href="topic.html#health-safety"><span class="dash" aria-hidden="true">–</span>衛生保健與安全</a></li>
-            <li><a href="topic.html#training"><span class="dash" aria-hidden="true">–</span>教保研習教學</a></li>
-            <li><a href="topic.html#law-forms"><span class="dash" aria-hidden="true">–</span>法規函釋與表件</a></li>
+            <li><a class="itemHead" href="topic.html#enroll"><span class="numSub" aria-hidden="true">4-1</span><span class="itemText">招生與就學</span></a></li>
+            <li><a class="itemHead" href="topic.html#public"><span class="numSub" aria-hidden="true">4-2</span><span class="itemText">公共化／準公共</span></a></li>
+            <li><a class="itemHead" href="topic.html#setup"><span class="numSub" aria-hidden="true">4-3</span><span class="itemText">園所設立與變更</span></a></li>
+            <li><a class="itemHead" href="topic.html#evaluation"><span class="numSub" aria-hidden="true">4-4</span><span class="itemText">評鑑與園務管理</span></a></li>
+            <li><a class="itemHead" href="topic.html#special-ed"><span class="numSub" aria-hidden="true">4-5</span><span class="itemText">學前特殊教育</span></a></li>
+            <li><a class="itemHead" href="topic.html#health-safety"><span class="numSub" aria-hidden="true">4-6</span><span class="itemText">衛生保健與安全</span></a></li>
+            <li><a class="itemHead" href="topic.html#training"><span class="numSub" aria-hidden="true">4-7</span><span class="itemText">教保研習教學</span></a></li>
+            <li><a class="itemHead" href="topic.html#law-forms"><span class="numSub" aria-hidden="true">4-8</span><span class="itemText">法規函釋與表件</span></a></li>
           </ul>
         </li>
 
-        <li class="siteMapCard">
+        <li class="siteMapCard cardSitemap">
           <h3><span class="num" aria-hidden="true">5</span><a href="forms.html">表件下載</a></h3>
           <ul>
-            <li><a href="#"><span class="dash" aria-hidden="true">–</span>家長</a></li>
-            <li><a href="#"><span class="dash" aria-hidden="true">–</span>教保服務人員</a></li>
-            <li><a href="#"><span class="dash" aria-hidden="true">–</span>幼兒園</a></li>
+            <li><a class="itemHead" href="forms.html#parent"><span class="numSub" aria-hidden="true">5-1</span><span class="itemText">家長</span></a></li>
+            <li><a class="itemHead" href="forms.html#teacher"><span class="numSub" aria-hidden="true">5-2</span><span class="itemText">教保服務人員</span></a></li>
+            <li><a class="itemHead" href="forms.html#kinder"><span class="numSub" aria-hidden="true">5-3</span><span class="itemText">幼兒園</span></a></li>
           </ul>
         </li>
 
-        <li class="siteMapCard">
+        <li class="siteMapCard cardSitemap">
           <h3><span class="num" aria-hidden="true">6</span><a href="law.html">法規查詢</a></h3>
           <ul>
-            <li><a href="law.html"><span class="dash" aria-hidden="true">–</span>常用法規</a></li>
+            <li><a class="itemHead" href="law.html"><span class="numSub" aria-hidden="true">6-1</span><span class="itemText">常用法規</span></a></li>
             <li>
-              <a href="https://law.moj.gov.tw/index.aspx" target="_blank" rel="noopener"><span class="dash" aria-hidden="true">–</span>全國法規資料庫<svg aria-hidden="true" class="iconExt" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg><span class="sr-only">（另開新視窗）</span></a>
+              <a class="itemHead" href="https://law.moj.gov.tw/index.aspx" target="_blank" rel="noopener"><span class="numSub" aria-hidden="true">6-2</span><span class="itemText">全國法規資料庫</span><svg aria-hidden="true" class="iconExt" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg><span class="sr-only">（另開新視窗）</span></a>
             </li>
             <li>
-              <a href="https://edu.law.moe.gov.tw/" target="_blank" rel="noopener"><span class="dash" aria-hidden="true">–</span>教育部主管法規<svg aria-hidden="true" class="iconExt" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg><span class="sr-only">（另開新視窗）</span></a>
+              <a class="itemHead" href="https://edu.law.moe.gov.tw/" target="_blank" rel="noopener"><span class="numSub" aria-hidden="true">6-3</span><span class="itemText">教育部主管法規</span><svg aria-hidden="true" class="iconExt" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg><span class="sr-only">（另開新視窗）</span></a>
             </li>
             <li>
-              <a href="https://law.hccg.gov.tw/" target="_blank" rel="noopener"><span class="dash" aria-hidden="true">–</span>新竹市主管法規<svg aria-hidden="true" class="iconExt" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg><span class="sr-only">（另開新視窗）</span></a>
+              <a class="itemHead" href="https://law.hccg.gov.tw/" target="_blank" rel="noopener"><span class="numSub" aria-hidden="true">6-4</span><span class="itemText">新竹市主管法規</span><svg aria-hidden="true" class="iconExt" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg><span class="sr-only">（另開新視窗）</span></a>
             </li>
           </ul>
         </li>
 
-        <li class="siteMapCard">
+        <li class="siteMapCard cardSitemap">
           <h3><span class="num" aria-hidden="true">7</span><a href="links.html">常用連結</a></h3>
           <ul>
-            <li><a href="links.html#tab-sites"><span class="dash" aria-hidden="true">–</span>相關網站</a></li>
-            <li><a href="links.html#tab-systems"><span class="dash" aria-hidden="true">–</span>常用系統</a></li>
+            <li><a class="itemHead" href="links.html#tab-sites"><span class="numSub" aria-hidden="true">7-1</span><span class="itemText">相關網站</span></a></li>
+            <li><a class="itemHead" href="links.html#tab-systems"><span class="numSub" aria-hidden="true">7-2</span><span class="itemText">常用系統</span></a></li>
           </ul>
         </li>
 
-        <li class="siteMapCard">
+        <li class="siteMapCard cardSitemap">
           <h3><span class="num" aria-hidden="true">8</span><a href="faq.html">常見問題</a></h3>
           <ul>
-            <li><a href="faq.html"><span class="dash" aria-hidden="true">–</span>依主題快速找到答案</a></li>
+            <li><a class="itemHead" href="faq.html#enroll"><span class="numSub" aria-hidden="true">8-1</span><span class="itemText">招生與入學</span></a></li>
+            <li><a class="itemHead" href="faq.html#subsidy"><span class="numSub" aria-hidden="true">8-2</span><span class="itemText">補助與收費</span></a></li>
+            <li><a class="itemHead" href="faq.html#setup"><span class="numSub" aria-hidden="true">8-3</span><span class="itemText">園所設立與管理</span></a></li>
+            <li><a class="itemHead" href="faq.html#teacher"><span class="numSub" aria-hidden="true">8-4</span><span class="itemText">教保服務人員</span></a></li>
+            <li><a class="itemHead" href="faq.html#special"><span class="numSub" aria-hidden="true">8-5</span><span class="itemText">學前特殊教育</span></a></li>
           </ul>
         </li>
 
-        <li class="siteMapCard">
+        <li class="siteMapCard cardSitemap">
           <h3><span class="num" aria-hidden="true">9</span><span class="noLink">其他頁面</span></h3>
           <ul>
-            <li><a href="index.html"><span class="dash" aria-hidden="true">–</span>首頁</a></li>
-            <li><a href="report.html"><span class="dash" aria-hidden="true">–</span>通報專區</a></li>
+            <li><a class="itemHead" href="index.html"><span class="numSub" aria-hidden="true">9-1</span><span class="itemText">首頁</span></a></li>
+            <li><a class="itemHead" href="report.html"><span class="numSub" aria-hidden="true">9-2</span><span class="itemText">通報專區</span></a></li>
             <li aria-current="page">
-              <span class="dash" aria-hidden="true">–</span>網站導覽
-              <span class="tagPill tag-current">目前頁面</span>
+              <span class="itemHead">
+                <span class="numSub" aria-hidden="true">9-3</span>
+                <span class="noLinkText">網站導覽</span>
+                <span class="tagPill tag-current">目前頁面</span>
+              </span>
             </li>
             <li>
-              <a href="https://www.hccg.gov.tw/hccg/app/artwebsite?module=artwebsite&amp;id=30271&amp;serno=null" target="_blank" rel="noopener"><span class="dash" aria-hidden="true">–</span>隱私權及資訊安全政策<svg aria-hidden="true" class="iconExt" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg><span class="sr-only">（另開新視窗）</span></a>
+              <a class="itemHead" href="https://www.hccg.gov.tw/hccg/app/artwebsite?module=artwebsite&amp;id=30271&amp;serno=null" target="_blank" rel="noopener"><span class="numSub" aria-hidden="true">9-4</span><span class="itemText">隱私權及資訊安全政策</span><svg aria-hidden="true" class="iconExt" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg><span class="sr-only">（另開新視窗）</span></a>
             </li>
           </ul>
         </li>
@@ -204,8 +259,8 @@ if (/^#(goCenter|AU|AC|AZ)$/.test(window.location.hash)) {
         <p class="tipTitle">找不到要的資料嗎？</p>
         <p class="tipDesc">可以先看看大家最常問的問題，或是直接聯繫承辦人員洽詢。</p>
         <div class="tipBtns">
-          <a href="faq.html" class="btnPill btnTip">看常見問題</a>
-          <a href="about.html" class="btnPill btnTip">查看業務職掌及聯絡方式</a>
+          <a href="faq.html" class="btnPill btnTip">看常見問題<svg aria-hidden="true" class="arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"></path></svg></a>
+          <a href="about.html" class="btnPill btnTip">查看業務職掌及聯絡方式<svg aria-hidden="true" class="arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"></path></svg></a>
         </div>
       </div>
     </section>

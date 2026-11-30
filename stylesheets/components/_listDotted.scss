@@ -59,18 +59,28 @@
   color: $brand-green;
 }
 
-.listDotted .dottedRow .format {
-  flex: none;
-  color: $ink-muted;
-}
-
 @media (max-width: $bp-760) {
   .listDotted .dottedRow {
+    flex-wrap: wrap;
     row-gap: $sp-6;
   }
 
+  .listDotted .dottedRow::before {
+    content: "";
+    order: 1;
+    flex-basis: 100%;
+    height: 0;
+    margin-top: -$sp-6;
+  }
+
+  .listDotted .dottedRow .pin {
+    order: 2;
+  }
+
   .listDotted .dottedRow .title {
-    flex: 1 1 100%;
+    order: 2;
+    flex: 1 1 0%;
+    min-width: 0;
     text-align: left;
   }
 }

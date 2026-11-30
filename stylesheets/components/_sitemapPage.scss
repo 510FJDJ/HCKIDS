@@ -2,76 +2,185 @@
 // 網站導覽（sitemap.html）：鍵盤快速鍵說明＋全站頁面架構（design.md §5.3／§10）
 // ============================================================
 
-// ---- 鍵盤快速鍵：裝飾用三區塊示意圖＋快速鍵說明 ----
+// ---- 鍵盤快速鍵：左側三區塊示意圖＋右側快速鍵說明 ----
+// 區塊局部外擴寬度：只在視窗夠寬（$width-page 加上左右各一份外擴量）時生效，
+// 外擴量剛好等於 pageWrap 的左右內距，不會在任何視窗寬度下造成水平溢出。
+$kbd-bleed: 80px;
+
 .kbdGuide {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: $sp-40;
   margin-bottom: $sp-24;
 }
 
-.kbdDiagram {
+@media (min-width: $width-page + $kbd-bleed * 2) {
+  .kbdGuide,
+  #kbd-h {
+    width: calc(100% + #{$kbd-bleed * 2});
+    margin-inline: -$kbd-bleed;
+  }
+}
+
+.kbdDiagramWrap {
   flex: none;
-  width: 200px;
+  width: 220px;
+}
+
+.kbdDiagram {
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: $sp-6;
-  padding: $sp-10;
+  border: 1px solid $line-mint;
   border-radius: $radius-card;
-  background: $surface-gray;
+  overflow: hidden;
 }
 
 .kbdDiagram .zone {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: $sp-10;
-  padding: $sp-10 $sp-12;
-  border-radius: $radius-sm;
-  background: $surface-card;
-  font-size: $fz-body-s;
-  color: $ink-muted;
+  gap: $sp-6;
+  padding: $sp-12 $sp-28 $sp-12 $sp-12;
+}
+
+.kbdDiagram .zone-u {
+  background: $surface-mint;
 }
 
 .kbdDiagram .zone-c {
-  padding-block: $sp-24;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $sp-6;
+  padding-block: $sp-16;
+  background: $surface-card;
+  border-block: 1px dashed $line-mint;
+}
+
+.kbdDiagram .zone-z {
+  background: $surface-gray;
+}
+
+.kbdDiagram .dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: $radius-circle;
+  background: $brand-green;
+}
+
+.kbdDiagram .bar {
+  flex: none;
+  height: 4px;
+  border-radius: $radius-xs;
+  background: $line-chip;
+}
+
+.kbdDiagram .zone-u .bar {
+  width: 33%;
+}
+
+.kbdDiagram .zone-u .bar.short {
+  width: 17%;
+}
+
+.kbdDiagram .zone-c .bar {
+  width: 85%;
+}
+
+.kbdDiagram .zone-c .bar.dark {
+  width: 56%;
+  height: 6px;
+  background: $ink-navy;
+  opacity: .45;
+}
+
+.kbdDiagram .zone-c .bar.short {
+  width: 45%;
+}
+
+.kbdDiagram .zone-z .bar.short {
+  width: 13%;
 }
 
 .kbdDiagram .key {
+  position: absolute;
+  inset-inline-end: $sp-8;
+  top: 50%;
+  transform: translateY(-50%);
   flex: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: $radius-xs;
-  background: $surface-mint;
+  width: 24px;
+  height: 24px;
+  border-radius: $radius-circle;
+  border: 1px solid $brand-green;
+  background: $surface-card;
   color: $brand-green-deep;
   font-family: $font-number;
+  font-size: $fz-body-s;
   font-weight: 500;
 }
 
-.kbdList {
+.kbdCaption {
+  margin: $sp-10 0 0;
+  text-align: center;
+  font-size: $fz-body-s;
+  color: $ink-muted;
+}
+
+.kbdRight {
   flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.kbdList {
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: $sp-16;
 }
 
 .kbdRow {
-  display: grid;
-  grid-template-columns: 140px 1fr;
-  gap: $sp-16;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: $sp-6 $sp-16;
+  padding-block: $sp-14;
+  border-bottom: 1px dashed $line-mint;
+}
+
+.kbdRow:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
 }
 
 .kbdRow dt {
+  flex: 0 0 110px;
+  display: flex;
+  align-items: center;
+  gap: $sp-6;
   font-weight: 500;
   color: $ink-navy;
 }
 
 .kbdRow dd {
+  flex: 1 1 auto;
   margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: $sp-4 $sp-10;
+}
+
+.kbdZone {
+  flex: none;
+  color: $ink-navy;
+}
+
+.kbdDesc {
   color: $ink-body;
 }
 
@@ -82,10 +191,19 @@
 }
 
 .boxNote {
+  display: flex;
+  align-items: center;
+  gap: $sp-10;
   margin: 0 0 $sp-16;
   padding: $sp-14 $sp-20;
   border-radius: $radius-card;
   background: $surface-mint;
+}
+
+.boxNote .icon {
+  flex: none;
+  margin-top: 2px;
+  color: $brand-green-deep;
 }
 
 .boxNote p {
@@ -96,11 +214,11 @@
 
 kbd {
   display: inline-block;
-  padding: 2px $sp-8;
-  border-radius: $radius-xs;
+  padding: 2px $sp-12;
+  border-radius: $radius-sm;
   border: 1px solid $line-chip;
   background: $surface-card;
-  box-shadow: 0 1px 0 $line-chip;
+  box-shadow: 0 2px 0 $line-chip;
   font-family: $font-number;
   font-size: $fz-body-s;
   color: $ink-navy;
@@ -112,20 +230,63 @@ kbd {
     align-items: stretch;
   }
 
-  .kbdDiagram {
+  .kbdDiagramWrap {
     width: auto;
   }
 
   .kbdRow {
-    grid-template-columns: 1fr;
+    flex-direction: column;
+    align-items: flex-start;
     gap: $sp-6;
+  }
+
+  .kbdRow dt {
+    flex-basis: auto;
+  }
+}
+
+// ---- 網站架構：標題列＋說明文字同排 ----
+.sectionHeadRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: $sp-12 $sp-20;
+}
+
+.sectionHeadRow .titleBar {
+  margin-bottom: 0;
+}
+
+.mapNote {
+  margin: 0 0 $sp-14;
+  display: inline-flex;
+  align-items: center;
+  font-size: $fz-body-s;
+  color: $ink-muted;
+}
+
+.mapNote .iconExt {
+  margin-inline: $sp-4;
+}
+
+@media (max-width: $bp-900) {
+  .sectionHeadRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $sp-8;
+  }
+
+  .mapNote {
+    margin-bottom: $sp-8;
   }
 }
 
 // ---- 網站架構：9 張卡片，依內容高度自然分欄（桌機 3 欄 → 900px 1 欄） ----
+// 卡片外框／圓角／內距／數字圓圈 hover 由 .cardSitemap（_cardRound.scss，design.md §7.4）提供
 .siteMapGrid {
   list-style: none;
-  margin: 0 0 $sp-32;
+  margin: $sp-24 0 $sp-32;
   padding: 0;
   column-count: 3;
   column-gap: $sp-32;
@@ -133,39 +294,26 @@ kbd {
 
 .siteMapCard {
   break-inside: avoid;
-  margin-bottom: $sp-28;
-  padding-bottom: $sp-20;
-  border-bottom: 1px solid $line-mint;
+  margin-bottom: $sp-24;
 }
 
 .siteMapCard h3 {
   display: flex;
   align-items: center;
   gap: $sp-10;
-  margin: 0 0 $sp-10;
+  margin: 0 0 $sp-14;
+  padding-bottom: $sp-14;
+  border-bottom: 1px dashed $line-mint;
   font-size: $fz-item;
   font-weight: 700;
 }
 
-.siteMapCard h3 .num,
-.siteMapCard h3 .noLink {
+.siteMapCard h3 .num {
   flex: none;
 }
 
-.siteMapCard h3 .num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: $radius-circle;
-  border: 1px solid $brand-green;
-  color: $brand-green-deep;
-  font-family: $font-number;
-  font-size: $fz-body-s;
-}
-
-.siteMapCard h3 a {
+.siteMapCard h3 a,
+.siteMapCard h3 .noLink {
   color: $ink-navy;
 }
 
@@ -174,34 +322,51 @@ kbd {
   color: $brand-green;
 }
 
-.siteMapCard h3 .noLink {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: $radius-circle;
-  border: 1px solid $line-chip;
-  color: $ink-muted;
-  font-family: $font-number;
-  font-size: $fz-body-s;
-}
-
-.siteMapCard ul {
+.siteMapCard > ul {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: $sp-8;
+  gap: $sp-10;
 }
 
-.siteMapCard li {
+.siteMapCard > ul > li {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-6;
   font-size: $fz-body-m;
 }
 
+.siteMapCard .itemHead {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: $sp-10;
+  transition: color $dur-ui ease;
+}
+
+.siteMapCard .itemText {
+  border-bottom: 1px solid transparent;
+  transition: border-color $dur-ui ease;
+}
+
+.siteMapCard .itemHead:hover .itemText,
+.siteMapCard .itemHead:focus-visible .itemText {
+  border-bottom-color: $brand-green;
+}
+
+.siteMapCard .numSub {
+  flex: none;
+  min-width: 34px;
+  text-align: center;
+  font-family: $font-number;
+  font-size: $fz-body-s;
+  color: $ink-muted;
+}
+
 .siteMapCard a {
-  color: $ink-body;
+  color: $ink-navy;
 }
 
 .siteMapCard a:hover,
@@ -209,22 +374,50 @@ kbd {
   color: $brand-green;
 }
 
-.siteMapCard .dash {
-  margin-right: $sp-6;
-  color: $line-dotted;
+.siteMapCard .noLinkText {
+  color: $ink-navy;
 }
 
-.siteMapCard .subNote {
-  display: block;
-  margin-left: $sp-20;
+.siteMapCard .subList {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  margin-inline-start: $sp-28;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $sp-6;
+}
+
+// 左側虛線對齊上層 .numSub（34px 寬）的正中央，即往左縮回 28px 外距再往右 17px
+.siteMapCard .subList::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -11px;
+  border-left: 1px dashed $line-chip;
+}
+
+.siteMapCard .subList li {
+  display: flex;
+  align-items: baseline;
+  gap: $sp-10;
   font-size: $fz-body-s;
+}
+
+.siteMapCard .subList .numSub {
+  min-width: 42px;
+}
+
+.siteMapCard .subList .noLinkText {
   color: $ink-muted;
 }
 
 .siteMapCard .tagPill.tag-current {
-  margin-left: $sp-10;
-  background: $brand-green;
-  color: #FFFFFF;
+  margin-left: $sp-4;
+  background: $accent-yellow;
+  color: $accent-yellow-ink;
 }
 
 @media (max-width: $bp-900) {

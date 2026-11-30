@@ -108,7 +108,7 @@ $topicCardValueLine: #EEF1F2;
 @media (max-width: $bp-900) {
   .topicNav {
     position: sticky;
-    top: 0;
+    top: var(--hd-h, 0px);
     z-index: 10;
     width: 100%;
     min-width: 0;

@@ -218,7 +218,7 @@
 }
 
 @media (max-width: $bp-900) {
-  .jumpNav { top: 0; margin-top: -52px; margin-inline: $sp-16; }
+  .jumpNav { top: var(--hd-h, 0px); margin-top: -52px; margin-inline: $sp-16; }
   .jumpNav .inner { padding-inline: $sp-16; gap: 20px; }
   .jumpNav a { flex: 1 1 0; justify-content: center; text-align: center; }
 }

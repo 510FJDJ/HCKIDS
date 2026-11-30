@@ -9,17 +9,6 @@
 @media (max-width: $bp-900) {
   .zoneTabs .full { display: none; }
   .zoneTabs .short { display: inline; }
-
-  // 只有服務專區的 4 個身分頁籤不需要橫向捲動，用該頁專屬的 [data-service-tabs] 鎖定範圍；
-  // 不可用共用的 .zoneTabs，否則會連帶覆蓋 forms.html／faq.html 也掛 .zoneTabs 的頁籤
-  .jumpNav.tabsScroll[data-service-tabs] .inner {
-    flex-wrap: wrap;
-    overflow-x: visible;
-  }
-
-  .jumpNav.tabsScroll[data-service-tabs] a {
-    flex: 1 1 0;
-  }
 }
 
 // 專區面板是 pageWrap 的直接子元素，補上與頁尾的間距
@@ -53,7 +42,7 @@
 
 // ---- 專區資料列：點線列表＋次分類膠囊（design.md §7.5，不顯示格式 icon） ----
 .svcList .dottedRow {
-  gap: $sp-18;
+  column-gap: $sp-18;
 }
 
 .svcList .subTag {
