@@ -50,16 +50,16 @@ if (/^#(goCenter|AU|AC|AZ)$/.test(window.location.hash)) {
 
   <nav class="jumpNav tabsScroll" aria-label="本頁內容" data-jump-nav>
     <div class="inner">
-      <a href="#intro" aria-current="true">科室介紹</a>
-      <a href="#duty" aria-current="false">承辦業務</a>
-      <a href="#ext" aria-current="false">聯絡電話一覽</a>
+      <a href="#intro" aria-current="true" tabindex="0">科室介紹</a>
+      <a href="#duty" aria-current="false" tabindex="-1">承辦業務</a>
+      <a href="#ext" aria-current="false" tabindex="-1">聯絡電話一覽</a>
     </div>
   </nav>
 
   <div class="pageWrap">
 
     <!-- 01 科室介紹 -->
-    <section class="pageSection" id="intro" aria-labelledby="intro-h">
+    <section class="pageSection" id="intro" aria-labelledby="intro-h" tabindex="-1">
       <div class="sectionHead">
         <span class="num" aria-hidden="true">01</span>
         <h2 id="intro-h">科室介紹</h2>
@@ -116,7 +116,7 @@ if (/^#(goCenter|AU|AC|AZ)$/.test(window.location.hash)) {
     </section>
 
     <!-- 02 承辦業務 -->
-    <section class="pageSection" id="duty" aria-labelledby="duty-h">
+    <section class="pageSection" id="duty" aria-labelledby="duty-h" tabindex="-1">
       <div class="sectionHead">
         <span class="num" aria-hidden="true">02</span>
         <h2 id="duty-h">承辦業務</h2>
@@ -138,22 +138,24 @@ if (/^#(goCenter|AU|AC|AZ)$/.test(window.location.hash)) {
         </div>
 
         <div class="tabsPill" role="tablist" aria-label="常見業務" data-duty-chips>
-          <button type="button" role="tab" class="chip" aria-selected="true" data-chip-label="全部">全部</button>
-          <button type="button" role="tab" class="chip" aria-selected="false" data-chip-label="招生" data-terms="招生">招生</button>
-          <button type="button" role="tab" class="chip" aria-selected="false" data-chip-label="育兒津貼" data-terms="育兒津貼">育兒津貼</button>
-          <button type="button" role="tab" class="chip" aria-selected="false" data-chip-label="補助" data-terms="補助">補助</button>
-          <button type="button" role="tab" class="chip" aria-selected="false" data-chip-label="設立／變更" data-terms="設立,變更">設立／變更</button>
-          <button type="button" role="tab" class="chip" aria-selected="false" data-chip-label="收費" data-terms="收費,學費,學雜費">收費</button>
-          <button type="button" role="tab" class="chip" aria-selected="false" data-chip-label="非營利" data-terms="非營利">非營利</button>
-          <button type="button" role="tab" class="chip" aria-selected="false" data-chip-label="準公共" data-terms="準公">準公共</button>
-          <button type="button" role="tab" class="chip" aria-selected="false" data-chip-label="評鑑／稽查" data-terms="評鑑,稽查,查處,查核">評鑑／稽查</button>
-          <button type="button" role="tab" class="chip" aria-selected="false" data-chip-label="不適任／不當對待" data-terms="不適任,不當對待,違法對待">不適任／不當對待</button>
-          <button type="button" role="tab" class="chip" aria-selected="false" data-chip-label="研習" data-terms="研習">研習</button>
-          <button type="button" role="tab" class="chip" aria-selected="false" data-chip-label="學前特教" data-terms="特教,鑑定,巡輔,早期療育">學前特教</button>
-          <button type="button" role="tab" class="chip" aria-selected="false" data-chip-label="午餐" data-terms="午餐,食材">午餐</button>
-          <button type="button" role="tab" class="chip" aria-selected="false" data-chip-label="幼童車" data-terms="幼童車">幼童車</button>
+          <button type="button" id="duty-tab-0" role="tab" class="chip" aria-selected="true" tabindex="0" aria-controls="dutyPanel" data-chip-label="全部">全部</button>
+          <button type="button" id="duty-tab-1" role="tab" class="chip" aria-selected="false" tabindex="-1" aria-controls="dutyPanel" data-chip-label="招生" data-terms="招生">招生</button>
+          <button type="button" id="duty-tab-2" role="tab" class="chip" aria-selected="false" tabindex="-1" aria-controls="dutyPanel" data-chip-label="育兒津貼" data-terms="育兒津貼">育兒津貼</button>
+          <button type="button" id="duty-tab-3" role="tab" class="chip" aria-selected="false" tabindex="-1" aria-controls="dutyPanel" data-chip-label="補助" data-terms="補助">補助</button>
+          <button type="button" id="duty-tab-4" role="tab" class="chip" aria-selected="false" tabindex="-1" aria-controls="dutyPanel" data-chip-label="設立／變更" data-terms="設立,變更">設立／變更</button>
+          <button type="button" id="duty-tab-5" role="tab" class="chip" aria-selected="false" tabindex="-1" aria-controls="dutyPanel" data-chip-label="收費" data-terms="收費,學費,學雜費">收費</button>
+          <button type="button" id="duty-tab-6" role="tab" class="chip" aria-selected="false" tabindex="-1" aria-controls="dutyPanel" data-chip-label="非營利" data-terms="非營利">非營利</button>
+          <button type="button" id="duty-tab-7" role="tab" class="chip" aria-selected="false" tabindex="-1" aria-controls="dutyPanel" data-chip-label="準公共" data-terms="準公">準公共</button>
+          <button type="button" id="duty-tab-8" role="tab" class="chip" aria-selected="false" tabindex="-1" aria-controls="dutyPanel" data-chip-label="評鑑／稽查" data-terms="評鑑,稽查,查處,查核">評鑑／稽查</button>
+          <button type="button" id="duty-tab-9" role="tab" class="chip" aria-selected="false" tabindex="-1" aria-controls="dutyPanel" data-chip-label="不適任／不當對待" data-terms="不適任,不當對待,違法對待">不適任／不當對待</button>
+          <button type="button" id="duty-tab-10" role="tab" class="chip" aria-selected="false" tabindex="-1" aria-controls="dutyPanel" data-chip-label="研習" data-terms="研習">研習</button>
+          <button type="button" id="duty-tab-11" role="tab" class="chip" aria-selected="false" tabindex="-1" aria-controls="dutyPanel" data-chip-label="學前特教" data-terms="特教,鑑定,巡輔,早期療育">學前特教</button>
+          <button type="button" id="duty-tab-12" role="tab" class="chip" aria-selected="false" tabindex="-1" aria-controls="dutyPanel" data-chip-label="午餐" data-terms="午餐,食材">午餐</button>
+          <button type="button" id="duty-tab-13" role="tab" class="chip" aria-selected="false" tabindex="-1" aria-controls="dutyPanel" data-chip-label="幼童車" data-terms="幼童車">幼童車</button>
         </div>
       </div>
+
+      <div id="dutyPanel" role="tabpanel" aria-labelledby="duty-tab-0" data-duty-panel>
 
       <p class="resultText" aria-live="polite" data-result-text>共 14 位承辦人。</p>
 
@@ -562,10 +564,12 @@ if (/^#(goCenter|AU|AC|AZ)$/.test(window.location.hash)) {
         <img src="img/pika/pika-reading.webp" alt="" aria-hidden="true">
         <p>找不到相符的業務，換個關鍵字試試，或直接撥打 (03) 525-3514 詢問。</p>
       </div>
+
+      </div>
     </section>
 
     <!-- 03 聯絡電話一覽 -->
-    <section class="pageSection" id="ext" aria-labelledby="ext-h">
+    <section class="pageSection" id="ext" aria-labelledby="ext-h" tabindex="-1">
       <div class="sectionHead">
         <span class="num" aria-hidden="true">03</span>
         <h2 id="ext-h">聯絡電話一覽</h2>

@@ -210,11 +210,11 @@ if (/^#(goCenter|AU|AC|AZ)$/.test(window.location.hash)) {
       </div>
 
       <div class="tabsPill" role="tablist" aria-label="公告分類">
-        <button type="button" role="tab" class="chip" aria-selected="true" data-news-tab="全部">全部</button>
-        <button type="button" role="tab" class="chip" aria-selected="false" data-news-tab="家長">家長</button>
-        <button type="button" role="tab" class="chip" aria-selected="false" data-news-tab="園所行政">園所行政</button>
-        <button type="button" role="tab" class="chip" aria-selected="false" data-news-tab="教保研習">教保研習</button>
-        <button type="button" role="tab" class="chip" aria-selected="false" data-news-tab="學前特教">學前特教</button>
+        <button type="button" id="homeNewsTab-0" role="tab" class="chip" aria-selected="true" tabindex="0" aria-controls="newsList" data-news-tab="全部">全部</button>
+        <button type="button" id="homeNewsTab-1" role="tab" class="chip" aria-selected="false" tabindex="-1" aria-controls="newsList" data-news-tab="家長">家長</button>
+        <button type="button" id="homeNewsTab-2" role="tab" class="chip" aria-selected="false" tabindex="-1" aria-controls="newsList" data-news-tab="園所行政">園所行政</button>
+        <button type="button" id="homeNewsTab-3" role="tab" class="chip" aria-selected="false" tabindex="-1" aria-controls="newsList" data-news-tab="教保研習">教保研習</button>
+        <button type="button" id="homeNewsTab-4" role="tab" class="chip" aria-selected="false" tabindex="-1" aria-controls="newsList" data-news-tab="學前特教">學前特教</button>
       </div>
 
       <div class="listDotted" id="newsList">
@@ -314,25 +314,25 @@ if (/^#(goCenter|AU|AC|AZ)$/.test(window.location.hash)) {
 
       <div class="flex-row-top flex-wrap items-stretch gap-24">
         <div class="tabsIdentity" role="tablist" aria-label="服務專區">
-          <button type="button" role="tab" aria-selected="true" data-zone="parent">
+          <button type="button" id="homeZoneTab-parent" role="tab" aria-selected="true" tabindex="0" aria-controls="zonePanel" data-zone="parent">
             <span class="name">家長專區</span>
             <span class="hint">招生、補助、查園</span>
           </button>
-          <button type="button" role="tab" aria-selected="false" data-zone="admin">
+          <button type="button" id="homeZoneTab-admin" role="tab" aria-selected="false" tabindex="-1" aria-controls="zonePanel" data-zone="admin">
             <span class="name">行政專區</span>
             <span class="hint">園務、填報、設變</span>
           </button>
-          <button type="button" role="tab" aria-selected="false" data-zone="teacher">
+          <button type="button" id="homeZoneTab-teacher" role="tab" aria-selected="false" tabindex="-1" aria-controls="zonePanel" data-zone="teacher">
             <span class="name">教保服務人員專區</span>
             <span class="hint">研習、進修、教學</span>
           </button>
-          <button type="button" role="tab" aria-selected="false" data-zone="special">
+          <button type="button" id="homeZoneTab-special" role="tab" aria-selected="false" tabindex="-1" aria-controls="zonePanel" data-zone="special">
             <span class="name">學前特殊教育專區</span>
             <span class="hint">鑑定、安置、支持</span>
           </button>
         </div>
 
-        <div role="tabpanel" class="panel">
+        <div role="tabpanel" id="zonePanel" class="panel" aria-labelledby="homeZoneTab-parent">
           <img class="pikaPeek" src="img/pika/pika-reading.webp" alt="" aria-hidden="true">
           <div class="bubble" aria-hidden="true">
             <svg viewBox="0 0 176 108"><g><circle cx="48" cy="52" r="34"></circle><circle cx="88" cy="38" r="34"></circle><circle cx="128" cy="52" r="34"></circle><circle cx="70" cy="70" r="30"></circle><circle cx="112" cy="70" r="30"></circle><path d="M34 76l-18 28 36-18z"></path></g></svg>
@@ -340,9 +340,9 @@ if (/^#(goCenter|AU|AC|AZ)$/.test(window.location.hash)) {
           </div>
 
           <div class="tabsLine" role="tablist" aria-label="家長專區 分類" id="zoneSubTabs">
-            <button type="button" role="tab" aria-selected="true" data-sub="招生">招生</button>
-            <button type="button" role="tab" aria-selected="false" data-sub="補助">補助</button>
-            <button type="button" role="tab" aria-selected="false" data-sub="查園">查園</button>
+            <button type="button" id="homeSubTab-0" role="tab" aria-selected="true" tabindex="0" aria-controls="zoneItems" data-sub-index="0">招生</button>
+            <button type="button" id="homeSubTab-1" role="tab" aria-selected="false" tabindex="-1" aria-controls="zoneItems" data-sub-index="1">補助</button>
+            <button type="button" id="homeSubTab-2" role="tab" aria-selected="false" tabindex="-1" aria-controls="zoneItems" data-sub-index="2">查園</button>
           </div>
 
           <div class="listDotted" id="zoneItems">

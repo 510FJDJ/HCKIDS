@@ -47,9 +47,14 @@
   padding: $sp-8 $sp-20 $sp-8 88px;
   border: 0;
   border-radius: $radius-pill;
-  cursor: pointer;
+  cursor: default;
   text-align: left;
   font-family: $font-base;
+}
+
+.cardGroup .headBtn:disabled {
+  cursor: default;
+  opacity: 1;
 }
 
 .cardGroup .headBtn .avatar {
@@ -148,16 +153,6 @@
   border-color: $sys-admin-chip-bg;
 }
 
-.cardGroup .headBtn:focus-visible {
-  outline: 3px solid $ink-navy;
-  outline-offset: 3px;
-}
-
-.cardGroup.is-parent .headBtn:focus-visible,
-.cardGroup.is-teacher .headBtn:focus-visible {
-  outline-color: #fff;
-}
-
 .cardGroup .listLine {
   margin-top: $sp-8;
 }
@@ -172,6 +167,12 @@
   .cardGroup .headBtn {
     height: 72px;
     padding-left: 80px;
+    cursor: pointer;
+  }
+
+  .cardGroup .headBtn:focus-visible {
+    outline: 3px solid $ink-navy;
+    outline-offset: 3px;
   }
 
   .cardGroup .headBtn .avatar {

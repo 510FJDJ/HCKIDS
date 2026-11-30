@@ -28117,6 +28117,10 @@ button {
   padding: 32px;
 }
 
+.panelIdentity .panel :focus-visible {
+  outline-color: var(--focus-ring);
+}
+
 .panelIdentity .panel .pikaPeek {
   position: absolute;
   right: 96px;
@@ -28232,9 +28236,14 @@ button {
   padding: 8px 20px 8px 88px;
   border: 0;
   border-radius: 999px;
-  cursor: pointer;
+  cursor: default;
   text-align: left;
   font-family: "Noto Sans TC", sans-serif, "Jost", sans-serif, sans-serif;
+}
+
+.cardGroup .headBtn:disabled {
+  cursor: default;
+  opacity: 1;
 }
 
 .cardGroup .headBtn .avatar {
@@ -28359,16 +28368,6 @@ button {
   border-color: #F2C94C;
 }
 
-.cardGroup .headBtn:focus-visible {
-  outline: 3px solid #1E2B5C;
-  outline-offset: 3px;
-}
-
-.cardGroup.is-parent .headBtn:focus-visible,
-.cardGroup.is-teacher .headBtn:focus-visible {
-  outline-color: #fff;
-}
-
 .cardGroup .listLine {
   margin-top: 8px;
 }
@@ -28381,6 +28380,11 @@ button {
   .cardGroup .headBtn {
     height: 72px;
     padding-left: 80px;
+    cursor: pointer;
+  }
+  .cardGroup .headBtn:focus-visible {
+    outline: 3px solid #1E2B5C;
+    outline-offset: 3px;
   }
   .cardGroup .headBtn .avatar {
     left: 5px;
@@ -29004,6 +29008,7 @@ button {
   -ms-flex-wrap: nowrap;
       flex-wrap: nowrap;
   overflow-x: auto;
+  scroll-behavior: smooth;
   scrollbar-width: none;
 }
 
@@ -32454,7 +32459,6 @@ button {
     background: #FFFFFF;
     border: 1px solid #DCE7E4;
     border-radius: 16px;
-    overflow: hidden;
   }
   .topicNav .topicBtn {
     min-height: 60px;
@@ -32463,6 +32467,14 @@ button {
     color: #33404A;
     font-size: 1rem;
     font-weight: 500;
+  }
+  .topicNav li:first-child .topicBtn {
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+  }
+  .topicNav li:last-child .topicBtn {
+    border-bottom-left-radius: 16px;
+    border-bottom-right-radius: 16px;
   }
   .topicNav li + li .topicBtn {
     border-top: 1px dashed #DCE7E4;
@@ -32477,12 +32489,12 @@ button {
     width: 30px;
     height: 30px;
   }
-  .topicNav .topicBtn[aria-current=true] {
+  .topicNav .topicBtn[aria-selected=true] {
     background: #EEF6F4;
     color: #00796B;
     font-weight: 700;
   }
-  .topicNav .topicBtn[aria-current=true] .iconRing {
+  .topicNav .topicBtn[aria-selected=true] .iconRing {
     -webkit-box-shadow: 0 0 0 2px #00796B;
             box-shadow: 0 0 0 2px #00796B;
   }
@@ -32545,12 +32557,12 @@ button {
     width: 24px;
     height: 24px;
   }
-  .topicNav .topicBtn[aria-current=true] {
+  .topicNav .topicBtn[aria-selected=true] {
     background: #00796B;
     border-color: #00796B;
     color: #FFFFFF;
   }
-  .topicNav .topicBtn[aria-current=true] .iconRing {
+  .topicNav .topicBtn[aria-selected=true] .iconRing {
     -webkit-box-shadow: 0 0 0 2px #FFFFFF;
             box-shadow: 0 0 0 2px #FFFFFF;
   }

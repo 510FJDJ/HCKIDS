@@ -60,6 +60,11 @@
   padding: $sp-32;
 }
 
+// .panel 底色是白色，不是綠色，焦點外框要改回深藍（修正 .onGreen 連帶套用白色外框造成白底看不到）
+.panelIdentity .panel :focus-visible {
+  outline-color: var(--focus-ring);
+}
+
 .panelIdentity .panel .pikaPeek {
   position: absolute;
   right: 96px;

@@ -227,6 +227,8 @@
 .jumpNav.tabsScroll .inner {
   flex-wrap: nowrap;
   overflow-x: auto;
+  // 讓橫向捲動跟 html 的 scroll-behavior: smooth 同步，避免鍵盤移焦時先橫跳、垂直捲動才跟上
+  scroll-behavior: smooth;
   scrollbar-width: none;
 }
 

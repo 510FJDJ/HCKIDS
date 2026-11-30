@@ -52,22 +52,22 @@ if (/^#(goCenter|AU|AC|AZ)$/.test(window.location.hash)) {
     <div class="topicLayout" data-topic-layout>
 
       <nav class="topicNav" aria-label="切換業務主題" data-topic-nav>
-        <ul>
-          <li><button type="button" class="topicBtn" data-topic="enroll" aria-current="true"><span class="iconRing" aria-hidden="true"><img src="img/topic/topic-enroll-a.webp" alt=""></span><span class="name">招生與就學</span></button></li>
-          <li><button type="button" class="topicBtn" data-topic="public" aria-current="false"><span class="iconRing" aria-hidden="true"><img src="img/topic/topic-public-a.webp" alt=""></span><span class="name">公共化／準公共</span></button></li>
-          <li><button type="button" class="topicBtn" data-topic="setup" aria-current="false"><span class="iconRing" aria-hidden="true"><img src="img/topic/topic-setup-a.webp" alt=""></span><span class="name">園所設立與變更</span></button></li>
-          <li><button type="button" class="topicBtn" data-topic="evaluation" aria-current="false"><span class="iconRing" aria-hidden="true"><img src="img/topic/topic-evaluation-a.webp" alt=""></span><span class="name">評鑑與園務管理</span></button></li>
-          <li><button type="button" class="topicBtn" data-topic="special-ed" aria-current="false"><span class="iconRing" aria-hidden="true"><img src="img/topic/topic-special-ed-a.webp" alt=""></span><span class="name">學前特殊教育</span></button></li>
-          <li><button type="button" class="topicBtn" data-topic="health-safety" aria-current="false"><span class="iconRing" aria-hidden="true"><img src="img/topic/topic-health-safety-a.webp" alt=""></span><span class="name">衛生保健與安全</span></button></li>
-          <li><button type="button" class="topicBtn" data-topic="training" aria-current="false"><span class="iconRing" aria-hidden="true"><img src="img/topic/topic-training-b.webp" alt=""></span><span class="name">教保研習教學</span></button></li>
-          <li><button type="button" class="topicBtn" data-topic="law-forms" aria-current="false"><span class="iconRing" aria-hidden="true"><img src="img/topic/topic-law-forms-a.webp" alt=""></span><span class="name">法規函釋與表件</span></button></li>
+        <ul role="tablist" aria-orientation="vertical" aria-label="切換業務主題">
+          <li role="presentation"><button type="button" class="topicBtn" id="tab-enroll" role="tab" data-topic="enroll" aria-selected="true" aria-controls="panel-enroll" tabindex="0"><span class="iconRing" aria-hidden="true"><img src="img/topic/topic-enroll-a.webp" alt=""></span><span class="name">招生與就學</span></button></li>
+          <li role="presentation"><button type="button" class="topicBtn" id="tab-public" role="tab" data-topic="public" aria-selected="false" aria-controls="panel-public" tabindex="-1"><span class="iconRing" aria-hidden="true"><img src="img/topic/topic-public-a.webp" alt=""></span><span class="name">公共化／準公共</span></button></li>
+          <li role="presentation"><button type="button" class="topicBtn" id="tab-setup" role="tab" data-topic="setup" aria-selected="false" aria-controls="panel-setup" tabindex="-1"><span class="iconRing" aria-hidden="true"><img src="img/topic/topic-setup-a.webp" alt=""></span><span class="name">園所設立與變更</span></button></li>
+          <li role="presentation"><button type="button" class="topicBtn" id="tab-evaluation" role="tab" data-topic="evaluation" aria-selected="false" aria-controls="panel-evaluation" tabindex="-1"><span class="iconRing" aria-hidden="true"><img src="img/topic/topic-evaluation-a.webp" alt=""></span><span class="name">評鑑與園務管理</span></button></li>
+          <li role="presentation"><button type="button" class="topicBtn" id="tab-special-ed" role="tab" data-topic="special-ed" aria-selected="false" aria-controls="panel-special-ed" tabindex="-1"><span class="iconRing" aria-hidden="true"><img src="img/topic/topic-special-ed-a.webp" alt=""></span><span class="name">學前特殊教育</span></button></li>
+          <li role="presentation"><button type="button" class="topicBtn" id="tab-health-safety" role="tab" data-topic="health-safety" aria-selected="false" aria-controls="panel-health-safety" tabindex="-1"><span class="iconRing" aria-hidden="true"><img src="img/topic/topic-health-safety-a.webp" alt=""></span><span class="name">衛生保健與安全</span></button></li>
+          <li role="presentation"><button type="button" class="topicBtn" id="tab-training" role="tab" data-topic="training" aria-selected="false" aria-controls="panel-training" tabindex="-1"><span class="iconRing" aria-hidden="true"><img src="img/topic/topic-training-b.webp" alt=""></span><span class="name">教保研習教學</span></button></li>
+          <li role="presentation"><button type="button" class="topicBtn" id="tab-law-forms" role="tab" data-topic="law-forms" aria-selected="false" aria-controls="panel-law-forms" tabindex="-1"><span class="iconRing" aria-hidden="true"><img src="img/topic/topic-law-forms-a.webp" alt=""></span><span class="name">法規函釋與表件</span></button></li>
         </ul>
       </nav>
 
       <div class="topicContent" data-topic-content>
 
         <!-- 01 招生與就學 -->
-        <div class="topicPanel" data-topic-panel="enroll">
+        <div class="topicPanel" id="panel-enroll" role="tabpanel" aria-labelledby="tab-enroll" data-topic-panel="enroll">
           <div class="topicHead">
             <h2 id="topic-h-enroll">招生與就學</h2>
             <p>招生期程、登記方式、入園資格與就學相關規定。</p>
@@ -135,7 +135,7 @@ if (/^#(goCenter|AU|AC|AZ)$/.test(window.location.hash)) {
         </div>
 
         <!-- 02 公共化／準公共 -->
-        <div class="topicPanel" data-topic-panel="public" hidden>
+        <div class="topicPanel" id="panel-public" role="tabpanel" aria-labelledby="tab-public" data-topic-panel="public" hidden>
           <div class="topicHead">
             <h2 id="topic-h-public">公共化／準公共</h2>
             <p>公共化幼兒園與準公共機制的收費、合作要件及補助說明。</p>
@@ -190,7 +190,7 @@ if (/^#(goCenter|AU|AC|AZ)$/.test(window.location.hash)) {
         </div>
 
         <!-- 03 園所設立與變更 -->
-        <div class="topicPanel" data-topic-panel="setup" hidden>
+        <div class="topicPanel" id="panel-setup" role="tabpanel" aria-labelledby="tab-setup" data-topic-panel="setup" hidden>
           <div class="topicHead">
             <h2 id="topic-h-setup">園所設立與變更</h2>
             <p>幼兒園設立許可、負責人與園址變更等申請流程。</p>
@@ -258,7 +258,7 @@ if (/^#(goCenter|AU|AC|AZ)$/.test(window.location.hash)) {
         </div>
 
         <!-- 04 評鑑與園務管理 -->
-        <div class="topicPanel" data-topic-panel="evaluation" hidden>
+        <div class="topicPanel" id="panel-evaluation" role="tabpanel" aria-labelledby="tab-evaluation" data-topic-panel="evaluation" hidden>
           <div class="topicHead">
             <h2 id="topic-h-evaluation">評鑑與園務管理</h2>
             <p>基礎評鑑、公共安全檢查與日常園務管理事項。</p>
@@ -326,7 +326,7 @@ if (/^#(goCenter|AU|AC|AZ)$/.test(window.location.hash)) {
         </div>
 
         <!-- 05 學前特殊教育 -->
-        <div class="topicPanel" data-topic-panel="special-ed" hidden>
+        <div class="topicPanel" id="panel-special-ed" role="tabpanel" aria-labelledby="tab-special-ed" data-topic-panel="special-ed" hidden>
           <div class="topicHead">
             <h2 id="topic-h-special-ed">學前特殊教育</h2>
             <p>鑑定安置、巡迴輔導、專業團隊與助理員等支持服務。</p>
@@ -393,7 +393,7 @@ if (/^#(goCenter|AU|AC|AZ)$/.test(window.location.hash)) {
         </div>
 
         <!-- 06 衛生保健與安全 -->
-        <div class="topicPanel" data-topic-panel="health-safety" hidden>
+        <div class="topicPanel" id="panel-health-safety" role="tabpanel" aria-labelledby="tab-health-safety" data-topic-panel="health-safety" hidden>
           <div class="topicHead">
             <h2 id="topic-h-health-safety">衛生保健與安全</h2>
             <p>幼兒健康檢查、傳染病防治、食品與校園安全。</p>
@@ -448,7 +448,7 @@ if (/^#(goCenter|AU|AC|AZ)$/.test(window.location.hash)) {
         </div>
 
         <!-- 07 教保研習教學 -->
-        <div class="topicPanel" data-topic-panel="training" hidden>
+        <div class="topicPanel" id="panel-training" role="tabpanel" aria-labelledby="tab-training" data-topic-panel="training" hidden>
           <div class="topicHead">
             <h2 id="topic-h-training">教保研習教學</h2>
             <p>教保專業研習、輔導團到園輔導與課程教學資源。</p>
@@ -503,7 +503,7 @@ if (/^#(goCenter|AU|AC|AZ)$/.test(window.location.hash)) {
         </div>
 
         <!-- 08 法規函釋與表件 -->
-        <div class="topicPanel" data-topic-panel="law-forms" hidden>
+        <div class="topicPanel" id="panel-law-forms" role="tabpanel" aria-labelledby="tab-law-forms" data-topic-panel="law-forms" hidden>
           <div class="topicHead">
             <h2 id="topic-h-law-forms">法規函釋與表件</h2>
             <p>學前教育相關法規、函釋與共用行政表件。</p>

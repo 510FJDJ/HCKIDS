@@ -309,20 +309,48 @@
     if (!tabs || !list) { return; }
 
     var rows = Array.prototype.slice.call(list.querySelectorAll('.dottedRow'));
+    var chips = Array.prototype.slice.call(tabs.querySelectorAll('.chip'));
 
-    tabs.addEventListener('click', function (e) {
-      var btn = e.target.closest('.chip');
-      if (!btn) { return; }
+    function selectChip(btn) {
       var cat = btn.getAttribute('data-news-tab');
 
-      tabs.querySelectorAll('.chip').forEach(function (chip) {
-        chip.setAttribute('aria-selected', chip === btn ? 'true' : 'false');
+      chips.forEach(function (chip) {
+        var selected = chip === btn;
+        chip.setAttribute('aria-selected', selected ? 'true' : 'false');
+        chip.setAttribute('tabindex', selected ? '0' : '-1');
       });
 
       rows.forEach(function (row) {
         var match = cat === '全部' || row.getAttribute('data-news-cat') === cat;
         row.style.display = match ? '' : 'none';
       });
+    }
+
+    tabs.addEventListener('click', function (e) {
+      var btn = e.target.closest('.chip');
+      if (!btn) { return; }
+      selectChip(btn);
+    });
+
+    tabs.addEventListener('keydown', function (e) {
+      var tab = e.target.closest('.chip');
+      if (!tab) { return; }
+      var i = chips.indexOf(tab);
+      var next;
+      if (e.key === 'ArrowRight') {
+        next = chips[(i + 1) % chips.length];
+      } else if (e.key === 'ArrowLeft') {
+        next = chips[(i - 1 + chips.length) % chips.length];
+      } else if (e.key === 'Home') {
+        next = chips[0];
+      } else if (e.key === 'End') {
+        next = chips[chips.length - 1];
+      } else {
+        return;
+      }
+      e.preventDefault();
+      selectChip(next);
+      next.focus();
     });
   }
 
@@ -334,10 +362,13 @@
   function init() {
     var zone = document.querySelector('.panelIdentity');
     var tabs = document.querySelector('.panelIdentity .tabsIdentity');
+    var panel = document.getElementById('zonePanel');
     var subTabs = document.getElementById('zoneSubTabs');
     var itemsBox = document.getElementById('zoneItems');
     var moreBtn = document.getElementById('zoneMoreBtn');
-    if (!zone || !tabs || !subTabs || !itemsBox || !moreBtn) { return; }
+    if (!zone || !tabs || !panel || !subTabs || !itemsBox || !moreBtn) { return; }
+
+    var zoneBtns = Array.prototype.slice.call(tabs.querySelectorAll('button[data-zone]'));
 
     var DATES = ['2026.11.12', '2026.11.05', '2026.10.28', '2026.10.20'];
 
@@ -374,13 +405,16 @@
       var subKey = subKeys[si];
       var items = z.subs[subKey];
 
-      tabs.querySelectorAll('button[data-zone]').forEach(function (btn) {
-        btn.setAttribute('aria-selected', btn.getAttribute('data-zone') === z.key ? 'true' : 'false');
+      zoneBtns.forEach(function (btn) {
+        var selected = btn.getAttribute('data-zone') === z.key;
+        btn.setAttribute('aria-selected', selected ? 'true' : 'false');
+        btn.setAttribute('tabindex', selected ? '0' : '-1');
       });
+      panel.setAttribute('aria-labelledby', 'homeZoneTab-' + z.key);
 
       subTabs.setAttribute('aria-label', z.name + ' 分類');
       subTabs.innerHTML = subKeys.map(function (k, i) {
-        return '<button type="button" role="tab" aria-selected="' + (i === si ? 'true' : 'false') + '" data-sub-index="' + i + '">' + k + '</button>';
+        return '<button type="button" id="homeSubTab-' + i + '" role="tab" aria-selected="' + (i === si ? 'true' : 'false') + '" tabindex="' + (i === si ? '0' : '-1') + '" aria-controls="zoneItems" data-sub-index="' + i + '">' + k + '</button>';
       }).join('');
 
       itemsBox.innerHTML = items.map(function (title, i) {
@@ -396,14 +430,39 @@
         '<svg aria-hidden="true" class="arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"></path></svg>';
     }
 
-    tabs.addEventListener('click', function (e) {
-      var btn = e.target.closest('button[data-zone]');
-      if (!btn) { return; }
+    function selectZone(btn) {
       var idx = ZONES.findIndex(function (z) { return z.key === btn.getAttribute('data-zone'); });
       if (idx === -1) { return; }
       zi = idx;
       si = 0;
       render();
+    }
+
+    tabs.addEventListener('click', function (e) {
+      var btn = e.target.closest('button[data-zone]');
+      if (!btn) { return; }
+      selectZone(btn);
+    });
+
+    tabs.addEventListener('keydown', function (e) {
+      var tab = e.target.closest('button[data-zone]');
+      if (!tab) { return; }
+      var i = zoneBtns.indexOf(tab);
+      var next;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+        next = zoneBtns[(i + 1) % zoneBtns.length];
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+        next = zoneBtns[(i - 1 + zoneBtns.length) % zoneBtns.length];
+      } else if (e.key === 'Home') {
+        next = zoneBtns[0];
+      } else if (e.key === 'End') {
+        next = zoneBtns[zoneBtns.length - 1];
+      } else {
+        return;
+      }
+      e.preventDefault();
+      selectZone(next);
+      next.focus();
     });
 
     subTabs.addEventListener('click', function (e) {
@@ -411,6 +470,30 @@
       if (!btn) { return; }
       si = Number(btn.getAttribute('data-sub-index'));
       render();
+    });
+
+    subTabs.addEventListener('keydown', function (e) {
+      var tab = e.target.closest('button[data-sub-index]');
+      if (!tab) { return; }
+      var subBtns = Array.prototype.slice.call(subTabs.querySelectorAll('button[data-sub-index]'));
+      var i = subBtns.indexOf(tab);
+      var next;
+      if (e.key === 'ArrowRight') {
+        next = subBtns[(i + 1) % subBtns.length];
+      } else if (e.key === 'ArrowLeft') {
+        next = subBtns[(i - 1 + subBtns.length) % subBtns.length];
+      } else if (e.key === 'Home') {
+        next = subBtns[0];
+      } else if (e.key === 'End') {
+        next = subBtns[subBtns.length - 1];
+      } else {
+        return;
+      }
+      e.preventDefault();
+      si = Number(next.getAttribute('data-sub-index'));
+      render();
+      var focusBtn = subTabs.querySelector('button[data-sub-index="' + si + '"]');
+      if (focusBtn) { focusBtn.focus(); }
     });
 
     render();
@@ -467,12 +550,48 @@
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) { return; }
         links.forEach(function (link) {
-          link.setAttribute('aria-current', link.getAttribute('href') === '#' + entry.target.id ? 'true' : 'false');
+          var current = link.getAttribute('href') === '#' + entry.target.id;
+          link.setAttribute('aria-current', current ? 'true' : 'false');
+          // roving tabindex：只有目前區塊對應的連結留在 Tab 順序裡，
+          // 讓 Tab 直接往下進入該區塊內容，不會先經過另外兩個連結
+          link.setAttribute('tabindex', current ? '0' : '-1');
         });
       });
     }, { rootMargin: '-45% 0px -45% 0px' });
 
     sections.forEach(function (section) { observer.observe(section); });
+
+    jumpNav.addEventListener('keydown', function (e) {
+      var link = e.target.closest('a');
+      if (!link || links.indexOf(link) === -1) { return; }
+
+      if (e.key === 'Tab' && !e.shiftKey) {
+        // 離開頁籤列才算「確定選這個」：對應區塊是 tabindex="-1" 的
+        // <section>，.click() 會跳轉錨點並把 focus 直接帶進該區塊
+        // （跟跳過導覽 skip link 同一招），下一個 Tab 就會進入該區塊內容
+        e.preventDefault();
+        link.click();
+        return;
+      }
+
+      var i = links.indexOf(link);
+      var next;
+      if (e.key === 'ArrowRight') {
+        next = links[(i + 1) % links.length];
+      } else if (e.key === 'ArrowLeft') {
+        next = links[(i - 1 + links.length) % links.length];
+      } else if (e.key === 'Home') {
+        next = links[0];
+      } else if (e.key === 'End') {
+        next = links[links.length - 1];
+      } else {
+        return;
+      }
+      e.preventDefault();
+      // 方向鍵只移動 focus，不跳轉；使用者可以在三個頁籤之間自由移動，
+      // 直到真的按 Tab 離開才算確定選擇
+      next.focus();
+    });
 
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -489,11 +608,13 @@
     var input = document.getElementById('staffSearch');
     var clearBtn = document.querySelector('[data-clear-search]');
     var chipsBox = document.querySelector('[data-duty-chips]');
+    var panel = document.querySelector('[data-duty-panel]');
     var resultText = document.querySelector('[data-result-text]');
     var emptyBox = document.querySelector('[data-staff-empty]');
     if (!grid || !input || !chipsBox || !resultText) { return; }
 
     var cards = Array.prototype.slice.call(grid.querySelectorAll('.cardStaff'));
+    var chips = Array.prototype.slice.call(chipsBox.querySelectorAll('.chip'));
     var mq = window.matchMedia('(max-width: 900px)');
     var activeChip = chipsBox.querySelector('.chip[data-chip-label="全部"]');
 
@@ -566,15 +687,44 @@
       });
     }
 
+    function selectChip(btn) {
+      if (!btn || btn === activeChip) { return; }
+      activeChip = btn;
+      chips.forEach(function (chip) {
+        var selected = chip === btn;
+        chip.setAttribute('aria-selected', selected ? 'true' : 'false');
+        chip.setAttribute('tabindex', selected ? '0' : '-1');
+      });
+      if (panel) { panel.setAttribute('aria-labelledby', btn.id); }
+      input.value = '';
+      render();
+    }
+
     chipsBox.addEventListener('click', function (e) {
       var btn = e.target.closest('.chip');
       if (!btn) { return; }
-      activeChip = btn;
-      chipsBox.querySelectorAll('.chip').forEach(function (chip) {
-        chip.setAttribute('aria-selected', chip === btn ? 'true' : 'false');
-      });
-      input.value = '';
-      render();
+      selectChip(btn);
+    });
+
+    chipsBox.addEventListener('keydown', function (e) {
+      var tab = e.target.closest('.chip');
+      if (!tab) { return; }
+      var i = chips.indexOf(tab);
+      var next;
+      if (e.key === 'ArrowRight') {
+        next = chips[(i + 1) % chips.length];
+      } else if (e.key === 'ArrowLeft') {
+        next = chips[(i - 1 + chips.length) % chips.length];
+      } else if (e.key === 'Home') {
+        next = chips[0];
+      } else if (e.key === 'End') {
+        next = chips[chips.length - 1];
+      } else {
+        return;
+      }
+      e.preventDefault();
+      selectChip(next);
+      next.focus();
     });
 
     mq.addEventListener('change', render);
@@ -643,6 +793,7 @@
         if (!panel) { return; }
         var expanded = !mq.matches;
         btn.setAttribute('aria-expanded', String(expanded));
+        btn.disabled = expanded;
         panel.hidden = !expanded;
       });
     }
@@ -988,7 +1139,9 @@
       if (!btn || !panel) { return; }
 
       buttons.forEach(function (b) {
-        b.setAttribute('aria-current', String(b === btn));
+        var selected = (b === btn);
+        b.setAttribute('aria-selected', String(selected));
+        b.setAttribute('tabindex', selected ? '0' : '-1');
       });
       panels.forEach(function (p) {
         p.hidden = (p !== panel);
@@ -1015,13 +1168,38 @@
       switchTopic(hashToSlug(location.hash) || defaultSlug, fromClick);
     }
 
-    nav.addEventListener('click', function (e) {
-      var btn = e.target.closest('.topicBtn');
-      if (!btn) { return; }
+    function activate(btn) {
       var slug = btn.getAttribute('data-topic');
       var hash = '#' + slug;
       if (location.hash !== hash) { history.pushState(null, '', hash); }
       switchTopic(slug, true);
+    }
+
+    nav.addEventListener('click', function (e) {
+      var btn = e.target.closest('.topicBtn');
+      if (!btn) { return; }
+      activate(btn);
+    });
+
+    nav.addEventListener('keydown', function (e) {
+      var tab = e.target.closest('.topicBtn');
+      if (!tab) { return; }
+      var i = buttons.indexOf(tab);
+      var next;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+        next = buttons[(i + 1) % buttons.length];
+      } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+        next = buttons[(i - 1 + buttons.length) % buttons.length];
+      } else if (e.key === 'Home') {
+        next = buttons[0];
+      } else if (e.key === 'End') {
+        next = buttons[buttons.length - 1];
+      } else {
+        return;
+      }
+      e.preventDefault();
+      activate(next);
+      next.focus();
     });
 
     window.addEventListener('hashchange', function () { applyHash(false); });
